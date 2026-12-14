@@ -1092,57 +1092,21 @@
 <section id="trust" class="py-14 sm:py-20 border-b border-ink/10 scroll-mt-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
 
-    <!-- Public recognition & news, linked to the original articles -->
+    <!-- Automated external recognition & news -->
     <div>
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-widest text-brandDeep">Recognition &amp; News</span>
-          <h2 class="text-3xl sm:text-4xl font-light tracking-tight mt-1">Latest public news from DJ Insight.</h2>
+          <h2 class="text-3xl sm:text-4xl font-light tracking-tight mt-1">External press &amp; journalism about DJ Insight.</h2>
         </div>
-        <p class="text-xs text-mute max-w-md sm:text-right">Sources linked below are the original DJ Insight articles found on the public website.</p>
+        <p class="text-xs text-mute max-w-md sm:text-right">Automatically refreshed hourly from public news discovery. DJ Insight-owned pages are excluded.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <a href="https://dj-insight.jp/news/iit-internship-2026" target="_blank" rel="noopener" class="group p-5 rounded-2xl border border-ink/15 bg-white hover:border-brand transition-colors">
-          <div class="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-mute">
-            <span>2026 / 12 / 09</span><span class="text-brandDeep group-hover:text-ink">Open article ↗</span>
-          </div>
-          <h3 class="text-base font-semibold leading-snug mt-3">DJ Insight welcomes five interns from the Indian Institutes of Technology.</h3>
-          <p class="text-xs text-mute mt-2">Source: dj-insight.jp/news</p>
-        </a>
-
-        <a href="https://dj-insight.jp/news/studio-form-notice-20261204" target="_blank" rel="noopener" class="group p-5 rounded-2xl border border-ink/15 bg-white hover:border-brand transition-colors">
-          <div class="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-mute">
-            <span>2026 / 12 / 04</span><span class="text-brandDeep group-hover:text-ink">Open article ↗</span>
-          </div>
-          <h3 class="text-base font-semibold leading-snug mt-3">Notice regarding a possible information leak from the website form.</h3>
-          <p class="text-xs text-mute mt-2">Source: dj-insight.jp/news</p>
-        </a>
-
-        <a href="https://dj-insight.jp/news/tokyo-ai-conference-2026" target="_blank" rel="noopener" class="group p-5 rounded-2xl border border-ink/15 bg-white hover:border-brand transition-colors">
-          <div class="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-mute">
-            <span>2026 / 12 / 01</span><span class="text-brandDeep group-hover:text-ink">Open article ↗</span>
-          </div>
-          <h3 class="text-base font-semibold leading-snug mt-3">DJ Insight exhibited TsutaeAI at Tokyo AI Conference 2026.</h3>
-          <p class="text-xs text-mute mt-2">Source: dj-insight.jp/news</p>
-        </a>
-
-        <a href="https://dj-insight.jp/news/ils2026-top20-startups" target="_blank" rel="noopener" class="group p-5 rounded-2xl border border-ink/15 bg-white hover:border-brand transition-colors">
-          <div class="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-mute">
-            <span>2026 / 11 / 08</span><span class="text-brandDeep group-hover:text-ink">Open article ↗</span>
-          </div>
-          <h3 class="text-base font-semibold leading-snug mt-3">DJ Insight selected for ILS2026 TOP20 STARTUPS.</h3>
-          <p class="text-xs text-mute mt-2">Source: dj-insight.jp/news</p>
-        </a>
-
-        <a href="https://dj-insight.jp/news/tsutaeai-salon-app-release" target="_blank" rel="noopener" class="group p-5 rounded-2xl border border-ink/15 bg-white hover:border-brand transition-colors">
-          <div class="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-mute">
-            <span>2026 / 11 / 07</span><span class="text-brandDeep group-hover:text-ink">Open article ↗</span>
-          </div>
-          <h3 class="text-base font-semibold leading-snug mt-3">TsutaeAI for Salon iOS and Android versions officially released.</h3>
-          <p class="text-xs text-mute mt-2">Source: dj-insight.jp/news</p>
-        </a>
+      <div id="news-status" class="mb-4 text-xs text-mute" role="status" aria-live="polite">Loading external news…</div>
+      <div id="news-feed" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <noscript><p class="text-xs text-mute">Enable JavaScript to view the automatically updated external news feed.</p></noscript>
       </div>
+      <p id="news-updated" class="mt-3 font-mono text-[10px] uppercase tracking-wider text-mute"></p>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
         <div class="p-5 rounded-2xl border border-ink/15 bg-white">
@@ -1532,6 +1496,71 @@
   }
   openingSkip.addEventListener('click', closeOpening);
   setTimeout(closeOpening, openingReduce ? 120 : 4300);
+
+  /* Automated external news feed */
+  const newsFeed = document.querySelector('#news-feed');
+  const newsStatus = document.querySelector('#news-status');
+  const newsUpdated = document.querySelector('#news-updated');
+
+  async function loadExternalNews() {
+    try {
+      const response = await fetch(`news.json?v=${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`News feed returned ${response.status}`);
+      const feed = await response.json();
+      const items = Array.isArray(feed.items) ? feed.items : [];
+      newsFeed.replaceChildren();
+
+      if (!items.length) {
+        newsStatus.textContent = 'No external articles found yet. The automated feed updates hourly.';
+        return;
+      }
+
+      const formatter = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'short', day: 'numeric' });
+      items.forEach(item => {
+        const card = document.createElement('a');
+        card.href = item.url;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.className = 'group p-5 rounded-2xl border border-ink/15 bg-white hover:border-brand transition-colors';
+
+        const meta = document.createElement('div');
+        meta.className = 'flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-mute';
+        const date = document.createElement('span');
+        const parsedDate = new Date(item.publishedAt);
+        date.textContent = Number.isNaN(parsedDate.getTime()) ? 'Recent' : formatter.format(parsedDate);
+        const action = document.createElement('span');
+        action.className = 'text-brandDeep group-hover:text-ink';
+        action.textContent = 'Open article ↗';
+        meta.append(date, action);
+
+        const title = document.createElement('h3');
+        title.className = 'text-base font-semibold leading-snug mt-3';
+        title.textContent = item.title;
+
+        const source = document.createElement('p');
+        source.className = 'text-xs text-mute mt-2';
+        let domain = '';
+        try { domain = new URL(item.sourceUrl).hostname.replace(/^www\./, ''); } catch {}
+        source.textContent = `Source: ${item.source || domain || 'External journalism'}`;
+
+        card.append(meta, title, source);
+        newsFeed.appendChild(card);
+      });
+
+      newsStatus.textContent = `${items.length} external article${items.length === 1 ? '' : 's'} found.`;
+      if (feed.updatedAt) {
+        const updated = new Date(feed.updatedAt);
+        if (!Number.isNaN(updated.getTime())) {
+          newsUpdated.textContent = `News feed updated ${formatter.format(updated)} · Automated hourly`;
+        }
+      }
+    } catch (error) {
+      console.error('Could not load external news feed:', error);
+      newsStatus.textContent = 'External news is temporarily unavailable. The automated feed updates hourly.';
+    }
+  }
+
+  loadExternalNews();
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
