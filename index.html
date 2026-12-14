@@ -827,15 +827,52 @@
         <span class="font-mono text-[10px] uppercase px-3 py-1 rounded-full bg-paper border border-ink/15 text-mute">Supplied demo footage</span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 gap-5">
         <figure class="rounded-2xl border border-ink/15 bg-white p-4">
-          <video controls preload="metadata" class="w-full aspect-video rounded-xl bg-ink object-cover">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+          <div class="md:col-span-7">
+          <video id="gaze-sample-video" controls preload="metadata" class="w-full aspect-video rounded-xl bg-ink object-cover">
             <source src="assets/debug_gaze_JP_001_8-28s-h264.mp4" type="video/mp4">
             <source src="assets/debug_gaze_JP_001_8-28s-vp8.webm" type="video/webm">
             <source src="assets/debug_gaze_JP_001_8-28s.webm" type="video/webm">
             <source src="assets/debug_gaze_JP_001_8-28s.mp4" type="video/mp4">
             Your browser does not support embedded video.
           </video>
+          </div>
+          <div class="md:col-span-5 rounded-xl bg-paper border border-ink/10 p-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-brandDeep">Illustrative metric graph</span>
+                <h4 class="text-sm font-semibold mt-1">Gaze sample · Focus &amp; excitement</h4>
+              </div>
+              <span class="font-mono text-[9px] uppercase px-2 py-1 rounded bg-white border border-ink/10 text-mute">Sample</span>
+            </div>
+            <svg id="gaze-metric-chart" viewBox="0 0 320 170" role="img" aria-label="Illustrative focus and excitement graph for the gaze sample" class="w-full h-auto mt-2">
+              <g stroke="#1E1E1E" stroke-opacity=".08" stroke-width="1">
+                <line x1="28" y1="22" x2="308" y2="22"/><line x1="28" y1="62" x2="308" y2="62"/>
+                <line x1="28" y1="102" x2="308" y2="102"/><line x1="28" y1="142" x2="308" y2="142"/>
+              </g>
+              <text x="8" y="26" font-family="IBM Plex Mono" font-size="9" fill="#777">100</text>
+              <text x="14" y="106" font-family="IBM Plex Mono" font-size="9" fill="#777">50</text>
+              <text x="20" y="146" font-family="IBM Plex Mono" font-size="9" fill="#777">0</text>
+              <polyline id="gaze-focus-line" fill="none" stroke="#4974DD" stroke-width="2.5" points=""/>
+              <polyline id="gaze-excitement-line" fill="none" stroke="#E8553D" stroke-width="2.5" points=""/>
+              <line id="gaze-metric-marker" x1="28" y1="22" x2="28" y2="142" stroke="#1E1E1E" stroke-width="1" stroke-dasharray="3 3"/>
+              <circle id="gaze-metric-dot" cx="28" cy="72" r="4" fill="#4974DD" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+              <div class="rounded-lg bg-white border border-ink/10 p-2">
+                <span class="font-mono text-[9px] uppercase text-mute">Focus</span>
+                <div id="gaze-focus-value" class="font-mono text-lg font-semibold text-brandDeep">72%</div>
+              </div>
+              <div class="rounded-lg bg-white border border-ink/10 p-2">
+                <span class="font-mono text-[9px] uppercase text-mute">Excitement</span>
+                <div id="gaze-excitement-value" class="font-mono text-lg font-semibold text-[#E8553D]">40%</div>
+              </div>
+            </div>
+            <p class="text-[10px] text-mute mt-2">Illustrative preview. Real per-video analysis will replace these curves.</p>
+          </div>
+          </div>
           <figcaption class="mt-3">
             <span class="font-mono text-[10px] uppercase tracking-wider text-brandDeep">Gaze sample · 8–28 seconds</span>
             <p class="text-xs text-ink2 mt-1">A supplied gaze-analysis clip for the TsutaeAI field demo.</p>
@@ -843,13 +880,50 @@
         </figure>
 
         <figure class="rounded-2xl border border-ink/15 bg-white p-4">
-          <video controls preload="metadata" class="w-full aspect-video rounded-xl bg-ink object-cover">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+          <div class="md:col-span-7">
+          <video id="pitch-sample-video" controls preload="metadata" class="w-full aspect-video rounded-xl bg-ink object-cover">
             <source src="assets/debug_gaze_JP_PITCH_A_60-90s-h264.mp4" type="video/mp4">
             <source src="assets/debug_gaze_JP_PITCH_A_60-90s-vp8.webm" type="video/webm">
             <source src="assets/debug_gaze_JP_PITCH_A_60-90s.webm" type="video/webm">
             <source src="assets/debug_gaze_JP_PITCH_A_60-90s.mp4" type="video/mp4">
             Your browser does not support embedded video.
           </video>
+          </div>
+          <div class="md:col-span-5 rounded-xl bg-paper border border-ink/10 p-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-brandDeep">Illustrative metric graph</span>
+                <h4 class="text-sm font-semibold mt-1">Pitch sample · Focus &amp; excitement</h4>
+              </div>
+              <span class="font-mono text-[9px] uppercase px-2 py-1 rounded bg-white border border-ink/10 text-mute">Sample</span>
+            </div>
+            <svg id="pitch-metric-chart" viewBox="0 0 320 170" role="img" aria-label="Illustrative focus and excitement graph for the pitch sample" class="w-full h-auto mt-2">
+              <g stroke="#1E1E1E" stroke-opacity=".08" stroke-width="1">
+                <line x1="28" y1="22" x2="308" y2="22"/><line x1="28" y1="62" x2="308" y2="62"/>
+                <line x1="28" y1="102" x2="308" y2="102"/><line x1="28" y1="142" x2="308" y2="142"/>
+              </g>
+              <text x="8" y="26" font-family="IBM Plex Mono" font-size="9" fill="#777">100</text>
+              <text x="14" y="106" font-family="IBM Plex Mono" font-size="9" fill="#777">50</text>
+              <text x="20" y="146" font-family="IBM Plex Mono" font-size="9" fill="#777">0</text>
+              <polyline id="pitch-focus-line" fill="none" stroke="#4974DD" stroke-width="2.5" points=""/>
+              <polyline id="pitch-excitement-line" fill="none" stroke="#E8553D" stroke-width="2.5" points=""/>
+              <line id="pitch-metric-marker" x1="28" y1="22" x2="28" y2="142" stroke="#1E1E1E" stroke-width="1" stroke-dasharray="3 3"/>
+              <circle id="pitch-metric-dot" cx="28" cy="72" r="4" fill="#4974DD" stroke="#fff" stroke-width="2"/>
+            </svg>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+              <div class="rounded-lg bg-white border border-ink/10 p-2">
+                <span class="font-mono text-[9px] uppercase text-mute">Focus</span>
+                <div id="pitch-focus-value" class="font-mono text-lg font-semibold text-brandDeep">64%</div>
+              </div>
+              <div class="rounded-lg bg-white border border-ink/10 p-2">
+                <span class="font-mono text-[9px] uppercase text-mute">Excitement</span>
+                <div id="pitch-excitement-value" class="font-mono text-lg font-semibold text-[#E8553D]">52%</div>
+              </div>
+            </div>
+            <p class="text-[10px] text-mute mt-2">Illustrative preview. Real per-video analysis will replace these curves.</p>
+          </div>
+          </div>
           <figcaption class="mt-3">
             <span class="font-mono text-[10px] uppercase tracking-wider text-brandDeep">Pitch sample · 60–90 seconds</span>
             <p class="text-xs text-ink2 mt-1">A supplied pitch-analysis clip for the TsutaeAI field demo.</p>
@@ -1565,6 +1639,61 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  const fieldMetricSeries = {
+    gaze: {
+      focus: [72,74,76,79,82,78,76,80,85,83,80,86,88,84,81,79,82,85,87,83],
+      excitement: [40,42,45,48,52,58,55,49,45,50,58,62,66,61,55,52,57,64,70,68]
+    },
+    pitch: {
+      focus: [64,68,70,74,71,67,69,73,77,75,72,70,68,66,70,73,76,79,74,71],
+      excitement: [52,56,60,63,68,72,76,70,65,61,58,62,67,73,78,82,76,71,66,62]
+    }
+  };
+
+  function metricPoints(values) {
+    const left = 28, right = 308, top = 22, bottom = 142;
+    return values.map((value, index) => {
+      const x = left + index / (values.length - 1) * (right - left);
+      const y = bottom - value / 100 * (bottom - top);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+  }
+
+  function bindFieldMetrics(videoId, prefix, series) {
+    const video = document.querySelector(`#${videoId}`);
+    const focusLine = document.querySelector(`#${prefix}-focus-line`);
+    const excitementLine = document.querySelector(`#${prefix}-excitement-line`);
+    const marker = document.querySelector(`#${prefix}-metric-marker`);
+    const dot = document.querySelector(`#${prefix}-metric-dot`);
+    const focusValue = document.querySelector(`#${prefix}-focus-value`);
+    const excitementValue = document.querySelector(`#${prefix}-excitement-value`);
+    if (!video || !focusLine || !excitementLine || !marker || !dot || !focusValue || !excitementValue) return;
+
+    focusLine.setAttribute('points', metricPoints(series.focus));
+    excitementLine.setAttribute('points', metricPoints(series.excitement));
+
+    function update() {
+      const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 1;
+      const progress = clamp(video.currentTime / duration, 0, 1);
+      const index = Math.min(series.focus.length - 1, Math.round(progress * (series.focus.length - 1)));
+      const x = 28 + progress * (308 - 28);
+      const focus = series.focus[index];
+      const excitement = series.excitement[index];
+      marker.setAttribute('x1', x.toFixed(1));
+      marker.setAttribute('x2', x.toFixed(1));
+      dot.setAttribute('cx', x.toFixed(1));
+      dot.setAttribute('cy', (142 - focus / 100 * (142 - 22)).toFixed(1));
+      focusValue.textContent = `${focus}%`;
+      excitementValue.textContent = `${excitement}%`;
+    }
+
+    ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked', 'ended'].forEach(event => video.addEventListener(event, update));
+    update();
+  }
+
+  bindFieldMetrics('gaze-sample-video', 'gaze', fieldMetricSeries.gaze);
+  bindFieldMetrics('pitch-sample-video', 'pitch', fieldMetricSeries.pitch);
   const lerp = (a, b, t) => a + (b - a) * t;
   const TAU = Math.PI * 2;
 
