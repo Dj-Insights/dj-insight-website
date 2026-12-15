@@ -64,8 +64,10 @@ def wrap(c, x, y, value, width, size=10, leading=14, font="DJSans", color=INK):
 def header(c, page, section):
     c.setFillColor(INK)
     c.rect(0, HEIGHT - 74, WIDTH, 74, fill=1, stroke=0)
-    text(c, MARGIN, HEIGHT - 40, "DJ INSIGHT", 16, "DJSansBold", white)
-    text(c, MARGIN, HEIGHT - 57, "TSUTAEAI  /  SAMPLE CLASSROOM REPORT", 8, "DJMono", HexColor("#BFD0FF"))
+    mark = ImageReader(str(ROOT / "assets" / "logo" / "mark-color-dark-1024.png"))
+    c.drawImage(mark, MARGIN, HEIGHT - 58, width=38, height=38, mask="auto")
+    text(c, MARGIN + 48, HEIGHT - 40, "DJ INSIGHT", 16, "DJSansBold", white)
+    text(c, MARGIN + 48, HEIGHT - 57, "TSUTAEAI  /  SAMPLE CLASSROOM REPORT", 8, "DJMono", HexColor("#BFD0FF"))
     text(c, WIDTH - MARGIN, HEIGHT - 40, section.upper(), 9, "DJMono", white, "right")
     text(c, WIDTH - MARGIN, HEIGHT - 57, f"{page:02d}", 9, "DJMono", HexColor("#BFD0FF"), "right")
 

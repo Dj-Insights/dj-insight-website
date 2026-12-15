@@ -6,6 +6,8 @@
 <title>DJ Insight | See What Your Room Doesn't Say — Nonverbal Information AI</title>
 <meta name="description" content="Nonverbal information AI that turns classroom, training, and customer signals into actionable coaching—without recording private speech.">
 <meta name="theme-color" content="#F9F9F9">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/icon-light-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
@@ -175,6 +177,8 @@
   .opening-line i { display: block; width: 100%; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); animation: opening-progress 4.2s cubic-bezier(.65,0,.35,1) .2s forwards; }
   .opening-skip { position: absolute; right: clamp(18px,3vw,44px); bottom: clamp(18px,3vw,44px); border: 0; background: none; padding: 8px; color: var(--mute); font: 500 11px/1 "IBM Plex Mono",ui-monospace,monospace; letter-spacing: .08em; text-transform: uppercase; opacity: 0; animation: opening-fade .35s ease 1.3s forwards; }
   .opening-skip:hover, .opening-skip:focus-visible { color: var(--ink); }
+  .site-logo img { display: block; width: clamp(118px,13vw,168px); height: auto; }
+  .footer-logo img { display: block; width: 150px; height: auto; }
   @keyframes opening-logo { to { opacity: 1; } }
   @keyframes opening-rings { to { opacity: 1; } }
   @keyframes opening-rise { to { transform: none; } }
@@ -200,7 +204,7 @@
 <div id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
   <div class="opening-stage">
     <div class="opening-logo">
-      <img id="openingLogo" src="https://storage.googleapis.com/studio-design-asset-files/projects/V5a7RRDBqR/s-1600x335_v-fms_webp_d5c5b483-77e7-4936-bb1f-40beb53c068f_small.webp" alt="DJ Insight">
+      <img id="openingLogo" src="assets/logo/wordmark-color.svg" alt="DJ Insight">
       <span class="opening-logo-text" id="openingLogoText" hidden>DJ INSIGHT</span>
     </div>
     <canvas id="opening-face" class="opening-face" aria-hidden="true"></canvas>
@@ -217,17 +221,8 @@
 ========================================================= -->
 <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-ink/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-    <!-- Wordmark + Orbit Icon -->
-    <a href="#top" class="flex items-center gap-2.5 group">
-      <svg class="w-9 h-5 text-ink shrink-0" viewBox="0 0 60 30" aria-hidden="true">
-        <ellipse cx="30" cy="15" rx="28" ry="8.5" transform="rotate(-9 30 15)" fill="none" stroke="#4974DD" stroke-width="1.3"/>
-        <ellipse cx="30" cy="15" rx="26" ry="11" transform="rotate(11 30 15)" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.1"/>
-        <circle cx="30" cy="15" r="2.8" fill="#4974DD"/>
-      </svg>
-      <div class="flex items-baseline gap-2">
-        <span class="font-semibold tracking-tight text-base sm:text-lg">DJ Insight</span>
-        <span class="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-mute">TsutaeAI</span>
-      </div>
+    <a href="#top" class="site-logo group" aria-label="DJ Insight home">
+      <img src="assets/logo/wordmark-color.svg" alt="DJ Insight">
     </a>
 
     <!-- Navigation Links -->
@@ -544,7 +539,7 @@
           <!-- Thermal Receipt Container -->
           <div id="receipt-card" class="thermal-receipt px-5 py-6 text-[11px] leading-relaxed">
             <div class="flex justify-between items-center font-semibold">
-              <span>DJ INSIGHT</span>
+              <img src="assets/logo/mark-color.svg" alt="DJ Insight" class="w-8 h-8">
               <span>TSUTAEAI REPORT</span>
             </div>
             <div class="text-center text-[10px] text-mute mt-0.5">[ ILLUSTRATIVE SAMPLE DATA ]</div>
@@ -1459,6 +1454,9 @@
 <footer class="border-t border-ink/15 bg-white py-10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-ink2">
     <div>
+      <a href="#top" class="footer-logo inline-block mb-3" aria-label="DJ Insight home">
+        <img src="assets/logo/wordmark-black.svg" alt="DJ Insight">
+      </a>
       <div class="font-semibold text-ink text-sm">DJ Insight Co., Ltd.</div>
       <div class="text-mute mt-0.5">Growth Shibuya 3F, 23-3 Sakuragaokacho, Shibuya-ku, Tokyo 150-0031, Japan</div>
     </div>
@@ -2490,7 +2488,7 @@
   $('#reset-classroom-btn').addEventListener('click', () => selectScenario('classroom'));
 
   // Save Receipt as PNG (renders a crisp thermal receipt PNG via Canvas)
-  $('#save-png-btn').addEventListener('click', () => {
+  $('#save-png-btn').addEventListener('click', async () => {
     const mom = nearestMoment(currentMinute);
     const c = document.createElement('canvas');
     c.width = 640;
@@ -2504,9 +2502,17 @@
     g.lineWidth = 2;
     g.strokeRect(20, 20, c.width - 40, c.height - 40);
 
+    const logo = new Image();
+    logo.src = 'assets/logo/mark-color-1024.png';
+    await new Promise((resolve, reject) => {
+      logo.onload = resolve;
+      logo.onerror = reject;
+    });
+    g.drawImage(logo, 48, 38, 38, 38);
+
     g.fillStyle = '#1E1E1E';
     g.font = '600 22px "IBM Plex Mono", monospace';
-    g.fillText('DJ INSIGHT // TSUTAEAI REPORT', 48, 72);
+    g.fillText('DJ INSIGHT // TSUTAEAI REPORT', 96, 72);
 
     g.fillStyle = '#777777';
     g.font = '15px "IBM Plex Mono", monospace';
