@@ -6,7 +6,7 @@ function App() {
   return (
     <iframe
       className="site-frame"
-      src="/legacy.html"
+      src={`${import.meta.env.BASE_URL}legacy.html`}
       title="DJ Insight"
     />
   )
