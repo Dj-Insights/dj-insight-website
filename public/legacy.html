@@ -207,7 +207,6 @@
       <img id="openingLogo" src="assets/logo/wordmark-color.svg" alt="DJ Insight">
       <span class="opening-logo-text" id="openingLogoText" hidden>DJ INSIGHT</span>
     </div>
-    <canvas id="opening-face" class="opening-face" aria-hidden="true"></canvas>
     <div class="opening-rings" aria-hidden="true"><i></i><i></i><i></i></div>
     <h1 class="opening-title" id="opening-title"><span><i>Human</i></span><span><i>Insight</i></span></h1>
     <p class="opening-copy">Power every decision with human insight.</p>
@@ -304,17 +303,70 @@
         </div>
       </div>
 
-      <!-- Right Interactive 3D Face Mesh Stage -->
+      <!-- Right Session Moment Timeline -->
       <div class="lg:col-span-5">
         <div class="relative rounded-2xl border border-ink/15 bg-white/80 arch-grid overflow-hidden p-4">
           <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-mute mb-1">
-            <span>3D Facial Landmark Telemetry</span>
-            <span class="text-brand">● Live Gaze Tracking</span>
+            <span>Session Moment Timeline</span>
+            <span class="text-brand">● Live sample</span>
           </div>
 
-          <!-- Hero Canvas Container -->
-          <div id="hero-canvas-wrap" class="relative w-full h-[290px] sm:h-[330px]">
-            <canvas id="hero-canvas" class="w-full h-full block"></canvas>
+          <!-- Animated Moment Timeline -->
+          <div id="hero-timeline" class="relative w-full h-[290px] sm:h-[330px] overflow-hidden rounded-xl border border-ink/10 bg-white px-5 py-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-mono text-[9px] uppercase tracking-[.16em] text-mute">Lecture #04 · 45 min</div>
+                <div id="hero-moment-title" class="text-sm font-medium mt-1">Opening &amp; intro</div>
+              </div>
+              <div class="text-right">
+                <div id="hero-moment-time" class="font-mono text-lg font-semibold text-brandDeep">04:30</div>
+                <div class="font-mono text-[9px] uppercase text-mute">group attention</div>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <div class="flex justify-between font-mono text-[9px] uppercase text-mute">
+                <span>Attention trend</span>
+                <span id="hero-attention-value">84%</span>
+              </div>
+              <div class="relative mt-3 h-24 border-b border-l border-ink/15">
+                <div class="absolute left-0 right-0 top-1/2 border-t border-dashed border-ink/10"></div>
+                <svg class="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 360 96" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 24 C32 18 55 20 84 30 S130 58 158 50 S205 66 232 72 S282 50 314 58 S342 68 360 62"
+                    fill="none" stroke="rgba(30,30,30,.18)" stroke-width="2"/>
+                  <path id="hero-trend-progress" d="M0 24 C32 18 55 20 84 30 S130 58 158 50 S205 66 232 72 S282 50 314 58 S342 68 360 62"
+                    fill="none" stroke="#4974DD" stroke-width="3" stroke-linecap="round"
+                    pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+                </svg>
+                <div id="hero-timeline-cursor" class="absolute top-0 bottom-0 w-px bg-brand transition-[left] duration-700 ease-out" style="left:10%">
+                  <div class="absolute -top-1 -left-[4px] w-[9px] h-[9px] rounded-full bg-brand border-2 border-white shadow-[0_0_0_1px_rgba(73,116,221,.35)]"></div>
+                </div>
+              </div>
+
+              <div class="relative mt-3 h-10">
+                <div class="absolute left-0 right-0 top-3 h-px bg-ink/15"></div>
+                <button type="button" class="hero-moment absolute top-[7px] -translate-x-1/2 w-3 h-3 rounded-full border-2 border-white bg-ink/55 shadow-[0_0_0_1px_rgba(30,30,30,.18)]" style="left:10%" data-position="10" aria-label="Opening moment"></button>
+                <button type="button" class="hero-moment absolute top-[7px] -translate-x-1/2 w-3 h-3 rounded-full border-2 border-white bg-ink/55 shadow-[0_0_0_1px_rgba(30,30,30,.18)]" style="left:32%" data-position="32" aria-label="Core model moment"></button>
+                <button type="button" class="hero-moment absolute top-[7px] -translate-x-1/2 w-3 h-3 rounded-full border-2 border-white bg-brand shadow-[0_0_0_1px_rgba(73,116,221,.45)]" style="left:51%" data-position="51" aria-label="Attention dip"></button>
+                <button type="button" class="hero-moment absolute top-[7px] -translate-x-1/2 w-3 h-3 rounded-full border-2 border-white bg-brand shadow-[0_0_0_1px_rgba(73,116,221,.45)]" style="left:70%" data-position="70" aria-label="Slide 7 moment"></button>
+                <button type="button" class="hero-moment absolute top-[7px] -translate-x-1/2 w-3 h-3 rounded-full border-2 border-white bg-brand shadow-[0_0_0_1px_rgba(73,116,221,.45)]" style="left:91%" data-position="91" aria-label="Q and A moment"></button>
+              </div>
+            </div>
+
+            <div class="mt-1 grid grid-cols-3 gap-2">
+              <div class="rounded-lg bg-paper border border-ink/10 p-2">
+                <div class="font-mono text-[8px] uppercase text-mute">Moment</div>
+                <div id="hero-card-moment" class="text-[10px] font-medium mt-0.5">Slide 7</div>
+              </div>
+              <div class="rounded-lg bg-paper border border-ink/10 p-2">
+                <div class="font-mono text-[8px] uppercase text-mute">Signal</div>
+                <div id="hero-card-signal" class="text-[10px] font-medium mt-0.5">Hesitation</div>
+              </div>
+              <div class="rounded-lg bg-brand/5 border border-brand/20 p-2">
+                <div class="font-mono text-[8px] uppercase text-brandDeep">Reading</div>
+                <div id="hero-card-reading" class="text-[10px] font-medium mt-0.5">Re-explain</div>
+              </div>
+            </div>
           </div>
 
           <!-- Try It Yourself Placeholder Button + Toast -->
@@ -418,13 +470,13 @@
           <span class="font-medium text-ink">Scrub Timeline</span>
         </div>
         <div id="step-pill-3" class="px-3 py-2 rounded-lg border border-ink/15 bg-white">
-          <span class="text-mute block">03 RECEIPT</span>
+          <span class="text-mute block">03 REPORT</span>
           <span class="font-medium text-ink">Action Summary</span>
         </div>
       </div>
     </div>
 
-    <!-- Main Interactive Workspace: Left Audience Stage + Right Thermal Receipt -->
+    <!-- Main Interactive Workspace: Left Audience Stage + Right Executive Dashboard -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
       <!-- LEFT 8 COLS: Interactive Audience Wireframe Stage + Timeline Scrubber -->
@@ -471,7 +523,7 @@
         <!-- Audience Wireframe Canvas -->
         <div class="relative rounded-xl border border-ink/10 bg-paper/70 arch-grid overflow-hidden">
           <div class="flex items-center justify-between px-3.5 py-2 border-b border-ink/10 bg-white/80 text-[10px] font-mono uppercase tracking-wider text-mute">
-            <span>Group-Level Audience Mesh (15 Seats · Anonymized)</span>
+            <span>Group-Level Audience Faces (15 Seats · Anonymized)</span>
             <span class="flex items-center gap-3">
               <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-ink/50 inline-block"></i> Steady</span>
               <span class="inline-flex items-center gap-1 text-brandDeep"><i class="w-2 h-2 rounded-full bg-brand inline-block"></i> Dip / Confusion Signal</span>
@@ -528,89 +580,75 @@
         </div>
       </div>
 
-      <!-- RIGHT 4 COLS: Step 3 Serrated Thermal Receipt ("What You Get") -->
+      <!-- RIGHT 4 COLS: Step 3 Executive Insight Dashboard ("What You Get") -->
       <div class="lg:col-span-4 flex flex-col items-center">
         <div class="w-full max-w-sm">
           <div class="flex items-center justify-between mb-3 px-1">
             <span class="font-mono text-[11px] uppercase tracking-wider text-ink2">Step 3 · What You Get</span>
-            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-ink/5 text-mute">Sample Receipt</span>
+            <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-ink/5 text-mute">Sample Report</span>
           </div>
 
-          <!-- Thermal Receipt Container -->
-          <div id="receipt-card" class="thermal-receipt px-5 py-6 text-[11px] leading-relaxed">
-            <div class="flex justify-between items-center font-semibold">
-              <img src="assets/logo/mark-color.svg" alt="DJ Insight" class="w-8 h-8">
-              <span>TSUTAEAI REPORT</span>
-            </div>
-            <div class="text-center text-[10px] text-mute mt-0.5">[ ILLUSTRATIVE SAMPLE DATA ]</div>
-            <div class="text-mute overflow-hidden whitespace-nowrap my-1.5">----------------------------------------</div>
-
-            <div class="space-y-0.5">
-              <div class="flex justify-between"><span class="text-mute">SESSION:</span><span>LECTURE #04 (45 MIN)</span></div>
-              <div class="flex justify-between"><span class="text-mute">MODE:</span><span>GROUP AGGREGATE ONLY</span></div>
-              <div class="flex justify-between"><span class="text-mute">CURSOR:</span><span id="rcp-cursor">31:40 — SLIDE 7</span></div>
+          <div id="receipt-card" class="rounded-2xl border border-ink/15 bg-white p-5 shadow-[0_18px_45px_-28px_rgba(30,30,30,.35)]">
+            <div class="flex items-start justify-between gap-3 border-b border-ink/10 pb-4">
+              <div>
+                <div class="font-mono text-[9px] uppercase tracking-[.18em] text-brandDeep">Executive insight brief</div>
+                <h3 class="text-lg font-medium mt-1">Lecture #04</h3>
+                <p class="text-[10px] text-mute mt-0.5">Illustrative · 45 minutes · Group aggregate</p>
+              </div>
+              <img src="assets/logo/mark-color.svg" alt="DJ Insight" class="w-9 h-9 shrink-0">
             </div>
 
-            <div class="text-mute overflow-hidden whitespace-nowrap my-2">----------------------------------------</div>
-            <div class="font-semibold uppercase mb-1">FLAGGED MOMENTS:</div>
-            <ul id="rcp-flags" class="space-y-1.5">
-              <li class="flex items-start gap-1.5">
-                <span class="text-brandDeep font-bold">!</span>
-                <span><strong>23:10 Attention Dip (-28%)</strong><br><span class="text-mute">Sustained gaze drift across back rows.</span></span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-brandDeep font-bold">!</span>
-                <span><strong>31:40 Confusion After Slide 7</strong><br><span class="text-mute">Brow tension spike; 0 hands raised at Q&amp;A.</span></span>
-              </li>
-            </ul>
-
-            <div class="text-mute overflow-hidden whitespace-nowrap my-2">----------------------------------------</div>
-            <div class="font-semibold uppercase mb-1">RECOMMENDED ACTIONS:</div>
-            <ol id="rcp-actions" class="space-y-1.5 text-ink">
-              <li>1. Re-explain Slide 7 with a concrete worked example.</li>
-              <li>2. Add an interactive check-in poll at minute 20.</li>
-            </ol>
-
-            <div class="text-mute overflow-hidden whitespace-nowrap my-2">----------------------------------------</div>
-            <div class="flex justify-between font-semibold">
-              <span>AVG ENGAGEMENT:</span>
-              <span id="rcp-avg">64% (2 DIPS DETECTED)</span>
+            <div class="grid grid-cols-2 gap-2 py-4">
+              <div class="rounded-xl bg-paper border border-ink/10 p-3">
+                <div class="font-mono text-[9px] uppercase text-mute">Moment</div>
+                <div id="rcp-cursor" class="text-sm font-semibold mt-1">31:40 — Slide 7</div>
+              </div>
+              <div class="rounded-xl bg-brand/5 border border-brand/20 p-3">
+                <div class="font-mono text-[9px] uppercase text-mute">Avg. engagement</div>
+                <div id="rcp-avg" class="text-sm font-semibold text-brandDeep mt-1">64%</div>
+              </div>
             </div>
 
-            <!-- Decorative Barcode -->
-            <div class="my-3 pt-1">
-              <svg class="w-full h-6" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true">
-                <g fill="#1E1E1E">
-                  <rect x="2" y="0" width="2" height="24"/><rect x="6" y="0" width="4" height="24"/><rect x="13" y="0" width="1" height="24"/>
-                  <rect x="17" y="0" width="3" height="24"/><rect x="24" y="0" width="2" height="24"/><rect x="29" y="0" width="5" height="24"/>
-                  <rect x="37" y="0" width="1" height="24"/><rect x="41" y="0" width="2" height="24"/><rect x="46" y="0" width="4" height="24"/>
-                  <rect x="54" y="0" width="2" height="24"/><rect x="59" y="0" width="1" height="24"/><rect x="63" y="0" width="3" height="24"/>
-                  <rect x="70" y="0" width="5" height="24"/><rect x="78" y="0" width="2" height="24"/><rect x="83" y="0" width="1" height="24"/>
-                  <rect x="88" y="0" width="4" height="24"/><rect x="95" y="0" width="2" height="24"/><rect x="101" y="0" width="3" height="24"/>
-                  <rect x="108" y="0" width="1" height="24"/><rect x="112" y="0" width="4" height="24"/><rect x="119" y="0" width="2" height="24"/>
-                  <rect x="125" y="0" width="5" height="24"/><rect x="133" y="0" width="1" height="24"/><rect x="137" y="0" width="3" height="24"/>
-                  <rect x="144" y="0" width="2" height="24"/><rect x="149" y="0" width="4" height="24"/><rect x="157" y="0" width="1" height="24"/>
-                  <rect x="161" y="0" width="3" height="24"/><rect x="168" y="0" width="2" height="24"/><rect x="173" y="0" width="5" height="24"/>
-                  <rect x="181" y="0" width="2" height="24"/><rect x="186" y="0" width="1" height="24"/><rect x="190" y="0" width="4" height="24"/>
-                  <rect x="198" y="0" width="2" height="24"/><rect x="203" y="0" width="3" height="24"/><rect x="210" y="0" width="2" height="24"/>
-                  <rect x="215" y="0" width="3" height="24"/>
-                </g>
+            <div class="rounded-xl border border-ink/10 px-3 py-2">
+              <div class="flex items-center justify-between font-mono text-[9px] uppercase text-mute">
+                <span>Session attention trend</span><span>00:00 — 45:00</span>
+              </div>
+              <svg id="rcp-trend" viewBox="0 0 280 58" class="w-full h-14 mt-1" role="img" aria-label="Session attention trend">
+                <path d="M0 38 L280 38" stroke="#DFDFDF" stroke-width="1"/>
+                <path d="M0 46 C28 38 48 20 78 26 S125 42 150 34 S190 52 210 30 S248 40 280 18" fill="none" stroke="#4974DD" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="210" cy="30" r="3.5" fill="#4974DD"/>
               </svg>
             </div>
 
-            <div class="p-2 rounded bg-paper border border-ink/15 text-center text-[10px] font-semibold tracking-tight">
-              NO AUDIO TRANSCRIPT OR RAW VIDEO STORED
+            <div class="mt-4">
+              <div class="font-mono text-[9px] uppercase tracking-[.16em] text-mute mb-2">Observed moments</div>
+              <ul id="rcp-flags" class="space-y-2">
+                <li class="rounded-xl border border-ink/10 p-3">
+                  <strong class="text-xs">31:40 Confusion after Slide 7</strong>
+                  <p class="text-[10px] text-mute mt-1">Brow tension spike; 0 hands raised at Q&amp;A.</p>
+                </li>
+              </ul>
             </div>
+
+            <div class="mt-4 rounded-xl bg-ink p-3 text-white">
+              <div class="font-mono text-[9px] uppercase tracking-[.16em] text-white/60 mb-2">Recommended response</div>
+              <ol id="rcp-actions" class="space-y-1.5 text-[11px] leading-relaxed">
+                <li>1. Re-explain Slide 7 with a concrete worked example.</li>
+                <li>2. Add an interactive check-in poll at minute 20.</li>
+              </ol>
+            </div>
+
+            <div class="mt-3 font-mono text-[9px] uppercase text-mute text-center">No audio transcript or raw video stored</div>
           </div>
 
           <!-- Shareable Receipt Actions: Save PNG & Email to Me -->
           <div class="mt-6 space-y-2.5">
             <div class="grid grid-cols-2 gap-2">
               <button type="button" id="save-png-btn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-brand transition-colors">
-                <span>↓ Save Receipt as PNG</span>
+                <span>↓ Save Report as PNG</span>
               </button>
               <button type="button" id="toggle-email-receipt" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-white border border-ink text-ink text-xs font-medium hover:bg-ink hover:text-white transition-colors">
-                <span>✉ Email Receipt to Me</span>
+                <span>✉ Email Report to Me</span>
               </button>
             </div>
 
@@ -1138,7 +1176,7 @@
           </div>
         </div>
 
-        <!-- Live Wireframe Robot Head Canvas -->
+        <!-- Live Abstract Robotics Signal Canvas -->
         <div class="lg:col-span-5">
           <div class="rounded-2xl border border-white/15 bg-white/[0.03] p-4">
             <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-white/50 mb-1">
@@ -1893,11 +1931,108 @@
     ctx.globalAlpha = 1;
   }
 
+  const brandMarkImage = new Image();
+  brandMarkImage.src = 'assets/logo/mark-color.svg';
+
+  function drawBrandMarkProcessing(ctx, cx, cy, size, t, alpha = 1) {
+    ctx.save();
+    const markW = size;
+    const markH = size;
+    const markX = cx - markW / 2;
+    const markY = cy - markH / 2;
+
+    ctx.globalAlpha = 0.12 * alpha;
+    ctx.drawImage(brandMarkImage, markX, markY, markW, markH);
+
+    if (brandMarkImage.complete) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(markX, markY, markW, markH);
+      ctx.clip();
+      ctx.globalAlpha = 0.78 * alpha;
+      ctx.drawImage(brandMarkImage, markX, markY, markW, markH);
+
+      const scanY = markY + ((t * 0.16) % 1) * markH;
+      ctx.globalAlpha = 0.46 * alpha;
+      ctx.fillStyle = '#4974DD';
+      ctx.fillRect(markX, scanY - 1, markW, 2);
+      ctx.restore();
+    }
+
+    ctx.globalAlpha = 0.32 * alpha;
+    ctx.strokeStyle = '#4974DD';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(cx, cy, size * 0.58, t * 0.12, t * 0.12 + Math.PI * 1.35);
+    ctx.stroke();
+
+    const componentAnchors = [
+      [-0.34, -0.08],
+      [-0.12, 0.28],
+      [0.18, 0.22],
+      [0.38, -0.08],
+      [0.08, -0.34]
+    ];
+    componentAnchors.forEach(([px, py], i) => {
+      const pulse = 0.55 + 0.45 * Math.sin(t * (0.8 + i * 0.08) + i);
+      ctx.fillStyle = i % 2 ? '#1E1E1E' : '#4974DD';
+      ctx.globalAlpha = (0.32 + pulse * 0.5) * alpha;
+      ctx.beginPath();
+      ctx.arc(cx + size * px, cy + size * py, 2.2 + pulse * 2.1, 0, TAU);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  function drawAttentionField(ctx, cx, cy, radius, t, density = 1) {
+    drawBrandMarkProcessing(ctx, cx, cy, radius * 1.16, t);
+    ctx.save();
+    ctx.lineWidth = 0.8;
+
+    for (let r = 0.34; r <= 1; r += 0.22) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, radius * r, radius * r * (0.58 + r * 0.12), t * 0.018 + r, 0, TAU);
+      ctx.strokeStyle = r > 0.9 ? 'rgba(30,30,30,.12)' : 'rgba(30,30,30,.07)';
+      ctx.stroke();
+    }
+
+    const count = Math.round(28 * density);
+    for (let i = 0; i < count; i++) {
+      const seed = i * 2.399963;
+      const band = 0.18 + (i % 7) * 0.105;
+      const pulse = 0.5 + 0.5 * Math.sin(t * (0.55 + (i % 5) * 0.07) + seed);
+      const angle = seed + t * (i % 2 ? 0.035 : -0.022);
+      const drift = Math.sin(t * 0.31 + seed) * radius * 0.025;
+      const x = cx + Math.cos(angle) * radius * band + drift;
+      const y = cy + Math.sin(angle) * radius * band * 0.64;
+      const active = (i + Math.floor(t * 0.7)) % 11 === 0;
+
+      ctx.fillStyle = active ? `rgba(73,116,221,${0.62 + pulse * 0.34})` : `rgba(30,30,30,${0.18 + pulse * 0.18})`;
+      ctx.beginPath();
+      ctx.arc(x, y, active ? 2.2 + pulse * 1.2 : 1.1 + pulse * 0.7, 0, TAU);
+      ctx.fill();
+
+      if (i % 6 === 0) {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = active ? 'rgba(73,116,221,.13)' : 'rgba(30,30,30,.045)';
+        ctx.stroke();
+      }
+    }
+
+    ctx.fillStyle = 'rgba(73,116,221,.9)';
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(t * 0.28) * radius * 0.12, cy + Math.sin(t * 0.22) * radius * 0.08, 3.5, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
   /* ---------------------------------------------------------
-     2. HERO 3D FACE CANVAS WITH ORBIT RINGS & GAZE TRACKING
+     2. HERO ATTENTION FIELD CANVAS
   --------------------------------------------------------- */
   const heroCanvas = $('#hero-canvas');
-  const heroCtx = heroCanvas.getContext('2d');
+  const heroCtx = heroCanvas?.getContext?.('2d') || null;
   let hW = 400, hH = 300, hDPR = 1;
   let mouseX = innerWidth / 2, mouseY = innerHeight / 2, mouseSeen = false, lastMove = 0;
 
@@ -1910,11 +2045,12 @@
   }, { passive: true });
 
   const openingCanvas = $('#opening-face');
-  const openingCtx = openingCanvas.getContext('2d');
+  const openingCtx = openingCanvas?.getContext?.('2d') || null;
   let openingW = 400, openingH = 300, openingDPR = 1;
   let openingYaw = 0, openingPitch = 0;
 
   function resizeOpeningFace() {
+    if (!openingCanvas) return;
     const rect = openingCanvas.parentElement.getBoundingClientRect();
     openingW = Math.max(200, rect.width);
     openingH = Math.max(200, rect.height);
@@ -1949,34 +2085,7 @@
 
     openingCtx.setTransform(openingDPR, 0, 0, openingDPR, 0, 0);
     openingCtx.clearRect(0, 0, openingW, openingH);
-    xform(FH, cx, cy, k, openingYaw, openingPitch);
-    drawFace(openingCtx, FH, 1, { lw: 0.7, lw2: 0.85, dot: 1.7 });
-
-    const scanY = 1.05 - ((t * 0.45) % 1) * 2.15;
-    openingCtx.lineWidth = 1.2;
-    for (let r = 0; r < FH.rows.length; r++) {
-      const d = Math.abs(FH.rowY[r] - scanY);
-      if (d > 0.08) continue;
-      openingCtx.strokeStyle = `rgba(73,116,221,${0.5 * (1 - d / 0.08)})`;
-      openingCtx.beginPath();
-      poly(openingCtx, FH, FH.rows[r]);
-      openingCtx.stroke();
-    }
-
-    const fx = FH.sx[FH.focus], fy = FH.sy[FH.focus];
-    openingCtx.save();
-    openingCtx.setLineDash([2, 4]);
-    openingCtx.strokeStyle = 'rgba(73,116,221,0.45)';
-    openingCtx.lineWidth = 0.9;
-    openingCtx.beginPath();
-    for (const p of FH.pupils) { openingCtx.moveTo(FH.sx[p], FH.sy[p]); openingCtx.lineTo(fx, fy); }
-    openingCtx.stroke();
-    openingCtx.setLineDash([]);
-    openingCtx.strokeStyle = 'rgba(73,116,221,0.75)';
-    openingCtx.beginPath();
-    openingCtx.arc(fx, fy, 6, 0, TAU);
-    openingCtx.stroke();
-    openingCtx.restore();
+    drawBrandMarkProcessing(openingCtx, cx, cy, k * 1.55, t, 1);
   }
 
   const RINGS = [
@@ -2018,6 +2127,7 @@
 
   let hYaw = 0, hPitch = 0;
   function resizeHero() {
+    if (!heroCanvas) return;
     const rect = heroCanvas.parentElement.getBoundingClientRect();
     hW = Math.max(200, rect.width);
     hH = Math.max(200, rect.height);
@@ -2053,37 +2163,7 @@
     heroCtx.clearRect(0, 0, hW, hH);
 
     drawHeroRings(heroCtx, false, t, k, cx, cy);
-    xform(FH, cx, cy, k, hYaw, hPitch);
-    drawFace(heroCtx, FH, 1, { lw: 0.7, lw2: 0.85, dot: 1.7 });
-
-    // Subtle scan sweep line
-    const scanY = 1.05 - ((t * 0.45) % 1) * 2.15;
-    heroCtx.lineWidth = 1.2;
-    for (let r = 0; r < FH.rows.length; r++) {
-      const d = Math.abs(FH.rowY[r] - scanY);
-      if (d > 0.08) continue;
-      heroCtx.strokeStyle = `rgba(73,116,221,${0.5 * (1 - d / 0.08)})`;
-      heroCtx.beginPath();
-      poly(heroCtx, FH, FH.rows[r]);
-      heroCtx.stroke();
-    }
-
-    // Gaze reticle
-    const fx = FH.sx[FH.focus], fy = FH.sy[FH.focus];
-    heroCtx.save();
-    heroCtx.setLineDash([2, 4]);
-    heroCtx.strokeStyle = 'rgba(73,116,221,0.45)';
-    heroCtx.lineWidth = 0.9;
-    heroCtx.beginPath();
-    for (const p of FH.pupils) { heroCtx.moveTo(FH.sx[p], FH.sy[p]); heroCtx.lineTo(fx, fy); }
-    heroCtx.stroke();
-    heroCtx.setLineDash([]);
-    heroCtx.strokeStyle = 'rgba(73,116,221,0.75)';
-    heroCtx.beginPath();
-    heroCtx.arc(fx, fy, 6, 0, TAU);
-    heroCtx.stroke();
-    heroCtx.restore();
-
+    drawBrandMarkProcessing(heroCtx, cx, cy, k * 1.25, t, 1);
     drawHeroRings(heroCtx, true, t, k, cx, cy);
   }
 
@@ -2255,13 +2335,13 @@
       btn.classList.toggle('bg-paper', !active);
     });
 
-    // Update Thermal Receipt live
+    // Update executive insight dashboard live
     $('#rcp-cursor').textContent = mom.cursorLabel;
     $('#rcp-avg').textContent = mom.avgStr;
     $('#rcp-flags').innerHTML = mom.flags.map(f => `
-      <li class="flex items-start gap-1.5">
-        <span class="text-brandDeep font-bold">!</span>
-        <span><strong>${f.title}</strong><br><span class="text-mute">${f.sub}</span></span>
+      <li class="rounded-xl border border-ink/10 p-3">
+        <strong class="text-xs">${f.title}</strong>
+        <p class="text-[10px] text-mute mt-1">${f.sub}</p>
       </li>
     `).join('');
     $('#rcp-actions').innerHTML = mom.actions.map(a => `<li>${a}</li>`).join('');
@@ -2330,14 +2410,49 @@
       const yawDrift = flagged ? 0.32 * Math.sin(t * 0.9 + sd.ph) : 0.12 * Math.sin(t * 0.5 + sd.ph);
       const pitchDrift = flagged ? -0.18 : 0.04;
 
-      xform(FL, cx, cy, k, yawDrift, pitchDrift);
-      drawFace(audCtx, FL, 0.95, {
-        la: flagged ? 1 : 0.55,
-        blue: flagged,
-        lw: 0.55,
-        lw2: 0.65,
-        dot: 1.15
-      });
+      const iconSize = k * 1.18;
+      const drop = flagged ? k * 0.035 : 0;
+      audCtx.save();
+      audCtx.translate(cx, cy + drop);
+      audCtx.rotate(yawDrift * 0.025);
+
+      // Pale rounded icon tile, matching the calm reference style.
+      audCtx.fillStyle = flagged ? 'rgba(73,116,221,.055)' : 'rgba(30,30,30,.028)';
+      audCtx.strokeStyle = flagged ? 'rgba(73,116,221,.18)' : 'rgba(30,30,30,.10)';
+      audCtx.lineWidth = Math.max(0.7, k * 0.012);
+      audCtx.beginPath();
+      audCtx.roundRect(-iconSize * 0.48, -iconSize * 0.48, iconSize * 0.96, iconSize * 0.96, iconSize * 0.18);
+      audCtx.fill();
+      audCtx.stroke();
+
+      const eyeY = -iconSize * 0.10;
+      const eyeSpread = iconSize * 0.18;
+      const line = flagged ? '#4974DD' : '#4974DD';
+      audCtx.strokeStyle = line;
+      audCtx.lineWidth = Math.max(1, k * 0.027);
+      audCtx.lineCap = 'round';
+      audCtx.lineJoin = 'round';
+
+      // Short upward eye arcs.
+      audCtx.beginPath();
+      audCtx.moveTo(-eyeSpread - iconSize * 0.07, eyeY + iconSize * 0.018);
+      audCtx.quadraticCurveTo(-eyeSpread, eyeY - iconSize * 0.055, -eyeSpread + iconSize * 0.07, eyeY + iconSize * 0.018);
+      audCtx.moveTo(eyeSpread - iconSize * 0.07, eyeY + iconSize * 0.018);
+      audCtx.quadraticCurveTo(eyeSpread, eyeY - iconSize * 0.055, eyeSpread + iconSize * 0.07, eyeY + iconSize * 0.018);
+      audCtx.stroke();
+
+      // Calm horizontal mouth; flagged moments use a gentler downward curve.
+      audCtx.beginPath();
+      if (flagged) {
+        audCtx.moveTo(-iconSize * 0.10, iconSize * 0.17);
+        audCtx.quadraticCurveTo(0, iconSize * 0.12, iconSize * 0.10, iconSize * 0.17);
+      } else {
+        audCtx.moveTo(-iconSize * 0.10, iconSize * 0.16);
+        audCtx.quadraticCurveTo(0, iconSize * 0.19, iconSize * 0.10, iconSize * 0.16);
+      }
+      audCtx.stroke();
+
+      audCtx.restore();
 
       // Engagement meter bar above each head
       const bw = k * 1.15;
@@ -2425,8 +2540,6 @@
     }
 
     if (!document.hidden) {
-      if (!openingDone) renderOpeningFace(now, dt);
-      renderHero(now, dt);
       renderAudience(now);
       renderRobot(now);
     }
@@ -2447,6 +2560,37 @@
   $('#close-toast').addEventListener('click', () => {
     trySelfToast.classList.add('hidden');
   });
+
+  // Hero session timeline
+  const heroMoments = [
+    { position: 10, time: '04:30', title: 'Opening & intro', attention: '84%', moment: 'Opening', signal: 'Engaged', reading: 'Maintain pace' },
+    { position: 32, time: '14:15', title: 'Core model', attention: '76%', moment: 'Slide 4', signal: 'Stable', reading: 'Continue' },
+    { position: 51, time: '23:10', title: 'Attention dip', attention: '48%', moment: 'Mid-lecture', signal: 'Gaze drift', reading: 'Re-check pace' },
+    { position: 70, time: '31:40', title: 'Confusion after Slide 7', attention: '41%', moment: 'Slide 7', signal: 'Hesitation', reading: 'Re-explain' },
+    { position: 91, time: '41:00', title: 'Any doubts? silence', attention: '44%', moment: 'Q & A', signal: 'Low response', reading: 'Check in' }
+  ];
+
+  function selectHeroMoment(moment) {
+    $('#hero-moment-title').textContent = moment.title;
+    $('#hero-moment-time').textContent = moment.time;
+    $('#hero-attention-value').textContent = moment.attention;
+    $('#hero-card-moment').textContent = moment.moment;
+    $('#hero-card-signal').textContent = moment.signal;
+    $('#hero-card-reading').textContent = moment.reading;
+    $('#hero-timeline-cursor').style.left = `${moment.position}%`;
+    $('#hero-trend-progress').style.strokeDashoffset = `${100 - moment.position}`;
+  }
+
+  $$('.hero-moment').forEach((button, index) => {
+    button.addEventListener('click', () => selectHeroMoment(heroMoments[index]));
+  });
+
+  let heroMomentIndex = 0;
+  selectHeroMoment(heroMoments[heroMomentIndex]);
+  setInterval(() => {
+    heroMomentIndex = (heroMomentIndex + 1) % heroMoments.length;
+    selectHeroMoment(heroMoments[heroMomentIndex]);
+  }, 3200);
 
   // Industry Scenario Picker
   const scenarioBtns = $$('.scenario-btn');
@@ -2487,7 +2631,7 @@
   });
   $('#reset-classroom-btn').addEventListener('click', () => selectScenario('classroom'));
 
-  // Save Receipt as PNG (renders a crisp thermal receipt PNG via Canvas)
+  // Save executive report as PNG
   $('#save-png-btn').addEventListener('click', async () => {
     const mom = nearestMoment(currentMinute);
     const c = document.createElement('canvas');
@@ -2512,7 +2656,7 @@
 
     g.fillStyle = '#1E1E1E';
     g.font = '600 22px "IBM Plex Mono", monospace';
-    g.fillText('DJ INSIGHT // TSUTAEAI REPORT', 96, 72);
+    g.fillText('DJ INSIGHT // EXECUTIVE INSIGHT BRIEF', 96, 72);
 
     g.fillStyle = '#777777';
     g.font = '15px "IBM Plex Mono", monospace';
@@ -2574,7 +2718,7 @@
     g.fillText('dj-insight.jp · Power every decision with human insight.', 48, 790);
 
     const link = document.createElement('a');
-    link.download = `tsutaeai-sample-receipt-${mom.timeStr.replace(':', '')}.png`;
+    link.download = `dj-insight-sample-report-${mom.timeStr.replace(':', '')}.png`;
     link.href = c.toDataURL('image/png');
     link.click();
   });
