@@ -19,7 +19,7 @@
 - Reworded the disconnected demo booking UI as an Interactive Preview.
 - Added form endpoint hooks, honeypot fields, and honest non-configured/error states.
 - Configured pilot and PDF forms to submit through Formspree endpoint `https://formspree.io/f/xwlbnopd` (notification inbox: `jdisha286@gmail.com`).
-- Sent an identifiable live Formspree test; endpoint returned HTTP 200.
+- Sent an identifiable live Formspree test; endpoint returned HTTP 200 and submission delivery was confirmed in the destination inbox.
 - Added mobile header handling for 390 px.
 - Created and pushed `feat/live-proof-case-studies` (`2b44b90`).
 
@@ -27,7 +27,6 @@
 
 - Real 2h 46m event telemetry and source exports were not present.
 - Aaryan/Vasu videos were not provided.
-- The Formspree destination inbox should be verified for the live test and subsequent submissions.
 - Live camera/MediaPipe CDN behavior requires browser verification.
 - `gh` CLI was unavailable and stored GitHub API credentials were not available, so PR creation could not be completed from local tooling.
 - Timesheet signature/manager sign-off requires an external person/system.
@@ -37,7 +36,7 @@
 - `npm run build` passes.
 - `git diff --check` passes.
 - Branch push succeeded.
-- Formspree live test returned HTTP 200.
+- Formspree live test returned HTTP 200 and submission delivery was confirmed.
 - Pull request can be opened from: https://github.com/Dj-Insights/dj-insight-website/pull/new/feat/live-proof-case-studies
 
 ## Summary
