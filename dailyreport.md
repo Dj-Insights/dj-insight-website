@@ -1,4 +1,43 @@
-# Daily Report - 2026-12-17
+# Daily Report - 2026-12-18
+
+## 5W1H
+
+- **What:** Continued the live-proof website roadmap through the pre-8 PM implementation scope.
+- **Who:** DJ Insight engineering; Disha Jain.
+- **When:** December 18, 2026.
+- **Where:** `Dj-Insights/dj-insight-website`.
+- **Why:** Move the executive showcase closer to product-backed proof and separate marketing destinations.
+- **How:** Vite build, static GitHub Pages pages, consent-gated browser webcam preview, and GitHub branch/PR preparation.
+
+## Completed
+
+- Updated non-emotion-inference/compliance copy.
+- Added executive case-study cards with explicit source-data placeholders.
+- Added Aaryan/Vasu highlight placeholders.
+- Added separate Demo, Product, Use Cases, Partners, and Trust & FAQ pages.
+- Replaced the webcam coming-soon interaction with a consent-gated MediaPipe preview and stop control.
+- Reworded the disconnected demo booking UI as an Interactive Preview.
+- Added form endpoint hooks, honeypot fields, and honest non-configured/error states.
+- Configured pilot and PDF forms to submit through Formspree endpoint `https://formspree.io/f/xwlbnopd` (notification inbox: `jdisha286@gmail.com`).
+- Sent an identifiable live Formspree test; endpoint returned HTTP 200 and submission delivery was confirmed in the destination inbox.
+- Added mobile header handling for 390 px.
+- Created and pushed `feat/live-proof-case-studies` (`2b44b90`).
+
+## External blockers
+
+- Real 2h 46m event telemetry and source exports were not present.
+- Aaryan/Vasu videos were not provided.
+- Live camera/MediaPipe CDN behavior requires browser verification.
+- `gh` CLI was unavailable and stored GitHub API credentials were not available, so PR creation could not be completed from local tooling.
+- Timesheet signature/manager sign-off requires an external person/system.
+
+## Validation
+
+- `npm run build` passes.
+- `git diff --check` passes.
+- Branch push succeeded.
+- Formspree live test returned HTTP 200 and submission delivery was confirmed.
+- Pull request can be opened from: https://github.com/Dj-Insights/dj-insight-website/pull/new/feat/live-proof-case-studies
 
 ## Summary
 

@@ -220,17 +220,18 @@
 ========================================================= -->
 <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-ink/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-    <a href="#top" class="site-logo group" aria-label="DJ Insight home">
+    <a href="#top" class="site-logo group shrink-0" aria-label="DJ Insight home">
       <img src="assets/logo/wordmark-color.svg" alt="DJ Insight">
     </a>
 
     <!-- Navigation Links -->
     <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-wider text-ink2">
-      <a href="#demo" class="hover:text-brand transition-colors">Demo</a>
-      <a href="#product" class="hover:text-brand transition-colors">Product</a>
-      <a href="#use-cases" class="hover:text-brand transition-colors">Use Cases</a>
-      <a href="#partners" class="hover:text-brand transition-colors">Partners</a>
-      <a href="#trust" class="hover:text-brand transition-colors">Trust &amp; FAQ</a>
+      <a href="demo.html" class="hover:text-brand transition-colors">Demo</a>
+      <a href="product.html" class="hover:text-brand transition-colors">Product</a>
+      <a href="use-cases.html" class="hover:text-brand transition-colors">Use Cases</a>
+      <a href="case-studies.html" class="hover:text-brand transition-colors">Case Studies</a>
+      <a href="partners.html" class="hover:text-brand transition-colors">Partners</a>
+      <a href="trust.html" class="hover:text-brand transition-colors">Trust &amp; FAQ</a>
     </nav>
 
     <!-- Header CTAs -->
@@ -239,7 +240,7 @@
         <span>See a Demo</span>
         <span class="arr inline-block">↗</span>
       </button>
-      <a href="#pilot" class="pill-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white border border-ink text-xs uppercase tracking-wider hover:bg-brand hover:border-brand transition-colors">
+      <a href="#pilot" class="pill-btn hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white border border-ink text-xs uppercase tracking-wider hover:bg-brand hover:border-brand transition-colors">
         <span>Discuss a Pilot</span>
         <span class="arr inline-block">↗</span>
       </a>
@@ -373,7 +374,7 @@
           <div class="relative flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-ink/10">
             <button type="button" id="try-self-btn" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-ink/25 bg-paper hover:border-brand hover:text-brand text-xs transition-colors">
               <span class="w-2 h-2 rounded-full bg-brand/60"></span>
-              <span>Try it yourself (Webcam preview — Coming soon)</span>
+              <span>Try it yourself · Browser webcam</span>
             </button>
             <span class="font-mono text-[10px] text-mute">Move cursor to test gaze vector</span>
 
@@ -426,6 +427,7 @@
 
         <button type="button" data-scenario="event" class="scenario-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium border border-ink/20 bg-white text-ink2 hover:border-ink/50 transition-all flex items-center gap-2">
           <span>Event</span>
+          <span class="px-2 py-0.5 rounded-full bg-brand/10 text-brandDeep font-mono text-[10px] uppercase">Live Proof</span>
         </button>
       </div>
 
@@ -511,11 +513,11 @@
             </div>
           </div>
           <div class="p-3 rounded-xl bg-paper border border-ink/10">
-            <div class="font-mono text-[10px] uppercase text-mute">Comprehension Signal</div>
+            <div class="font-mono text-[10px] uppercase text-mute">Engagement Signal</div>
             <div id="demo-comp-val" class="font-mono text-lg sm:text-xl font-semibold text-ink mt-0.5">Low (Slide 7)</div>
           </div>
           <div class="p-3 rounded-xl bg-paper border border-ink/10">
-            <div class="font-mono text-[10px] uppercase text-mute">Hesitation / Brow Tension</div>
+            <div class="font-mono text-[10px] uppercase text-mute">Gaze / Posture Shift</div>
             <div id="demo-hes-val" class="font-mono text-lg sm:text-xl font-semibold text-brandDeep mt-0.5">Elevated (68%)</div>
           </div>
         </div>
@@ -526,7 +528,7 @@
             <span>Group-Level Audience Faces (15 Seats · Anonymized)</span>
             <span class="flex items-center gap-3">
               <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-ink/50 inline-block"></i> Steady</span>
-              <span class="inline-flex items-center gap-1 text-brandDeep"><i class="w-2 h-2 rounded-full bg-brand inline-block"></i> Dip / Confusion Signal</span>
+              <span class="inline-flex items-center gap-1 text-brandDeep"><i class="w-2 h-2 rounded-full bg-brand inline-block"></i> Dip / Attention Signal</span>
             </span>
           </div>
 
@@ -539,8 +541,8 @@
                 <span>● Flagged Moment</span>
                 <span id="callout-time">31:40</span>
               </div>
-              <div id="callout-title" class="text-xs sm:text-sm font-semibold text-ink mt-0.5">Confusion after Slide 7 (Formula Derivation)</div>
-              <p id="callout-desc" class="text-xs text-ink2 mt-0.5 leading-relaxed">Sustained brow tension and downward gaze drift across middle and back rows immediately following Slide 7.</p>
+              <div id="callout-title" class="text-xs sm:text-sm font-semibold text-ink mt-0.5">Attention dip after Slide 7 (Formula Derivation)</div>
+              <p id="callout-desc" class="text-xs text-ink2 mt-0.5 leading-relaxed">Sustained gaze/posture shift and downward gaze drift across middle and back rows immediately following Slide 7.</p>
             </div>
           </div>
         </div>
@@ -570,7 +572,7 @@
             </button>
             <button type="button" data-minute="31.66" class="moment-btn text-left p-2.5 rounded-xl border-2 border-brand bg-brand/5 transition-all">
               <div class="font-mono text-[10px] text-brandDeep">31:40 · 41%</div>
-              <div class="text-xs font-medium text-ink mt-0.5 leading-snug">Confusion: Slide 7</div>
+              <div class="text-xs font-medium text-ink mt-0.5 leading-snug">Attention Dip: Slide 7</div>
             </button>
             <button type="button" data-minute="41.0" class="moment-btn col-span-2 sm:col-span-1 text-left p-2.5 rounded-xl border border-ink/15 bg-paper hover:border-brand transition-all">
               <div class="font-mono text-[10px] text-brandDeep">41:00 · 44%</div>
@@ -624,8 +626,8 @@
               <div class="font-mono text-[9px] uppercase tracking-[.16em] text-mute mb-2">Observed moments</div>
               <ul id="rcp-flags" class="space-y-2">
                 <li class="rounded-xl border border-ink/10 p-3">
-                  <strong class="text-xs">31:40 Confusion after Slide 7</strong>
-                  <p class="text-[10px] text-mute mt-1">Brow tension spike; 0 hands raised at Q&amp;A.</p>
+                  <strong class="text-xs">31:40 Attention dip after Slide 7</strong>
+                  <p class="text-[10px] text-mute mt-1">Gaze/posture shift spike; 0 hands raised at Q&amp;A.</p>
                 </li>
               </ul>
             </div>
@@ -773,9 +775,9 @@
         <div class="lg:col-span-4 space-y-3">
           <div class="p-4 rounded-xl bg-paper border border-ink/15">
             <div class="font-mono text-[10px] uppercase tracking-wider text-brandDeep">Selected Highlight Moment</div>
-            <div id="dash-hl-title" class="text-base font-semibold text-ink mt-1">31:40 — Confusion After Slide 7</div>
+            <div id="dash-hl-title" class="text-base font-semibold text-ink mt-1">31:40 — Attention Dip After Slide 7</div>
             <p id="dash-hl-body" class="text-xs text-ink2 leading-relaxed mt-1.5">
-              Group attention dropped to 41% while brow tension and peer-glancing rose sharply. No verbal questions were asked when prompted at 41:00.
+              Group attention dropped to 41% while gaze/posture shift and peer-glancing rose sharply. No verbal questions were asked when prompted at 41:00.
             </p>
             <div class="mt-3 pt-3 border-t border-ink/10 flex items-center justify-between font-mono text-[11px]">
               <span class="text-mute">Coaching Tip:</span>
@@ -820,7 +822,7 @@
             <div class="w-full h-2 rounded-full bg-ink/10 mt-2.5 overflow-hidden">
               <div class="h-full bg-brand rounded-full" style="width:61%"></div>
             </div>
-            <p class="text-xs text-ink2 mt-2.5">Primary inflection zone where Slide 7 confusion clustered.</p>
+            <p class="text-xs text-ink2 mt-2.5">Primary inflection zone where Slide 7 attention dips clustered.</p>
           </div>
 
           <div class="p-4 rounded-xl bg-paper border border-ink/15">
@@ -851,7 +853,7 @@
     </div>
 
     <!-- Supplied field footage -->
-    <div class="mt-8 mb-8">
+    <div id="pitch-samples" class="mt-8 mb-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
         <div>
           <span class="font-mono text-[11px] uppercase tracking-widest text-mute">Field Footage</span>
@@ -876,11 +878,11 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="font-mono text-[10px] uppercase tracking-wider text-brandDeep">Illustrative metric graph</span>
-                <h4 class="text-sm font-semibold mt-1">Gaze sample · Focus &amp; excitement</h4>
+                <h4 class="text-sm font-semibold mt-1">Gaze sample · Focus &amp; Heat / Synchrony</h4>
               </div>
               <span class="font-mono text-[9px] uppercase px-2 py-1 rounded bg-white border border-ink/10 text-mute">Sample</span>
             </div>
-            <svg id="gaze-metric-chart" viewBox="0 0 320 170" role="img" aria-label="Illustrative focus and excitement graph for the gaze sample" class="w-full h-auto mt-2">
+            <svg id="gaze-metric-chart" viewBox="0 0 320 170" role="img" aria-label="Illustrative focus and Heat / Synchrony graph for the gaze sample" class="w-full h-auto mt-2">
               <g stroke="#1E1E1E" stroke-opacity=".08" stroke-width="1">
                 <line x1="28" y1="22" x2="308" y2="22"/><line x1="28" y1="62" x2="308" y2="62"/>
                 <line x1="28" y1="102" x2="308" y2="102"/><line x1="28" y1="142" x2="308" y2="142"/>
@@ -889,7 +891,7 @@
               <text x="14" y="106" font-family="IBM Plex Mono" font-size="9" fill="#777">50</text>
               <text x="20" y="146" font-family="IBM Plex Mono" font-size="9" fill="#777">0</text>
               <polyline id="gaze-focus-line" fill="none" stroke="#4974DD" stroke-width="2.5" points=""/>
-              <polyline id="gaze-excitement-line" fill="none" stroke="#E8553D" stroke-width="2.5" points=""/>
+              <polyline id="gaze-heatSynchrony-line" fill="none" stroke="#E8553D" stroke-width="2.5" points=""/>
               <line id="gaze-metric-marker" x1="28" y1="22" x2="28" y2="142" stroke="#1E1E1E" stroke-width="1" stroke-dasharray="3 3"/>
               <circle id="gaze-metric-dot" cx="28" cy="72" r="4" fill="#4974DD" stroke="#fff" stroke-width="2"/>
             </svg>
@@ -899,8 +901,8 @@
                 <div id="gaze-focus-value" class="font-mono text-lg font-semibold text-brandDeep">72%</div>
               </div>
               <div class="rounded-lg bg-white border border-ink/10 p-2">
-                <span class="font-mono text-[9px] uppercase text-mute">Excitement</span>
-                <div id="gaze-excitement-value" class="font-mono text-lg font-semibold text-[#E8553D]">40%</div>
+                <span class="font-mono text-[9px] uppercase text-mute">Heat / Synchrony</span>
+                <div id="gaze-heatSynchrony-value" class="font-mono text-lg font-semibold text-[#E8553D]">40%</div>
               </div>
             </div>
             <p class="text-[10px] text-mute mt-2">Illustrative preview. Real per-video analysis will replace these curves.</p>
@@ -927,11 +929,11 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="font-mono text-[10px] uppercase tracking-wider text-brandDeep">Illustrative metric graph</span>
-                <h4 class="text-sm font-semibold mt-1">Pitch sample · Focus &amp; excitement</h4>
+                <h4 class="text-sm font-semibold mt-1">Pitch sample · Focus &amp; Heat / Synchrony</h4>
               </div>
               <span class="font-mono text-[9px] uppercase px-2 py-1 rounded bg-white border border-ink/10 text-mute">Sample</span>
             </div>
-            <svg id="pitch-metric-chart" viewBox="0 0 320 170" role="img" aria-label="Illustrative focus and excitement graph for the pitch sample" class="w-full h-auto mt-2">
+            <svg id="pitch-metric-chart" viewBox="0 0 320 170" role="img" aria-label="Illustrative focus and Heat / Synchrony graph for the pitch sample" class="w-full h-auto mt-2">
               <g stroke="#1E1E1E" stroke-opacity=".08" stroke-width="1">
                 <line x1="28" y1="22" x2="308" y2="22"/><line x1="28" y1="62" x2="308" y2="62"/>
                 <line x1="28" y1="102" x2="308" y2="102"/><line x1="28" y1="142" x2="308" y2="142"/>
@@ -940,7 +942,7 @@
               <text x="14" y="106" font-family="IBM Plex Mono" font-size="9" fill="#777">50</text>
               <text x="20" y="146" font-family="IBM Plex Mono" font-size="9" fill="#777">0</text>
               <polyline id="pitch-focus-line" fill="none" stroke="#4974DD" stroke-width="2.5" points=""/>
-              <polyline id="pitch-excitement-line" fill="none" stroke="#E8553D" stroke-width="2.5" points=""/>
+              <polyline id="pitch-heatSynchrony-line" fill="none" stroke="#E8553D" stroke-width="2.5" points=""/>
               <line id="pitch-metric-marker" x1="28" y1="22" x2="28" y2="142" stroke="#1E1E1E" stroke-width="1" stroke-dasharray="3 3"/>
               <circle id="pitch-metric-dot" cx="28" cy="72" r="4" fill="#4974DD" stroke="#fff" stroke-width="2"/>
             </svg>
@@ -950,8 +952,8 @@
                 <div id="pitch-focus-value" class="font-mono text-lg font-semibold text-brandDeep">64%</div>
               </div>
               <div class="rounded-lg bg-white border border-ink/10 p-2">
-                <span class="font-mono text-[9px] uppercase text-mute">Excitement</span>
-                <div id="pitch-excitement-value" class="font-mono text-lg font-semibold text-[#E8553D]">52%</div>
+                <span class="font-mono text-[9px] uppercase text-mute">Heat / Synchrony</span>
+                <div id="pitch-heatSynchrony-value" class="font-mono text-lg font-semibold text-[#E8553D]">52%</div>
               </div>
             </div>
             <p class="text-[10px] text-mute mt-2">Illustrative preview. Real per-video analysis will replace these curves.</p>
@@ -1055,10 +1057,11 @@
           </ul>
         </div>
 
-        <form id="pdf-lead-form" class="mt-6 pt-5 border-t border-ink/10 space-y-3">
+        <form id="pdf-lead-form" class="mt-6 pt-5 border-t border-ink/10 space-y-3" data-form-endpoint="https://formspree.io/f/xwlbnopd">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
           <div>
             <label for="pdf-email" class="block font-mono text-[10px] uppercase tracking-wider text-mute mb-1">Work Email</label>
-            <input id="pdf-email" type="email" required placeholder="name@organization.com" class="w-full px-3.5 py-2.5 rounded-xl border border-ink/25 text-sm focus:outline-none focus:border-brand">
+            <input id="pdf-email" name="email" type="email" required placeholder="name@organization.com" class="w-full px-3.5 py-2.5 rounded-xl border border-ink/25 text-sm focus:outline-none focus:border-brand">
           </div>
           <button type="submit" class="w-full py-3 px-4 rounded-full bg-ink text-white text-xs sm:text-sm uppercase tracking-wider font-medium hover:bg-brand transition-colors">
             Get Sample PDF Report ↗
@@ -1093,7 +1096,7 @@
           </div>
           <h3 class="text-lg font-semibold leading-snug">Education, Coaching &amp; Corporate Training</h3>
           <p class="text-xs text-ink2 leading-relaxed mt-2.5">
-            Spot silent confusion in lectures, test-prep cohorts, and corporate workshops before drop-off happens—without scoring individual learners.
+            Spot silent attention dips in lectures, test-prep cohorts, and corporate workshops before drop-off happens—without scoring individual learners.
           </p>
         </div>
         <a href="#pilot" data-prefill-industry="Education / Coaching" class="mt-6 inline-flex items-center gap-1.5 font-mono text-xs uppercase text-ink hover:text-brand transition-colors">
@@ -1239,6 +1242,104 @@
       </div>
     </div>
 
+    <!-- Executive Case Studies -->
+    <template id="case-studies-homepage-source">
+      <div class="max-w-3xl mb-5">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-brandDeep">Executive Case Studies &amp; Proof</span>
+        <h2 class="text-3xl sm:text-4xl font-light tracking-tight mt-1">Product proof, structured for executive review.</h2>
+      </div>
+      <div class="mb-8 rounded-xl border border-amber-300/80 bg-amber-50 px-4 py-3 text-xs text-amber-950">
+        <strong>Data status:</strong> Placeholder values are shown below because verified source exports have not been provided. Replace and remove placeholders when source data is supplied.
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <article class="rounded-2xl border border-ink/15 bg-white p-6 flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-brandDeep">Case Study 01 · Event</div>
+            <span class="shrink-0 rounded-full bg-amber-100 px-2 py-1 font-mono text-[9px] uppercase text-amber-900">Placeholder</span>
+          </div>
+          <h3 class="text-xl font-semibold mt-3">Tokyo Pitch Event</h3>
+          <p class="text-xs text-mute mt-1">Duration reference: 2h 46m · source telemetry pending</p>
+          <div class="grid grid-cols-3 gap-2 mt-5">
+            <div class="rounded-xl bg-paper border border-ink/10 p-3"><div class="font-mono text-[9px] uppercase text-mute">Peak Focus</div><div class="font-mono text-lg font-semibold mt-1">0.86*</div></div>
+            <div class="rounded-xl bg-paper border border-ink/10 p-3"><div class="font-mono text-[9px] uppercase text-mute">Applause</div><div class="font-mono text-base font-semibold mt-1">55:28*</div></div>
+            <div class="rounded-xl bg-paper border border-ink/10 p-3"><div class="font-mono text-[9px] uppercase text-mute">Silent Unity</div><div class="font-mono text-base font-semibold mt-1">21:57*</div></div>
+          </div>
+          <p class="text-[10px] text-mute mt-2">*Roadmap reference only; not source-verified.</p>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div><dt class="font-mono text-[10px] uppercase text-mute">Challenge</dt><dd class="text-ink2 mt-1">Understand audience attention and synchrony across a long Japanese pitch event.</dd></div>
+            <div><dt class="font-mono text-[10px] uppercase text-mute">Measured signal</dt><dd class="text-ink2 mt-1">Focus Index and crowd synchrony timeline; source export pending.</dd></div>
+            <div><dt class="font-mono text-[10px] uppercase text-mute">Verified result</dt><dd class="text-ink2 mt-1">Pending verification: no outcome is represented as proven yet.</dd></div>
+          </dl>
+          <details class="mt-5 pt-4 border-t border-ink/10">
+            <summary class="cursor-pointer text-xs font-medium">Open metric drawer</summary>
+            <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
+              <div class="rounded-lg bg-paper p-2"><span class="text-mute">Duration</span><strong class="block">2h 46m</strong></div>
+              <div class="rounded-lg bg-paper p-2"><span class="text-mute">Telemetry samples</span><strong class="block">TBD</strong></div>
+              <div class="rounded-lg bg-paper p-2"><span class="text-mute">Aaryan clip</span><strong class="block">Pending</strong></div>
+              <div class="rounded-lg bg-paper p-2"><span class="text-mute">Vasu clip</span><strong class="block">Pending</strong></div>
+            </div>
+          </details>
+        </article>
+
+        <article class="rounded-2xl border border-ink/15 bg-white p-6">
+          <div class="flex items-start justify-between gap-3">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-brandDeep">Case Study 02 · Calibration</div>
+            <span class="shrink-0 rounded-full bg-amber-100 px-2 py-1 font-mono text-[9px] uppercase text-amber-900">Placeholder</span>
+          </div>
+          <h3 class="text-xl font-semibold mt-3">India vs. Japan Bias Audit</h3>
+          <p class="text-xs text-mute mt-1">Cross-cultural calibration proof · source audit pending</p>
+          <div class="grid grid-cols-3 gap-2 mt-5">
+            <div class="rounded-xl bg-paper border border-ink/10 p-3"><div class="font-mono text-[9px] uppercase text-mute">India N</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
+            <div class="rounded-xl bg-paper border border-ink/10 p-3"><div class="font-mono text-[9px] uppercase text-mute">Japan N</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
+            <div class="rounded-xl bg-paper border border-ink/10 p-3"><div class="font-mono text-[9px] uppercase text-mute">Bias Gap</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
+          </div>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div><dt class="font-mono text-[10px] uppercase text-mute">Challenge</dt><dd class="text-ink2 mt-1">Test whether nonverbal attention baselines transfer across India and Japan.</dd></div>
+            <div><dt class="font-mono text-[10px] uppercase text-mute">Measured signal</dt><dd class="text-ink2 mt-1">Cohort baselines, relative shift, and false-positive/error comparison.</dd></div>
+            <div><dt class="font-mono text-[10px] uppercase text-mute">Verified result</dt><dd class="text-ink2 mt-1">Pending audit: no bias or calibration claim is made yet.</dd></div>
+          </dl>
+          <details class="mt-5 pt-4 border-t border-ink/10">
+            <summary class="cursor-pointer text-xs font-medium">Open metric drawer</summary>
+            <dl class="mt-3 grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-lg bg-paper p-2"><dt class="text-mute">Baseline method</dt><dd class="font-semibold">TBD</dd></div>
+              <div class="rounded-lg bg-paper p-2"><dt class="text-mute">False-positive rate</dt><dd class="font-semibold">TBD</dd></div>
+              <div class="rounded-lg bg-paper p-2"><dt class="text-mute">Confidence interval</dt><dd class="font-semibold">TBD</dd></div>
+              <div class="rounded-lg bg-paper p-2"><dt class="text-mute">Audit status</dt><dd class="font-semibold">Pending</dd></div>
+            </dl>
+          </details>
+        </article>
+
+        <article class="rounded-2xl border border-ink/15 bg-white p-6">
+          <div class="flex items-start justify-between gap-3">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-brandDeep">Case Study 03 · Pilot</div>
+            <span class="shrink-0 rounded-full bg-amber-100 px-2 py-1 font-mono text-[9px] uppercase text-amber-900">Template</span>
+          </div>
+          <h3 class="text-xl font-semibold mt-3">Salon &amp; Customer Interaction</h3>
+          <p class="text-xs text-mute mt-1">Structured pilot template · field result pending</p>
+          <div class="grid grid-cols-3 gap-2 mt-5">
+            <div class="rounded-xl bg-paper border border-ink/10 p-3"><div class="font-mono text-[9px] uppercase text-mute">Sessions</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
+            <div class="rounded-xl bg-paper border border-ink/10 p-3"><div class="font-mono text-[9px] uppercase text-mute">Interactions</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
+            <div class="rounded-xl bg-paper border border-ink/10 p-3"><div class="font-mono text-[9px] uppercase text-mute">Validated Lift</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
+          </div>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div><dt class="font-mono text-[10px] uppercase text-mute">Challenge</dt><dd class="text-ink2 mt-1">Assess whether interaction pacing and engagement signals can guide staff coaching.</dd></div>
+            <div><dt class="font-mono text-[10px] uppercase text-mute">Measured signal</dt><dd class="text-ink2 mt-1">Gaze alignment, interaction cadence, and aggregated attention shifts.</dd></div>
+            <div><dt class="font-mono text-[10px] uppercase text-mute">Verified result</dt><dd class="text-ink2 mt-1">Pending field deployment and evaluation plan.</dd></div>
+          </dl>
+          <details class="mt-5 pt-4 border-t border-ink/10">
+            <summary class="cursor-pointer text-xs font-medium">Open metric drawer</summary>
+            <dl class="mt-3 grid grid-cols-2 gap-2 text-xs">
+              <div class="rounded-lg bg-paper p-2"><dt class="text-mute">Pilot sites</dt><dd class="font-semibold">TBD</dd></div>
+              <div class="rounded-lg bg-paper p-2"><dt class="text-mute">Duration</dt><dd class="font-semibold">TBD</dd></div>
+              <div class="rounded-lg bg-paper p-2"><dt class="text-mute">Primary KPI</dt><dd class="font-semibold">TBD</dd></div>
+              <div class="rounded-lg bg-paper p-2"><dt class="text-mute">Evaluation</dt><dd class="font-semibold">Pending</dd></div>
+            </dl>
+          </details>
+        </article>
+      </div>
+    </template>
+
     <!-- Privacy, EU AI Act Framing & Cross-Cultural Calibration -->
     <div>
       <div class="max-w-3xl mb-8">
@@ -1270,7 +1371,7 @@
           <div class="font-mono text-xs uppercase text-brandDeep font-semibold">03 · Cross-Cultural Calibration</div>
           <h3 class="text-base font-semibold">Relative Baseline Shifts</h3>
           <p class="text-xs text-ink2 leading-relaxed">
-            Rather than relying on rigid cultural stereotypes, our models track relative within-session changes—such as sudden gaze aversion or brow tension spikes after complex slides.
+            Rather than relying on rigid cultural stereotypes, our models track relative within-session changes—such as gaze-direction shifts or posture changes after complex slides.
           </p>
         </div>
       </div>
@@ -1294,11 +1395,11 @@
 
         <details class="group rounded-xl border border-ink/15 bg-white p-4">
           <summary class="flex items-center justify-between cursor-pointer font-medium text-sm list-none">
-            <span>How does TsutaeAI approach EU AI Act rules on emotion recognition?</span>
+            <span>How does TsutaeAI approach EU AI Act rules on non-verbal attention analysis?</span>
             <span class="font-mono text-mute group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="text-xs text-ink2 leading-relaxed mt-3 pt-3 border-t border-ink/10">
-            Our classroom and workplace deployments are strictly opt-in, transparent, and configured for group-level instructional feedback—never individual emotion profiling, student grading, or HR evaluation. We work with each organization’s compliance team prior to pilot launch.
+            Our classroom and workplace deployments are strictly opt-in, transparent, and configured for group-level instructional feedback—never emotion inference, individual student grading, or HR evaluation. We measure non-verbal attention and engagement signals and work with each organization’s compliance team prior to pilot launch.
           </p>
         </details>
 
@@ -1406,7 +1507,9 @@
           <span class="font-mono text-[10px] uppercase px-2.5 py-1 rounded bg-paper border border-ink/10 text-mute">Response in 1 business day</span>
         </div>
 
-        <form id="pilot-form" class="space-y-4">
+        <form id="pilot-form" class="space-y-4" data-form-endpoint="https://formspree.io/f/xwlbnopd">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
+          <input type="hidden" name="_subject" value="DJ Insight 7-Day Pilot Request">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="pilot-name" class="block font-mono text-[10px] uppercase tracking-wider text-mute mb-1">Full Name *</label>
@@ -1521,6 +1624,50 @@
   </a>
 </div>
 
+<!-- Browser-only webcam demo -->
+<div id="webcam-modal" class="hidden fixed inset-0 z-[60] bg-ink/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="webcam-modal-title">
+  <div class="bg-white rounded-2xl border border-ink/20 max-w-3xl w-full p-5 sm:p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+    <button type="button" id="close-webcam-modal" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-ink/15 grid place-items-center text-xs hover:bg-ink hover:text-white transition-colors" aria-label="Close webcam demo">✕</button>
+    <div class="font-mono text-[10px] uppercase tracking-widest text-brandDeep">Privacy-first browser demo</div>
+    <h3 id="webcam-modal-title" class="text-xl font-semibold mt-1 pr-10">Try it yourself</h3>
+    <p class="text-xs text-ink2 mt-1">Video and face landmarks are processed locally in this browser. Nothing is uploaded or stored by this demo.</p>
+
+    <div id="webcam-consent" class="mt-5 p-4 rounded-xl border border-brand/30 bg-brand/5">
+      <label class="flex gap-3 items-start text-sm">
+        <input id="webcam-consent-check" type="checkbox" class="mt-0.5">
+        <span>I consent to use my device camera for this on-device preview. I understand that no video is uploaded or stored by this page.</span>
+      </label>
+      <button type="button" id="webcam-start-btn" disabled class="mt-4 w-full sm:w-auto px-5 py-2.5 rounded-full bg-ink text-white text-xs font-medium disabled:opacity-40 disabled:cursor-not-allowed">Start camera</button>
+    </div>
+
+    <div id="webcam-workspace" class="hidden mt-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 relative rounded-xl overflow-hidden bg-ink aspect-video">
+          <video id="webcam-video" autoplay muted playsinline class="w-full h-full object-cover"></video>
+          <canvas id="webcam-overlay" class="absolute inset-0 w-full h-full"></canvas>
+        </div>
+        <div class="space-y-3">
+          <div class="p-3 rounded-xl bg-paper border border-ink/10">
+            <div class="font-mono text-[10px] uppercase text-mute">Head orientation</div>
+            <div id="head-orientation" class="text-sm font-semibold mt-1">Waiting for face</div>
+          </div>
+          <div class="p-3 rounded-xl bg-paper border border-ink/10">
+            <div class="font-mono text-[10px] uppercase text-mute">Stage focus</div>
+            <div id="stage-focus" class="text-sm font-semibold mt-1 text-mute">Waiting</div>
+          </div>
+          <div class="p-3 rounded-xl bg-brand/5 border border-brand/20">
+            <div class="font-mono text-[10px] uppercase text-mute">Attention score*</div>
+            <div id="attention-score" class="text-2xl font-semibold text-brandDeep mt-1">--</div>
+          </div>
+          <button type="button" id="webcam-stop-btn" class="w-full py-2.5 rounded-full border border-ink text-xs font-medium hover:bg-ink hover:text-white">Stop camera</button>
+        </div>
+      </div>
+      <p class="text-[10px] text-mute mt-3">*Heuristic on-device preview based on face alignment; not a clinical or emotion assessment.</p>
+    </div>
+    <div id="webcam-status" class="mt-3 text-xs text-ink2" role="status"></div>
+  </div>
+</div>
+
 <!-- =========================================================
      "SEE A DEMO" BOOKING MODAL WITH TIME-ZONE PICKER
 ========================================================= -->
@@ -1528,9 +1675,9 @@
   <div class="bg-white rounded-2xl border border-ink/20 max-w-md w-full p-6 shadow-2xl relative">
     <button type="button" id="close-demo-modal" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-ink/15 grid place-items-center text-xs hover:bg-ink hover:text-white transition-colors" aria-label="Close modal">✕</button>
 
-    <div class="font-mono text-[10px] uppercase tracking-widest text-brandDeep">20-Minute Live Walkthrough</div>
-    <h3 id="demo-modal-title" class="text-xl font-semibold mt-1">See TsutaeAI in Action</h3>
-    <p class="text-xs text-ink2 mt-1">Pick your time zone and preferred slot for a live product walkthrough with our team.</p>
+    <div class="font-mono text-[10px] uppercase tracking-widest text-brandDeep">Interactive Preview</div>
+    <h3 id="demo-modal-title" class="text-xl font-semibold mt-1">Explore a TsutaeAI Walkthrough</h3>
+    <p class="text-xs text-ink2 mt-1">This preview demonstrates scheduling UI only. No booking or calendar request is submitted.</p>
 
     <form id="demo-booking-form" class="mt-4 space-y-3.5">
       <div>
@@ -1563,12 +1710,12 @@
       </div>
 
       <button type="submit" class="w-full py-3 rounded-full bg-ink text-white text-xs uppercase tracking-wider font-medium hover:bg-brand transition-colors">
-        Confirm Demo Slot ↗
+        Preview Selected Slot ↗
       </button>
     </form>
 
     <div id="demo-booking-confirm" class="hidden mt-4 p-4 rounded-xl bg-brand/10 border border-brand/30 text-xs space-y-1.5">
-      <div class="font-mono text-[10px] uppercase font-semibold text-brandDeep">✓ Calendar Invite Sent</div>
+      <div class="font-mono text-[10px] uppercase font-semibold text-brandDeep">Interactive Preview</div>
       <p id="demo-confirm-msg" class="text-ink leading-relaxed"></p>
     </div>
   </div>
@@ -1679,11 +1826,11 @@
   const fieldMetricSeries = {
     gaze: {
       focus: [72,74,76,79,82,78,76,80,85,83,80,86,88,84,81,79,82,85,87,83],
-      excitement: [40,42,45,48,52,58,55,49,45,50,58,62,66,61,55,52,57,64,70,68]
+      heatSynchrony: [40,42,45,48,52,58,55,49,45,50,58,62,66,61,55,52,57,64,70,68]
     },
     pitch: {
       focus: [64,68,70,74,71,67,69,73,77,75,72,70,68,66,70,73,76,79,74,71],
-      excitement: [52,56,60,63,68,72,76,70,65,61,58,62,67,73,78,82,76,71,66,62]
+      heatSynchrony: [52,56,60,63,68,72,76,70,65,61,58,62,67,73,78,82,76,71,66,62]
     }
   };
 
@@ -1699,15 +1846,15 @@
   function bindFieldMetrics(videoId, prefix, series) {
     const video = document.querySelector(`#${videoId}`);
     const focusLine = document.querySelector(`#${prefix}-focus-line`);
-    const excitementLine = document.querySelector(`#${prefix}-excitement-line`);
+    const heatSynchronyLine = document.querySelector(`#${prefix}-heatSynchrony-line`);
     const marker = document.querySelector(`#${prefix}-metric-marker`);
     const dot = document.querySelector(`#${prefix}-metric-dot`);
     const focusValue = document.querySelector(`#${prefix}-focus-value`);
-    const excitementValue = document.querySelector(`#${prefix}-excitement-value`);
-    if (!video || !focusLine || !excitementLine || !marker || !dot || !focusValue || !excitementValue) return;
+    const heatSynchronyValue = document.querySelector(`#${prefix}-heatSynchrony-value`);
+    if (!video || !focusLine || !heatSynchronyLine || !marker || !dot || !focusValue || !heatSynchronyValue) return;
 
     focusLine.setAttribute('points', metricPoints(series.focus));
-    excitementLine.setAttribute('points', metricPoints(series.excitement));
+    heatSynchronyLine.setAttribute('points', metricPoints(series.heatSynchrony));
 
     function update() {
       const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 1;
@@ -1715,13 +1862,13 @@
       const index = Math.min(series.focus.length - 1, Math.round(progress * (series.focus.length - 1)));
       const x = 28 + progress * (308 - 28);
       const focus = series.focus[index];
-      const excitement = series.excitement[index];
+      const heatSynchrony = series.heatSynchrony[index];
       marker.setAttribute('x1', x.toFixed(1));
       marker.setAttribute('x2', x.toFixed(1));
       dot.setAttribute('cx', x.toFixed(1));
       dot.setAttribute('cy', (142 - focus / 100 * (142 - 22)).toFixed(1));
       focusValue.textContent = `${focus}%`;
-      excitementValue.textContent = `${excitement}%`;
+      heatSynchronyValue.textContent = `${heatSynchrony}%`;
     }
 
     ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked', 'ended'].forEach(event => video.addEventListener(event, update));
@@ -2217,7 +2364,7 @@
       cursorLabel: '14:15 — SLIDE 4',
       avgStr: '79% (STEADY PACING)',
       flags: [
-        { title: '14:15 Steady Comprehension (76%)', sub: 'Balanced pacing with minimal brow tension.' }
+        { title: '14:15 Steady Comprehension (76%)', sub: 'Balanced pacing with minimal gaze/posture shift.' }
       ],
       actions: [
         '1. Maintain current slide density up through Slide 5.',
@@ -2250,13 +2397,13 @@
       delta: '-35%',
       comp: 'Low (Slide 7)',
       hes: 'Elevated (68%)',
-      title: '31:40 — Confusion After Slide 7 (Formula Derivation)',
-      desc: 'Sustained brow tension and downward gaze drift across middle and back rows immediately following Slide 7.',
+      title: '31:40 — Attention Dip After Slide 7 (Formula Derivation)',
+      desc: 'Sustained gaze/posture shift and downward gaze drift across middle and back rows immediately following Slide 7.',
       cursorLabel: '31:40 — SLIDE 7',
       avgStr: '64% (2 DIPS DETECTED)',
       flags: [
         { title: '23:10 Attention Dip (-28%)', sub: 'Sustained gaze drift across back rows.' },
-        { title: '31:40 Confusion After Slide 7', sub: 'Brow tension spike; 0 hands raised at Q&A.' }
+        { title: '31:40 Attention Dip After Slide 7', sub: 'Gaze/posture shift spike; 0 hands raised at Q&A.' }
       ],
       actions: [
         '1. Re-explain Slide 7 with a concrete worked example.',
@@ -2271,12 +2418,12 @@
       comp: 'Unresolved',
       hes: 'High (72%)',
       title: '41:00 — “Any doubts?” Prompt (0 Hands Raised)',
-      desc: 'Despite 0 raised hands, 10 of 15 seats show elevated hesitation and unresolved brow tension from Slide 7.',
+      desc: 'Despite 0 raised hands, 10 of 15 seats show elevated hesitation and unresolved gaze/posture shift from Slide 7.',
       cursorLabel: '41:00 — Q&A SILENCE',
       avgStr: '62% (SILENT FRICTION)',
       flags: [
         { title: '23:10 Attention Dip (-28%)', sub: 'Sustained gaze drift across back rows.' },
-        { title: '31:40 Confusion After Slide 7', sub: 'Brow tension spike; 0 hands raised at Q&A.' }
+        { title: '31:40 Attention Dip After Slide 7', sub: 'Gaze/posture shift spike; 0 hands raised at Q&A.' }
       ],
       actions: [
         '1. Re-explain Slide 7 with a concrete worked example.',
@@ -2404,9 +2551,9 @@
       const wave = 0.14 * Math.sin(t * sd.sp + sd.ph);
       const rowPenalty = sd.row * 0.05;
       const lvl = clamp(baseAtt + wave - rowPenalty + 0.05, 0.18, 0.96);
-      const flagged = lvl < 0.56; // Highlight dip / confusion in brand blue
+      const flagged = lvl < 0.56; // Highlight attention dip in brand blue
 
-      // When confused/dipping, heads tilt slightly down or drift sideways
+      // When attention is dipping, heads tilt slightly down or drift sideways
       const yawDrift = flagged ? 0.32 * Math.sin(t * 0.9 + sd.ph) : 0.12 * Math.sin(t * 0.5 + sd.ph);
       const pitchDrift = flagged ? -0.18 : 0.04;
 
@@ -2551,22 +2698,145 @@
      6. UI INTERACTIONS (PICKER, RECEIPT PNG/EMAIL, DASHBOARD, FORMS, MODAL)
   --------------------------------------------------------- */
 
-  // "Try it yourself" Webcam Preview Placeholder Toast
+  // Browser-only webcam preview
   const trySelfBtn = $('#try-self-btn');
-  const trySelfToast = $('#try-self-toast');
-  trySelfBtn.addEventListener('click', () => {
-    trySelfToast.classList.toggle('hidden');
+  const webcamModal = $('#webcam-modal');
+  const webcamVideo = $('#webcam-video');
+  const webcamOverlay = $('#webcam-overlay');
+  const webcamStatus = $('#webcam-status');
+  const webcamConsentCheck = $('#webcam-consent-check');
+  const webcamStartBtn = $('#webcam-start-btn');
+  let webcamStream = null;
+  let faceLandmarker = null;
+  let webcamAnimation = 0;
+
+  function openWebcamModal() {
+    webcamModal.classList.remove('hidden');
+  }
+  function stopWebcam() {
+    cancelAnimationFrame(webcamAnimation);
+    if (webcamStream) {
+      webcamStream.getTracks().forEach(track => track.stop());
+      webcamStream = null;
+    }
+    webcamVideo.srcObject = null;
+  }
+  trySelfBtn.addEventListener('click', openWebcamModal);
+  $('#close-webcam-modal').addEventListener('click', () => {
+    stopWebcam();
+    webcamModal.classList.add('hidden');
   });
-  $('#close-toast').addEventListener('click', () => {
-    trySelfToast.classList.add('hidden');
+  $('#webcam-stop-btn').addEventListener('click', () => {
+    stopWebcam();
+    $('#webcam-workspace').classList.add('hidden');
+    $('#webcam-consent').classList.remove('hidden');
+    webcamStatus.textContent = 'Camera stopped.';
   });
+  webcamConsentCheck.addEventListener('change', () => {
+    webcamStartBtn.disabled = !webcamConsentCheck.checked;
+  });
+
+  async function initFaceLandmarker() {
+    if (faceLandmarker) return faceLandmarker;
+    const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
+    const filesetResolver = await vision.FilesetResolver.forVisionTasks(
+      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+    );
+    const options = {
+      baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task' },
+      runningMode: 'VIDEO',
+      numFaces: 1
+    };
+    try {
+      faceLandmarker = await vision.FaceLandmarker.createFromOptions(filesetResolver, {
+        ...options,
+        baseOptions: { ...options.baseOptions, delegate: 'GPU' }
+      });
+    } catch (_) {
+      faceLandmarker = await vision.FaceLandmarker.createFromOptions(filesetResolver, {
+        ...options,
+        baseOptions: { ...options.baseOptions, delegate: 'CPU' }
+      });
+    }
+    return faceLandmarker;
+  }
+
+  async function startWebcam() {
+    if (!webcamConsentCheck.checked) return;
+    try {
+      webcamStatus.textContent = 'Requesting camera permission…';
+      webcamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+      webcamVideo.srcObject = webcamStream;
+      await webcamVideo.play();
+      $('#webcam-consent').classList.add('hidden');
+      $('#webcam-workspace').classList.remove('hidden');
+      webcamStatus.textContent = 'Loading local face-landmark model…';
+      await initFaceLandmarker();
+      webcamStatus.textContent = 'Camera active. Processing remains on this device.';
+      processWebcam();
+    } catch (error) {
+      webcamStatus.textContent = `Webcam preview unavailable: ${error.message || 'camera or model access failed'}`;
+    }
+  }
+
+  function processWebcam() {
+    const ctx = webcamOverlay.getContext('2d');
+    const rect = webcamOverlay.getBoundingClientRect();
+    webcamOverlay.width = rect.width * devicePixelRatio;
+    webcamOverlay.height = rect.height * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+
+    function frame() {
+      if (!webcamStream) return;
+      if (webcamVideo.readyState >= 2 && faceLandmarker) {
+        const result = faceLandmarker.detectForVideo(webcamVideo, performance.now());
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        if (result.faceLandmarks?.length) {
+          const points = result.faceLandmarks[0];
+          ctx.fillStyle = '#4974DD';
+          ctx.strokeStyle = '#4974DD';
+          ctx.lineWidth = 1.5;
+          [33, 263, 1, 61, 291, 199].forEach(index => {
+            const point = points[index];
+            ctx.beginPath();
+            ctx.arc(point.x * rect.width, point.y * rect.height, 3, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          const leftEye = points[33];
+          const rightEye = points[263];
+          const nose = points[1];
+          const eyeMidX = (leftEye.x + rightEye.x) / 2;
+          const eyeMidY = (leftEye.y + rightEye.y) / 2;
+          const eyeDistance = Math.max(0.02, Math.hypot(rightEye.x - leftEye.x, rightEye.y - leftEye.y));
+          const yaw = ((nose.x - eyeMidX) / eyeDistance) * 22;
+          const pitch = ((nose.y - eyeMidY) / eyeDistance) * 18;
+          const yawAbs = Math.abs(yaw);
+          const pitchAbs = Math.abs(pitch);
+          const attention = Math.round(Math.max(0, Math.min(100, 100 - yawAbs * 2.2 - pitchAbs * 2)));
+          const centered = yawAbs < 10 && pitchAbs < 12;
+          $('#head-orientation').textContent = `${pitch > 5 ? 'Down' : pitch < -5 ? 'Up' : 'Level'} · ${yaw > 5 ? 'Right' : yaw < -5 ? 'Left' : 'Center'}`;
+          $('#stage-focus').textContent = centered ? 'On stage' : 'Turn toward camera';
+          $('#stage-focus').className = centered ? 'text-sm font-semibold mt-1 text-brandDeep' : 'text-sm font-semibold mt-1 text-[#B54A35]';
+          $('#attention-score').textContent = `${attention}%`;
+        } else {
+          $('#head-orientation').textContent = 'Waiting for face';
+          $('#stage-focus').textContent = 'Waiting';
+          $('#attention-score').textContent = '--';
+        }
+      }
+      webcamAnimation = requestAnimationFrame(frame);
+    }
+    frame();
+  }
+
+  webcamStartBtn.addEventListener('click', startWebcam);
 
   // Hero session timeline
   const heroMoments = [
     { position: 10, time: '04:30', title: 'Opening & intro', attention: '84%', moment: 'Opening', signal: 'Engaged', reading: 'Maintain pace' },
     { position: 32, time: '14:15', title: 'Core model', attention: '76%', moment: 'Slide 4', signal: 'Stable', reading: 'Continue' },
     { position: 51, time: '23:10', title: 'Attention dip', attention: '48%', moment: 'Mid-lecture', signal: 'Gaze drift', reading: 'Re-check pace' },
-    { position: 70, time: '31:40', title: 'Confusion after Slide 7', attention: '41%', moment: 'Slide 7', signal: 'Hesitation', reading: 'Re-explain' },
+    { position: 70, time: '31:40', title: 'Attention dip after Slide 7', attention: '41%', moment: 'Slide 7', signal: 'Hesitation', reading: 'Re-explain' },
     { position: 91, time: '41:00', title: 'Any doubts? silence', attention: '44%', moment: 'Q & A', signal: 'Low response', reading: 'Check in' }
   ];
 
@@ -2620,9 +2890,15 @@
     if (key === 'classroom') {
       scenarioNotice.classList.add('hidden');
       $('#scenario-status-pill').innerHTML = '<span>ACTIVE SCENARIO: CLASSROOM &amp; LECTURE</span>';
+    } else if (key === 'event') {
+      scenarioNoticeText.textContent = 'Event proof workspace: supplied pitch clips are available; the 2h 46m source export and synchronized telemetry JSON are not yet present in this repository.';
+      scenarioNotice.classList.remove('hidden');
+      $('#scenario-status-pill').innerHTML = '<span>ACTIVE SCENARIO: LIVE EVENT &amp; SEMINAR</span>';
+      document.querySelector('#pitch-sample-video')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
       scenarioNoticeText.textContent = `Classroom demo active — dedicated "${scenarioNames[key]}" interactive scenario is coming soon.`;
       scenarioNotice.classList.remove('hidden');
+      $('#scenario-status-pill').innerHTML = `<span>ACTIVE SCENARIO: ${scenarioNames[key].toUpperCase()}</span>`;
     }
   }
 
@@ -2765,7 +3041,7 @@
     { title: '04:30 — Opening & Concept Framing (84%)', body: 'Strong group alignment across all rows during initial problem framing.', tip: 'Keep 5-min concrete intro' },
     { title: '14:15 — Slide 4: Core Model (76%)', body: 'Steady pacing and balanced visual focus while walking through core architecture.', tip: 'Maintain slide density' },
     { title: '23:10 — Attention Dip (-28%)', body: 'Sustained gaze drift in back rows after 18 minutes of continuous lecture.', tip: 'Add 60s check-in poll at min 20' },
-    { title: '31:40 — Confusion After Slide 7 (41%)', body: 'Group attention dropped to 41% while brow tension rose sharply. Zero hands were raised at Q&A.', tip: 'Insert worked example on Slide 7' },
+    { title: '31:40 — Attention Dip After Slide 7 (41%)', body: 'Group attention dropped to 41% while gaze/posture shift rose sharply. Zero hands were raised at Q&A.', tip: 'Insert worked example on Slide 7' },
     { title: '41:00 — “Any doubts?” Silence (44%)', body: 'Unresolved hesitation persisted through Q&A despite 0 raised hands.', tip: 'Use anonymous pulse check' }
   ];
 
@@ -2781,18 +3057,34 @@
   });
 
   // Sample Report PDF Lead Capture Form
-  $('#pdf-lead-form').addEventListener('submit', e => {
+  $('#pdf-lead-form').addEventListener('submit', async e => {
     e.preventDefault();
+    const form = e.currentTarget;
     const email = $('#pdf-email').value.trim();
     if (!email) return;
-
-    // Download the supplied dummy sample report.
-    const a = document.createElement('a');
-    a.href = 'assets/DJ-Insight-Sample-Classroom-Report.pdf';
-    a.download = 'DJ-Insight-Sample-Classroom-Report.pdf';
-    a.click();
-
-    $('#pdf-lead-success').classList.remove('hidden');
+    const endpoint = form.dataset.formEndpoint?.trim();
+    if (!endpoint) {
+      $('#pdf-lead-success').innerHTML = '<strong>Backend not configured.</strong> The PDF preview is available, but lead submission is not connected.';
+      $('#pdf-lead-success').classList.remove('hidden');
+      return;
+    }
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (!response.ok) throw new Error(`Submission failed (${response.status})`);
+      $('#pdf-lead-success').innerHTML = '<strong>Request received.</strong> Downloading the sample report.';
+      $('#pdf-lead-success').classList.remove('hidden');
+      const a = document.createElement('a');
+      a.href = 'assets/DJ-Insight-Sample-Classroom-Report.pdf';
+      a.download = 'DJ-Insight-Sample-Classroom-Report.pdf';
+      a.click();
+    } catch (error) {
+      $('#pdf-lead-success').innerHTML = `<strong>Submission failed.</strong> ${error.message}`;
+      $('#pdf-lead-success').classList.remove('hidden');
+    }
   });
 
   // Prefill Industry from Use Case / Partner CTAs
@@ -2807,7 +3099,7 @@
   // Discuss a Pilot Form Submission
   const pilotForm = $('#pilot-form');
   const pilotConfirm = $('#pilot-confirmation');
-  pilotForm.addEventListener('submit', e => {
+  pilotForm.addEventListener('submit', async e => {
     e.preventDefault();
     const fd = new FormData(pilotForm);
     const name = fd.get('name');
@@ -2815,12 +3107,27 @@
     const size = fd.get('size');
     const country = fd.get('country');
     const recording = fd.get('recording');
-
-    $('#pilot-summary-text').textContent =
-      `Thanks, ${name}. We have logged your 7-day pilot request for ${industry} (${size}) in ${country}, configured for "${recording}". Our team in Shibuya will send a tailored pilot schedule to ${fd.get('email')} within one business day.`;
-
-    pilotForm.classList.add('hidden');
-    pilotConfirm.classList.remove('hidden');
+    const endpoint = pilotForm.dataset.formEndpoint?.trim();
+    if (!endpoint) {
+      $('#pilot-summary-text').textContent = 'The pilot form is ready, but no real submission endpoint is configured. Please add a Formspree/Web3Forms endpoint before production use.';
+      pilotConfirm.classList.remove('hidden');
+      return;
+    }
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: fd
+      });
+      if (!response.ok) throw new Error(`Submission failed (${response.status})`);
+      $('#pilot-summary-text').textContent =
+        `Thanks, ${name}. Your 7-day pilot request for ${industry} (${size}) in ${country}, configured for "${recording}", was submitted. We will send a tailored pilot schedule to ${fd.get('email')} within one business day.`;
+      pilotForm.classList.add('hidden');
+      pilotConfirm.classList.remove('hidden');
+    } catch (error) {
+      $('#pilot-summary-text').textContent = `Submission failed: ${error.message}`;
+      pilotConfirm.classList.remove('hidden');
+    }
   });
 
   $('#pilot-reset-btn').addEventListener('click', () => {
@@ -2868,7 +3175,7 @@
     const email = $('#demo-book-email').value.trim();
     if (!email) return;
     $('#demo-confirm-msg').textContent =
-      `Your 20-minute live TsutaeAI walkthrough is reserved for ${selectedSlot} (${tz}). Confirmation sent to ${email}.`;
+      `Interactive preview only: ${selectedSlot} (${tz}) was selected for ${email}. Nothing was booked and no calendar request was sent.`;
     $('#demo-booking-confirm').classList.remove('hidden');
   });
 })();
