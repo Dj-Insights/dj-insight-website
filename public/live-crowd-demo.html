@@ -58,7 +58,7 @@
   <script>
     const $=s=>document.querySelector(s);
     const history={focus:[],excitement:[]};
-    let mockOn=true,replay=false,ws=null,pollTimer=null,lastTick=performance.now(),frames=0;
+    let mockOn=true,replay=false,ws=null,pollTimer=null,lastTick=performance.now(),frames=0,cameraStream=null;
     const params=new URLSearchParams(location.search), wsUrl=params.get('ws'), telemetryUrl=params.get('telemetry');
     function clamp(v){return Math.max(0,Math.min(100,v))}
     function crowdState(f,e){if(e>78&&f>72)return 'Enthusiastic';if(f>68)return 'Absorbed';if(f>48)return 'Attentive';return 'Restless'}
@@ -96,7 +96,42 @@
         $('#feed-placeholder').classList.add('hidden');apply({room_focus:74,room_excitement:82,faces:Array.from({length:18},()=>({}))})
       }else{video.pause();video.removeAttribute('src');$('#feed-placeholder').classList.remove('hidden')}
     };
-    $('#camera-button').onclick=async()=>{try{const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});$('#camera').srcObject=stream;$('#feed-placeholder').classList.add('hidden');$('#camera-button').textContent='Camera enabled'}catch(e){$('#feed-placeholder').innerHTML='<div><div class="mono text-xs uppercase tracking-widest">Camera unavailable</div><p class="mt-2 text-sm">Mock feed remains active</p></div>'}};
+    $('#camera-button').onclick=async()=>{
+      if(cameraStream){
+        cameraStream.getTracks().forEach(track=>track.stop());
+        cameraStream=null;$('#camera').srcObject=null;
+        $('#camera-button').textContent='Enable camera';
+        $('#feed-placeholder').classList.remove('hidden');
+        $('#feed-placeholder').innerHTML='<div><div class="mono text-xs uppercase tracking-widest">Camera / Annotated Feed</div><p class="mt-2 text-sm">Camera stopped; mock feed remains active</p></div>';
+        return;
+      }
+      if(!window.isSecureContext){cameraUnavailable('HTTPS or localhost is required', 'Open this page on HTTPS or localhost, not an insecure network-IP URL.');return}
+      if(!navigator.mediaDevices?.getUserMedia){cameraUnavailable('Camera API unavailable', 'This browser or embedded view does not expose camera access. Try the current Chrome/Edge/Safari tab directly.');return}
+      try{
+        cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+        $('#camera').srcObject=cameraStream;
+        $('#feed-placeholder').classList.add('hidden');
+        $('#camera-button').textContent='Stop camera';
+        $('#stream-status').textContent='Camera active';
+      }catch(error){
+        const messages={
+          NotAllowedError:['Camera permission denied','Allow camera access in the browser address-bar/site permission settings, then retry.'],
+          PermissionDeniedError:['Camera permission denied','Allow camera access in the browser address-bar/site permission settings, then retry.'],
+          NotFoundError:['No camera found','Connect or enable a webcam and retry.'],
+          NotReadableError:['Camera is in use','Close another app/tab using the camera, then retry.'],
+          OverconstrainedError:['Camera cannot start','The requested camera constraints are unavailable; retry in a standard browser tab.'],
+          SecurityError:['Camera blocked','The browser or embedded viewer blocked camera access. Open the page directly over HTTPS/localhost.']
+        };
+        const [title,detail]=(messages[error.name]||['Camera unavailable',`${error.name||'UnknownError'}: ${error.message||'The browser could not start the camera.'}`]);
+        cameraUnavailable(title,detail);
+      }
+    };
+    function cameraUnavailable(title,detail){
+      $('#feed-placeholder').classList.remove('hidden');
+      $('#feed-placeholder').innerHTML=`<div><div class="mono text-xs uppercase tracking-widest">${title}</div><p class="mt-2 max-w-md text-sm">${detail}</p></div>`;
+      $('#camera-button').textContent='Retry camera';
+      $('#stream-status').textContent='Camera unavailable';
+    }
     if(wsUrl){try{ws=new WebSocket(wsUrl);ws.onopen=()=>{$('#stream-status').textContent='Live WebSocket';$('#status-dot').className='h-2 w-2 rounded-full bg-emerald-400'};ws.onmessage=e=>apply(JSON.parse(e.data));}catch(e){$('#stream-status').textContent='Mock stream (WS unavailable)'}}
     else if(telemetryUrl){pollTimer=setInterval(async()=>{try{apply(await (await fetch(telemetryUrl)).json())}catch(e){}},200)}
     requestAnimationFrame(loop);
