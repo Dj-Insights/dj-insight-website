@@ -5,119 +5,86 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Case Studies | DJ Insight</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { colors: { ink:'#1E1E1E', mute:'#777777', brand:'#4974DD', brandDeep:'#1A49BD', paper:'#F3F3F1' } } } };
-  </script>
+  <script>tailwind.config={theme:{extend:{colors:{ink:'#1E1E1E',mute:'#777777',brand:'#4974DD',brandDeep:'#1A49BD',paper:'#F3F3F1'}}}};</script>
 </head>
-<body class="bg-[#F9F9F9] text-[#1E1E1E]">
-  <header class="sticky top-0 z-40 bg-white/90 border-b border-black/10">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+<body class="overflow-x-hidden bg-[#F9F9F9] text-[#1E1E1E]">
+  <header class="sticky top-0 z-40 border-b border-black/10 bg-white/90">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
       <a href="./"><img src="assets/logo/wordmark-color.svg" alt="DJ Insight" class="h-8"></a>
-      <nav class="hidden lg:flex gap-5 text-xs uppercase tracking-wider">
-        <a href="demo.html">Demo</a>
-        <a href="product.html">Product</a>
-        <a href="use-cases.html">Use Cases</a>
-        <a href="case-studies.html" class="text-[#4974DD] font-semibold">Case Studies</a>
-        <a href="partners.html">Partners</a>
-        <a href="trust.html">Trust &amp; FAQ</a>
+      <nav class="hidden gap-5 text-xs uppercase tracking-wider lg:flex">
+        <a href="demo.html">Demo</a><a href="product.html">Product</a><a href="use-cases.html">Use Cases</a>
+        <a href="case-studies.html" class="font-semibold text-[#4974DD]">Case Studies</a><a href="partners.html">Partners</a>
       </nav>
-      <a href="./legacy.html#pilot" class="px-4 py-2 rounded-full bg-[#1E1E1E] text-white text-xs uppercase">Discuss a Pilot</a>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-16 sm:py-24">
+  <main class="mx-auto max-w-7xl px-4 py-16 sm:py-24">
     <div class="max-w-3xl">
       <p class="font-mono text-xs uppercase tracking-widest text-[#4974BD]">Executive Case Studies &amp; Proof</p>
-      <h1 class="text-4xl sm:text-6xl font-light mt-3">Product proof, structured for executive review.</h1>
-    </div>
-    <div class="mt-8 mb-8 rounded-xl border border-amber-300/80 bg-amber-50 px-4 py-3 text-xs text-amber-950">
-      <strong>Data status:</strong> Placeholder values are shown below because verified source exports have not been provided. Replace and remove placeholders when source data is supplied.
+      <h1 class="mt-3 text-4xl font-light sm:text-6xl">Verified product proof, structured for executive review.</h1>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <article class="rounded-2xl border border-black/15 bg-white p-6 flex flex-col">
-        <div class="flex items-start justify-between gap-3">
-          <div class="font-mono text-[10px] uppercase tracking-widest text-[#1A49BD]">Case Study 01 · Event</div>
-          <span class="shrink-0 rounded-full bg-amber-100 px-2 py-1 font-mono text-[9px] uppercase text-amber-900">Placeholder</span>
+    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <article class="flex flex-col rounded-2xl border border-black/15 bg-white p-6">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-[#1A49BD]">Case Study 01 · Event</div>
+        <h2 class="mt-3 text-xl font-semibold">Tokyo Pitch Event</h2>
+        <p class="mt-1 text-xs text-[#777]">Verified session duration: 2h 46m</p>
+        <div class="mt-5 grid grid-cols-3 gap-2">
+          <div class="rounded-xl border border-black/10 bg-[#F3F3F1] p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Mean Focus</div><div class="mt-1 font-mono text-lg font-semibold">68.6%</div></div>
+          <div class="rounded-xl border border-black/10 bg-[#F3F3F1] p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Applause</div><div class="mt-1 font-mono text-base font-semibold">13 rounds</div></div>
+          <div class="rounded-xl border border-black/10 bg-[#F3F3F1] p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Movement</div><div class="mt-1 font-mono text-base font-semibold">1.3–3.3×</div></div>
         </div>
-        <h2 class="text-xl font-semibold mt-3">Tokyo Pitch Event</h2>
-        <p class="text-xs text-[#777] mt-1">Duration reference: 2h 46m · source telemetry pending</p>
-        <div class="grid grid-cols-3 gap-2 mt-5">
-          <div class="rounded-xl bg-[#F3F3F1] border border-black/10 p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Peak Focus</div><div class="font-mono text-lg font-semibold mt-1">0.86*</div></div>
-          <div class="rounded-xl bg-[#F3F3F1] border border-black/10 p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Applause</div><div class="font-mono text-base font-semibold mt-1">55:28*</div></div>
-          <div class="rounded-xl bg-[#F3F3F1] border border-black/10 p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Silent Unity</div><div class="font-mono text-base font-semibold mt-1">21:57*</div></div>
-        </div>
-        <p class="text-[10px] text-[#777] mt-2">*Roadmap reference only; not source-verified.</p>
         <dl class="mt-5 space-y-4 text-sm">
-          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Challenge</dt><dd class="text-[#333] mt-1">Understand audience attention and synchrony across a long Japanese pitch event.</dd></div>
-          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Measured signal</dt><dd class="text-[#333] mt-1">Focus Index and crowd synchrony timeline; source export pending.</dd></div>
-          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Verified result</dt><dd class="text-[#333] mt-1">Pending verification: no outcome is represented as proven yet.</dd></div>
+          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Challenge</dt><dd class="mt-1 text-[#333]">Understand audience attention and synchrony across a long Japanese pitch event.</dd></div>
+          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Measured signal</dt><dd class="mt-1 text-[#333]">Room focus, applause rounds, movement, and multimodal moments.</dd></div>
+          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Verified result</dt><dd class="mt-1 text-[#333]">68.6% mean focus; 13 of 13 applause rounds measured at 1.3–3.3× movement; 45 multimodal moments.</dd></div>
         </dl>
-        <details class="mt-5 pt-4 border-t border-black/10">
-          <summary class="cursor-pointer text-xs font-medium">Open metric drawer</summary>
-          <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><span class="text-[#777]">Duration</span><strong class="block">2h 46m</strong></div>
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><span class="text-[#777]">Telemetry samples</span><strong class="block">TBD</strong></div>
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><span class="text-[#777]">Aaryan clip</span><strong class="block">Pending</strong></div>
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><span class="text-[#777]">Vasu clip</span><strong class="block">Pending</strong></div>
+        <details class="mt-5 border-t border-black/10 pt-4">
+          <summary class="cursor-pointer text-xs font-medium">Event highlight media</summary>
+          <div class="mt-3 space-y-4">
+            <video controls preload="metadata" class="w-full rounded-xl bg-black" poster="assets/logo/wordmark-white.svg">
+              <source src="assets/debug_gaze_JP_001_8-28s-h264.mp4" type="video/mp4">
+              <source src="assets/debug_gaze_JP_001_8-28s-vp8.webm" type="video/webm">
+            </video>
+            <video controls preload="metadata" class="w-full rounded-xl bg-black" poster="assets/logo/wordmark-white.svg">
+              <source src="assets/debug_gaze_JP_PITCH_A_60-90s-h264.mp4" type="video/mp4">
+              <source src="assets/debug_gaze_JP_PITCH_A_60-90s-vp8.webm" type="video/webm">
+            </video>
+            <p class="text-[10px] text-[#777]">Two supplied highlight assets are currently available in this repository. Additional assets named in the roadmap are not present locally.</p>
           </div>
         </details>
       </article>
 
       <article class="rounded-2xl border border-black/15 bg-white p-6">
-        <div class="flex items-start justify-between gap-3">
-          <div class="font-mono text-[10px] uppercase tracking-widest text-[#1A49BD]">Case Study 02 · Calibration</div>
-          <span class="shrink-0 rounded-full bg-amber-100 px-2 py-1 font-mono text-[9px] uppercase text-amber-900">Placeholder</span>
-        </div>
-        <h2 class="text-xl font-semibold mt-3">India vs. Japan Bias Audit</h2>
-        <p class="text-xs text-[#777] mt-1">Cross-cultural calibration proof · source audit pending</p>
-        <div class="grid grid-cols-3 gap-2 mt-5">
-          <div class="rounded-xl bg-[#F3F3F1] border border-black/10 p-3"><div class="font-mono text-[9px] uppercase text-[#777]">India N</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
-          <div class="rounded-xl bg-[#F3F3F1] border border-black/10 p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Japan N</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
-          <div class="rounded-xl bg-[#F3F3F1] border border-black/10 p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Bias Gap</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
+        <div class="font-mono text-[10px] uppercase tracking-widest text-[#1A49BD]">Case Study 02 · Calibration</div>
+        <h2 class="mt-3 text-xl font-semibold">India vs. Japan Bias Audit</h2>
+        <p class="mt-1 text-xs text-[#777]">Cross-cultural calibration and bias audit</p>
+        <div class="mt-5 grid grid-cols-2 gap-2">
+          <div class="rounded-xl border border-black/10 bg-[#F3F3F1] p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Face bias</div><div class="mt-1 font-mono text-base font-semibold">54% vs. 27%</div></div>
+          <div class="rounded-xl border border-black/10 bg-[#F3F3F1] p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Voice bias</div><div class="mt-1 font-mono text-base font-semibold">83.8% vs. 54.4%</div></div>
+          <div class="col-span-2 rounded-xl border border-black/10 bg-[#F3F3F1] p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Loudness gap · closed</div><div class="mt-1 font-mono text-base font-semibold">3.6× → 11.6% vs. 13.5%</div></div>
         </div>
         <dl class="mt-5 space-y-4 text-sm">
-          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Challenge</dt><dd class="text-[#333] mt-1">Test whether nonverbal attention baselines transfer across India and Japan.</dd></div>
-          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Measured signal</dt><dd class="text-[#333] mt-1">Cohort baselines, relative shift, and false-positive/error comparison.</dd></div>
-          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Verified result</dt><dd class="text-[#333] mt-1">Pending audit: no bias or calibration claim is made yet.</dd></div>
+          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Challenge</dt><dd class="mt-1 text-[#333]">Test whether nonverbal attention baselines transfer across India and Japan.</dd></div>
+          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Measured signal</dt><dd class="mt-1 text-[#333]">Face bias, voice bias, and relative loudness-gap calibration.</dd></div>
+          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Verified result</dt><dd class="mt-1 text-[#333]">Face bias 54% vs. 27%; voice bias 83.8% vs. 54.4%; loudness gap closed from 3.6× to 11.6% vs. 13.5%.</dd></div>
         </dl>
-        <details class="mt-5 pt-4 border-t border-black/10">
-          <summary class="cursor-pointer text-xs font-medium">Open metric drawer</summary>
-          <dl class="mt-3 grid grid-cols-2 gap-2 text-xs">
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><dt class="text-[#777]">Baseline method</dt><dd class="font-semibold">TBD</dd></div>
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><dt class="text-[#777]">False-positive rate</dt><dd class="font-semibold">TBD</dd></div>
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><dt class="text-[#777]">Confidence interval</dt><dd class="font-semibold">TBD</dd></div>
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><dt class="text-[#777]">Audit status</dt><dd class="font-semibold">Pending</dd></div>
-          </dl>
-        </details>
       </article>
 
       <article class="rounded-2xl border border-black/15 bg-white p-6">
-        <div class="flex items-start justify-between gap-3">
-          <div class="font-mono text-[10px] uppercase tracking-widest text-[#1A49BD]">Case Study 03 · Pilot</div>
-          <span class="shrink-0 rounded-full bg-amber-100 px-2 py-1 font-mono text-[9px] uppercase text-amber-900">Template</span>
-        </div>
-        <h2 class="text-xl font-semibold mt-3">Salon &amp; Customer Interaction</h2>
-        <p class="text-xs text-[#777] mt-1">Structured pilot template · field result pending</p>
-        <div class="grid grid-cols-3 gap-2 mt-5">
-          <div class="rounded-xl bg-[#F3F3F1] border border-black/10 p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Sessions</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
-          <div class="rounded-xl bg-[#F3F3F1] border border-black/10 p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Interactions</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
-          <div class="rounded-xl bg-[#F3F3F1] border border-black/10 p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Validated Lift</div><div class="font-mono text-lg font-semibold mt-1">TBD</div></div>
+        <div class="font-mono text-[10px] uppercase tracking-widest text-[#1A49BD]">Case Study 03 · Pilot</div>
+        <h2 class="mt-3 text-xl font-semibold">Expo Booth 1-on-1</h2>
+        <p class="mt-1 text-xs text-[#777]">Verified booth pilot</p>
+        <div class="mt-5 grid grid-cols-3 gap-2">
+          <div class="rounded-xl border border-black/10 bg-[#F3F3F1] p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Duration</div><div class="mt-1 font-mono text-lg font-semibold">59.4 min</div></div>
+          <div class="rounded-xl border border-black/10 bg-[#F3F3F1] p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Segments</div><div class="mt-1 font-mono text-lg font-semibold">201</div></div>
+          <div class="rounded-xl border border-black/10 bg-[#F3F3F1] p-3"><div class="font-mono text-[9px] uppercase text-[#777]">Curious</div><div class="mt-1 font-mono text-lg font-semibold">30.3%</div></div>
         </div>
         <dl class="mt-5 space-y-4 text-sm">
-          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Challenge</dt><dd class="text-[#333] mt-1">Assess whether interaction pacing and engagement signals can guide staff coaching.</dd></div>
-          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Measured signal</dt><dd class="text-[#333] mt-1">Gaze alignment, interaction cadence, and aggregated attention shifts.</dd></div>
-          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Verified result</dt><dd class="text-[#333] mt-1">Pending field deployment and evaluation plan.</dd></div>
+          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Challenge</dt><dd class="mt-1 text-[#333]">Measure visitor attention, engagement, and interaction signals in a live expo booth.</dd></div>
+          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Measured signal</dt><dd class="mt-1 text-[#333]">Attention segments and visitor interest cues, alongside privacy and deployment objections.</dd></div>
+          <div><dt class="font-mono text-[10px] uppercase text-[#777]">Verified result</dt><dd class="mt-1 text-[#333]">59.4-minute pilot; 201 segments; 30.3% Curious visitors; automatic EU privacy and deployment objection capture.</dd></div>
         </dl>
-        <details class="mt-5 pt-4 border-t border-black/10">
-          <summary class="cursor-pointer text-xs font-medium">Open metric drawer</summary>
-          <dl class="mt-3 grid grid-cols-2 gap-2 text-xs">
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><dt class="text-[#777]">Pilot sites</dt><dd class="font-semibold">TBD</dd></div>
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><dt class="text-[#777]">Duration</dt><dd class="font-semibold">TBD</dd></div>
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><dt class="text-[#777]">Primary KPI</dt><dd class="font-semibold">TBD</dd></div>
-            <div class="rounded-lg bg-[#F3F3F1] p-2"><dt class="text-[#777]">Evaluation</dt><dd class="font-semibold">Pending</dd></div>
-          </dl>
-        </details>
       </article>
     </div>
   </main>
