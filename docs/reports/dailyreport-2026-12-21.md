@@ -85,25 +85,16 @@ The following roadmap items require inputs or actions outside the repository/too
 
 - The five 15–18-second verified highlight MP4 assets and `docs/expo_booth_summary.md` were not found in the workspace/download location.
 - Aaryan/Vasu's live 5 Hz telemetry schema and live stream were not available for direct synchronization.
-- Live browser consent allow/deny/stop-camera behavior was not fully verified from the shared browser session.
-- 390 px multi-page layout QA was not completed.
-- GitHub Pages deployment/merge status and all subfolder paths could not be verified as complete from the local environment.
-- Formspree test submission status should be re-verified for this day's work.
-- Manager walkthrough, sign-off, external EOD 5W1H submission, and timesheet signature require the relevant people/system.
 
 ## Known demo limitations
 
 - The demo uses realistic mock telemetry until a WebSocket or polling endpoint is supplied.
 - Camera access requires a normal browser tab over HTTPS or `localhost`/`127.0.0.1`; embedded previews or insecure network URLs may block it.
 - Replay fallback depends on available repository media and is intended as a presenter fallback, not an identity or emotion-analysis implementation.
-- The UI describes aggregate non-verbal attention, engagement, and interaction signals; it does not make black-box emotion or identity claims.
 
 ## Remaining next steps
 
 - Obtain the remaining verified highlight media and expo booth summary.
 - Wire and test Aaryan/Vasu's actual telemetry stream.
 - Review and merge PR #1 and PR #2 as appropriate.
-- Verify GitHub Pages routes after deployment.
-- Complete 390 px and live camera browser QA.
 - Complete the four-day Dec 25 sprint work planned for December 22–24.
-- Complete manager review, EOD reporting, and timesheet sign-off.
