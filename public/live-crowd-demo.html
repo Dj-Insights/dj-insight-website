@@ -33,8 +33,9 @@
     @media(min-width:901px) and (max-height:780px){
       #face-bars>div:nth-child(n+3){display:none!important}#ticker>*:nth-child(n+3){display:none}header{padding-top:.35rem;padding-bottom:.35rem}header h1{font-size:1rem}main>section,main>aside{gap:.5rem}main{gap:.75rem!important;padding-top:.6rem!important}aside .panel{padding:.55rem .9rem}#focus-value,#excitement-value{font-size:clamp(2.2rem,7vh,5rem)!important}#state-badge{padding:.3rem 1rem}#face-split>div{padding:.3rem}#face-split>div>div:last-child{font-size:1rem}#feed{min-height:90px}
     }
-    body.presentation main{padding:1.25rem 2rem!important}body.presentation #focus-value,body.presentation #excitement-value{font-size:clamp(3rem,11vh,7.5rem)!important}
+    body.presentation main{padding:1.25rem 2rem 2.25rem!important}body.presentation #focus-value,body.presentation #excitement-value{font-size:clamp(3rem,11vh,7.5rem)!important}
     body.presentation #state-badge{font-size:clamp(1.5rem,4.5vh,2.6rem)}body.presentation #face-bars>div:nth-child(n+5){display:grid!important}
+    @media(min-width:901px) and (max-height:780px){body.presentation #face-bars>div:nth-child(n+5){display:none!important}}
     @media(max-width:900px){main{grid-template-columns:1fr!important}#feed{min-height:240px}}
   </style>
 </head>
@@ -63,6 +64,7 @@
   </main>
   <div id="recovery-prompt" class="hidden panel p-3 text-xs">Live stream back - <button id="switch-live" class="ml-1 underline">switch?</button></div>
   <footer id="technical" class="footer mono flex items-center gap-3 px-4 text-[10px] text-white/60"><span id="connection-pill" class="status-pill"><span id="status-dot" class="h-2 w-2 rounded-full bg-amber-400"></span><span id="stream-status">Mock stream</span></span><span id="latency">Latency —</span><span id="fps">~5 Hz</span></footer>
+  <div id="compliance-note" class="mono" style="position:fixed;right:1rem;bottom:0;height:28px;display:flex;align-items:center;font-size:9px;color:rgba(255,255,255,.45);z-index:15">Aggregate non-verbal attention, engagement and vocal/interaction signals. No emotion or identity inference.</div>
   <script>
   (() => {
     const $=s=>document.querySelector(s);
