@@ -2,66 +2,53 @@
 
 ## 5W1H
 
-- **What:** Implemented the repository-controlled Day 2 Live AV Stream Integration work for the December 25 demo.
+- **What:** Production hardening work for the December 25 Live Crowd Sentiment demo and case-study pages.
 - **Who:** DJ Insight engineering; Disha Jain.
 - **When:** December 22, 2026.
 - **Where:** `Dj-Insights/dj-insight-website`, branch `feat/dec25-live-demo-ui`.
-- **Why:** Expand the demo with per-face visibility, live event moments, resilient telemetry transport, and presentation-ready operation.
-- **How:** Static HTML/CSS/JavaScript, Vite builds, GitHub branch/commit/push operations, and HTTP/GitHub Pages checks.
+- **Why:** Prepare the demo for a conference-room projector and production static hosting.
+- **How:** Repository edits, Tailwind CLI compilation, Vite builds, Node scripts, and Git commits.
 
-## Completed
+## Verified locally
 
-- Updated the Live Crowd Sentiment Demo UI with:
-  - Room-Wide Focus and Excitement presentation gauges.
-  - A rolling 60-second sparkline capped to 300 points.
-  - Active face count and focused/neutral/distracted split.
-  - Top per-face focus indicators.
-  - A live highlight ticker for Applause Detected, Laughter/Buzz, and Silent Unity.
-  - Smooth gauge transitions and direct gauge/canvas updates.
-- Added a robust telemetry packet normalizer for the agreed payload concepts:
-  - `ts`
-  - `room_focus`
-  - `room_excitement`
-  - `room_state`
-  - `faces[]`
-  - `event_flag`
-- Added WebSocket URL support through `?ws=...`.
-- Added polling URL support through `?telemetry=...`.
-- Added WebSocket reconnect with exponential backoff.
-- Added connection status, latency display, 5 Hz-style mock telemetry, and mock/poll/live status presentation.
-- Added graceful handling for missing/invalid room values and momentarily empty faces.
-- Added an on-demand C07 replay control. The repository does not contain a C07 source clip, so the control transparently uses the currently available pitch highlight clip and labels the fallback as the available clip.
-- Added presentation full-screen mode that hides operational controls and technical status.
-- Added camera start/stop handling and camera diagnostics.
-- Preserved compliance-safe copy describing aggregate non-verbal attention, engagement, and interaction signals rather than emotion or identity inference.
-
-## Live GitHub Pages verification
-
-- GitHub Pages currently serves the `main` branch copy of the international site.
-- The live case-studies URL still showed the older placeholder page rather than the verified branch page.
-- The live demo URL returned 404.
-- This indicates the feature branches/PR changes are not yet merged and/or deployed to the live Pages branch.
-- A live GitHub Pages 404 scan and final deployment confirmation cannot be completed until PR #1/PR #2 are merged and the Pages workflow completes.
-
-## External blockers
-
-- Aaryan/Vasu did not provide a live 5 Hz stream or final telemetry endpoint through this session, so exact live synchronization could not be validated.
-- The final team schema could not be cryptographically/operationally locked through this session.
-- A 32-face C07 crowd clip was not present in the repository or downloads found.
-- Live office webcam/microphone dry-run, joint AV dry-run, manager sign-off, 5W1H external submission, and timesheet signature require Aaryan, Vasu, management, or external systems.
-- Browser QA and projector distance readability require a shared live browser/projector session.
-
-## Validation
-
-- Extracted demo JavaScript passed `node --check`.
-- `npm run build` passed.
+- Removed Tailwind CDN usage from public HTML and added a compiled `public/assets/tailwind.css`.
+- Added Tailwind CLI build and check scripts.
+- Updated `live-crowd-demo.html` with telemetry normalization, per-face breakdown, event ticker, bounded sparkline history, reconnect/replay behavior, presentation full-screen mode, and keyboard shortcuts.
+- Added `scripts/mock-telemetry-server.mjs`, `docs/live-demo-runbook.md`, `scripts/check-links.mjs`, and `scripts/encode-highlights.sh`.
+- Confirmed no prohibited compliance words (`emotion`, `mood`, `feelings`) remain in `public/*.html`.
+- Confirmed no root-relative asset/news paths were found in `public/*.html`.
+- `npm run build` passed, including the Tailwind build, Vite build, and internal link check.
 - `git diff --check` passed.
+- The mock telemetry WebSocket server started successfully in a smoke test.
+- `node --check` passed for extracted live-demo JavaScript.
 
-## Remaining next steps
+## Replay and assets
 
-- Merge/deploy the verified case-studies and demo branches.
-- Lock and test the exact 5 Hz payload with Aaryan and Vasu.
-- Connect to Aaryan's `live_crowd_demo.py` output and Vasu's fused audio excitement stream.
-- Supply a real C07 replay asset and update the fallback control.
-- Run live AV, 1920×1080/1440×900, full-screen, disconnect, and memory-soak tests.
-- Complete joint manager review and external reporting/sign-off tasks.
+- No `public/assets/c07-telemetry.json` or C07 crowd clip was found.
+- The replay control uses the existing pitch highlight clip and is labeled as “Sample clip (C07 pending)” in runtime status.
+- No C07 or other missing asset was fabricated.
+
+## Not verified
+
+- Live GitHub Pages deployment was not merged or verified from this session.
+- Browser rendering with network blocked was not visually/interaction-verified in a shared browser session.
+- Aaryan/Vasu's real live 5 Hz stream was not available, so live integration was not tested.
+- Real disconnect/reconnect behavior was smoke-tested only for the local mock server; no external stream was exercised.
+- Projector layouts, full-screen readability, camera permission behavior, and a 30-minute memory soak require human/browser sessions.
+- The real C07 replay, real highlight clips, and C07 telemetry synchronization require source assets not present in the repository.
+- Manager sign-off, external EOD submission, and timesheet signing require external participants.
+
+## Commands run
+
+- `npm run build`
+- `git diff --check`
+- `npm run check:links`
+- `node --check` on extracted live-demo JavaScript
+- Mock telemetry server smoke test on an alternate port
+
+## Remaining human actions
+
+- Manager: merge the appropriate PR(s) and deploy/verify GitHub Pages.
+- Aaryan and Vasu: lock the payload schema and provide the real live_crowd_demo.py endpoint.
+- Disha/presentation team: test the real stream, projector layouts, camera, disconnect/reconnect, replay, and 30-minute soak.
+- Source owners: provide real highlight clips and the C07 clip/telemetry with permission and sync information.
