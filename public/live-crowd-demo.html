@@ -6,135 +6,135 @@
   <title>Live Crowd Sentiment Demo | DJ Insight</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    *{box-sizing:border-box} body{margin:0;background:#090b10;color:#f5f7fb;font-family:Inter,system-ui,sans-serif} canvas{width:100%;height:100%}
-    .panel{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);border-radius:18px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-    #feed{position:relative;min-height:280px;background:radial-gradient(circle at 60% 35%,#283d68,#111827 55%,#090b10)} .face-box{position:absolute;border:2px solid #69a7ff;border-radius:12px}
-    .gauge{height:10px;background:#252a36;border-radius:999px;overflow:hidden}.gauge>span{display:block;height:100%;background:linear-gradient(90deg,#4974dd,#69d8ff);transition:width 80ms linear}
-    button{cursor:pointer}.hidden{display:none!important}@media(max-width:640px){.desktop-only{display:none}}
+    *{box-sizing:border-box}body{margin:0;background:#090b10;color:#f5f7fb;font-family:Inter,system-ui,sans-serif}
+    .panel{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);border-radius:18px}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.hidden{display:none!important}
+    #feed{position:relative;min-height:280px;background:radial-gradient(circle at 60% 35%,#283d68,#111827 55%,#090b10)}
+    #camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+    #face-layer{position:absolute;inset:0}.face-box{position:absolute;border:2px solid #69a7ff;border-radius:12px}
+    .gauge{height:12px;background:#252a36;border-radius:999px;overflow:hidden}.gauge>span{display:block;height:100%;background:linear-gradient(90deg,#4974dd,#69d8ff);transition:width .18s ease}
+    button{cursor:pointer}.ticker-item{animation:ticker-in .35s ease}.ticker-item.out{animation:ticker-out .5s ease forwards}@keyframes ticker-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}@keyframes ticker-out{to{opacity:0;transform:translateY(-8px)}}
+    #sparkline{width:100%;height:160px}.status-pill{display:inline-flex;align-items:center;gap:.45rem;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.3rem .65rem}
+    body.presentation header,body.presentation #controls,body.presentation #technical{display:none!important}body.presentation main{min-height:100vh;padding:1.5rem}
+    body.presentation .room-gauge{padding:1.25rem}body.presentation #focus-value,body.presentation #excitement-value{font-size:5.5rem}
+    @media(min-width:1200px){body:not(.presentation) #feed{min-height:360px}}
   </style>
 </head>
-<body class="overflow-x-hidden">
+<body>
   <header class="flex items-center justify-between border-b border-white/10 px-4 py-4 md:px-8">
-    <div><div class="mono text-[10px] uppercase tracking-[.25em] text-blue-300">DJ Insight · Executive Demo</div><h1 class="mt-1 text-lg font-semibold md:text-xl">Live Crowd Sentiment</h1></div>
-    <div class="mono flex items-center gap-2 text-xs text-white/70"><span id="status-dot" class="h-2 w-2 rounded-full bg-amber-400"></span><span id="stream-status">Mock stream</span></div>
+    <div><div class="mono text-[10px] uppercase tracking-[.25em] text-blue-300">DJ Insight · Executive Demo</div><h1 class="mt-1 text-xl font-semibold">Live Crowd Sentiment</h1></div>
+    <button id="presentation-button" class="rounded-full border border-white/20 px-4 py-2 text-xs">Presentation Full-Screen</button>
   </header>
-  <main class="grid min-h-[calc(100vh-73px)] gap-4 p-4 md:grid-cols-[minmax(0,1.5fr)_minmax(300px,.75fr)] md:p-8">
-    <section class="grid gap-4">
+  <main class="grid min-h-[calc(100vh-73px)] gap-4 p-4 md:grid-cols-[minmax(0,1.55fr)_minmax(330px,.75fr)] md:p-8">
+    <section class="grid content-start gap-4">
       <div id="feed" class="panel overflow-hidden">
-        <video id="camera" autoplay muted playsinline class="absolute inset-0 h-full w-full object-cover opacity-70"></video>
+        <video id="camera" autoplay muted playsinline></video>
         <div id="feed-placeholder" class="absolute inset-0 grid place-items-center text-center text-white/60"><div><div class="mono text-xs uppercase tracking-widest">Camera / Annotated Feed</div><p class="mt-2 text-sm">Enable camera or use mock feed</p></div></div>
-        <div id="face-layer" class="absolute inset-0"></div>
+        <div id="face-layer"></div>
         <button id="camera-button" class="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/60 px-4 py-2 text-xs">Enable camera</button>
       </div>
       <div class="panel p-4">
-        <div class="mb-3 flex items-center justify-between"><div class="mono text-[10px] uppercase tracking-widest text-white/60">Rolling 60-second Room Signals</div><div id="fps" class="mono text-[10px] text-white/50">0 FPS</div></div>
+        <div class="mb-3 flex items-center justify-between"><div class="mono text-[10px] uppercase tracking-widest text-white/60">Rolling 60-second Room Signals</div><div id="neutral-status" class="mono text-[10px] text-amber-300 hidden">Holding last valid state</div></div>
         <canvas id="sparkline" height="160"></canvas>
       </div>
+      <section class="panel p-4">
+        <div class="mono mb-3 text-[10px] uppercase tracking-widest text-white/60">Live Highlight Moments</div>
+        <div id="ticker" class="grid gap-2" aria-live="polite"></div>
+      </section>
     </section>
     <aside class="grid content-start gap-4">
-      <div class="panel p-5">
-        <div class="flex items-end justify-between"><div><div class="mono text-[10px] uppercase tracking-widest text-white/60">Room-Wide Focus</div><div id="focus-value" class="mt-2 text-5xl font-light">68%</div></div><div class="mono text-xs text-blue-300">FOCUS</div></div>
+      <div class="panel room-gauge p-5">
+        <div class="flex items-end justify-between"><div><div class="mono text-[10px] uppercase tracking-widest text-white/60">Room-Wide Focus</div><div id="focus-value" class="mt-2 text-5xl font-light">68%</div></div></div>
         <div class="gauge mt-5"><span id="focus-bar" style="width:68%"></span></div>
       </div>
-      <div class="panel p-5">
-        <div class="flex items-end justify-between"><div><div class="mono text-[10px] uppercase tracking-widest text-white/60">Room-Wide Excitement</div><div id="excitement-value" class="mt-2 text-5xl font-light">71%</div></div><div class="mono text-xs text-cyan-300">ENERGY</div></div>
+      <div class="panel room-gauge p-5">
+        <div class="flex items-end justify-between"><div><div class="mono text-[10px] uppercase tracking-widest text-white/60">Room-Wide Excitement</div><div id="excitement-value" class="mt-2 text-5xl font-light">71%</div></div></div>
         <div class="gauge mt-5"><span id="excitement-bar" style="width:71%"></span></div>
       </div>
       <div class="panel p-5">
         <div class="mono text-[10px] uppercase tracking-widest text-white/60">Crowd State</div>
-        <div id="state-badge" class="mt-3 inline-flex rounded-full bg-emerald-400/15 px-4 py-2 text-sm font-semibold text-emerald-300">Absorbed</div>
-        <div class="mt-5 grid grid-cols-2 gap-3">
-          <div class="rounded-xl bg-white/5 p-3"><div class="mono text-[9px] uppercase text-white/50">Faces</div><div id="faces-value" class="mt-1 text-2xl">12</div></div>
-          <div class="rounded-xl bg-white/5 p-3"><div class="mono text-[9px] uppercase text-white/50">State</div><div id="state-card" class="mt-2 text-sm">Absorbed</div></div>
-        </div>
+        <div id="state-badge" class="mt-3 inline-flex rounded-full bg-emerald-400/15 px-4 py-2 text-lg font-semibold text-emerald-300">Absorbed</div>
       </div>
-      <div class="grid grid-cols-2 gap-3">
+      <section class="panel p-5">
+        <div class="flex items-center justify-between"><div class="mono text-[10px] uppercase tracking-widest text-white/60">Active Face Breakdown</div><div id="face-count" class="text-2xl">12</div></div>
+        <div id="face-split" class="mt-4 grid grid-cols-3 gap-2 text-center"></div>
+        <div id="face-bars" class="mt-4 grid max-h-44 gap-2 overflow-hidden"></div>
+      </section>
+      <div id="controls" class="grid grid-cols-2 gap-3">
         <button id="mock-toggle" class="rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-xs">Mock stream: On</button>
-        <button id="replay-toggle" class="rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-3 py-3 text-xs">Fallback Replay</button>
+        <button id="replay-toggle" class="rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-3 py-3 text-xs">C07 Replay fallback</button>
       </div>
-      <p class="mono text-[9px] leading-relaxed text-white/40">Room-wide indicators describe aggregate non-verbal attention, engagement, and interaction signals. No emotion or identity inference.</p>
+      <div id="technical" class="mono flex flex-wrap items-center gap-2 text-[10px] text-white/50">
+        <span id="connection-pill" class="status-pill"><span id="status-dot" class="h-2 w-2 rounded-full bg-amber-400"></span><span id="stream-status">Mock stream</span></span>
+        <span id="latency">Latency —</span><span id="fps">~5 Hz</span>
+      </div>
+      <p class="mono text-[9px] leading-relaxed text-white/40">Aggregate non-verbal attention, engagement, and interaction signals. No emotion or identity inference.</p>
     </aside>
   </main>
   <script>
     const $=s=>document.querySelector(s);
-    const history={focus:[],excitement:[]};
-    let mockOn=true,replay=false,ws=null,pollTimer=null,lastTick=performance.now(),frames=0,cameraStream=null;
-    const params=new URLSearchParams(location.search), wsUrl=params.get('ws'), telemetryUrl=params.get('telemetry');
-    function clamp(v){return Math.max(0,Math.min(100,v))}
+    const params=new URLSearchParams(location.search),wsUrl=params.get('ws'),telemetryUrl=params.get('telemetry');
+    const history={focus:[],excitement:[]},tickerSeen=new Set();
+    let mockOn=true,replay=false,cameraStream=null,lastValid=null,ws=null,reconnectTimer=null,retry=500,lastPacket=0;
+    const allowedEvents=['Applause Detected','Laughter/Buzz','Silent Unity'];
+    const clamp=v=>Math.max(0,Math.min(100,Number.isFinite(+v)?+v:0));
+    const faceCategory=face=>String(face.state||face.category||face.label||'Neutral').toLowerCase();
     function crowdState(f,e){if(e>78&&f>72)return 'Enthusiastic';if(f>68)return 'Absorbed';if(f>48)return 'Attentive';return 'Restless'}
+    function normalize(payload){
+      const source=payload?.data||payload||{};
+      const focus=clamp(source.room_focus);const excitement=clamp(source.room_excitement);
+      if(!Number.isFinite(+source.room_focus)||!Number.isFinite(+source.room_excitement))return null;
+      return {ts:source.ts??Date.now(),room_focus:focus,room_excitement:excitement,room_state:source.room_state,crowd_state:source.crowd_state,faces:Array.isArray(source.faces)?source.faces:[],event_flag:source.event_flag??null};
+    }
     function apply(payload){
-      const focus=clamp(Number(payload.room_focus??payload.focus??68)); const excitement=clamp(Number(payload.room_excitement??payload.excitement??71));
-      const faces=Array.isArray(payload.faces)?payload.faces:[{},{},{},{},{},{},{},{},{},{},{},{}];
-      $('#focus-value').textContent=Math.round(focus)+'%'; $('#excitement-value').textContent=Math.round(excitement)+'%';
-      $('#focus-bar').style.width=focus+'%'; $('#excitement-bar').style.width=excitement+'%'; $('#faces-value').textContent=faces.length;
-      const state=crowdState(focus,excitement); $('#state-badge').textContent=state; $('#state-card').textContent=state;
-      history.focus.push(focus); history.excitement.push(excitement); if(history.focus.length>300){history.focus.shift();history.excitement.shift()}
-      drawFaces(faces);
+      const packet=normalize(payload);if(!packet)return;
+      lastValid={...packet};lastPacket=performance.now();$('#neutral-status').classList.add('hidden');
+      $('#focus-value').textContent=Math.round(packet.room_focus)+'%';$('#excitement-value').textContent=Math.round(packet.room_excitement)+'%';
+      $('#focus-bar').style.width=packet.room_focus+'%';$('#excitement-bar').style.width=packet.room_excitement+'%';
+      const state=packet.room_state||packet.crowd_state||crowdState(packet.room_focus,packet.room_excitement);
+      $('#state-badge').textContent=state;
+      history.focus.push(packet.room_focus);history.excitement.push(packet.room_excitement);
+      if(history.focus.length>300){history.focus.splice(0,history.focus.length-300);history.excitement.splice(0,history.excitement.length-300)}
+      drawFaces(packet.faces);updateFacePanel(packet.faces);handleEvent(packet.event_flag,packet.ts);
     }
-    function drawFaces(faces){
-      const layer=$('#face-layer'); if(!replay && !$('#camera').srcObject){layer.innerHTML=''; if(faces.length){faces.slice(0,12).forEach((_,i)=>{const b=document.createElement('div');b.className='face-box';b.style.width=(7+((i*7)%8))+'%';b.style.height=(17+((i*5)%9))+'%';b.style.left=(8+(i*17)%82)+'%';b.style.top=(18+(i*23)%55)+'%';b.style.opacity='.55';layer.appendChild(b)}}}
+    function drawFaces(faces){const layer=$('#face-layer');if(replay||cameraStream){layer.innerHTML='';return}layer.innerHTML='';faces.slice(0,32).forEach((face,i)=>{const b=document.createElement('div');b.className='face-box';b.style.width=(7+(i%4))+'%';b.style.height=(17+(i%3)*3)+'%';b.style.left=(4+(i*13)%88)+'%';b.style.top=(12+(i*19)%62)+'%';b.style.opacity='.55';layer.appendChild(b)})}
+    function updateFacePanel(faces){
+      $('#face-count').textContent=faces.length;
+      const counts={Focused:0,Neutral:0,Distracted:0};
+      faces.forEach(face=>{const c=faceCategory(face);if(c.includes('distract'))counts.Distracted++;else if(c.includes('focus')||c.includes('attent'))counts.Focused++;else counts.Neutral++});
+      const total=faces.length||1;$('#face-split').innerHTML=['Focused','Neutral','Distracted'].map(k=>`<div class="rounded-xl bg-white/5 p-2"><div class="mono text-[9px] text-white/50">${k}</div><div class="mt-1 text-lg">${Math.round(counts[k]/total*100)}%</div></div>`).join('');
+      $('#face-bars').innerHTML=faces.slice(0,8).map((face,i)=>{const f=clamp(face.focus??face.focus_score??Math.round(55+(i*7)%40));const e=clamp(face.excitement??face.excitement_score??Math.round(50+(i*9)%45));return `<div class="grid grid-cols-[38px_1fr_28px] items-center gap-2 text-[10px]"><span>F${i+1}</span><div class="h-1.5 overflow-hidden rounded-full bg-white/10"><div style="width:${f}%;height:100%;background:#69a7ff"></div></div><span>${Math.round(f)}</span></div>`}).join('');
     }
-    function mockTick(){
-      if(!mockOn||replay)return;
-      const t=performance.now()/1000;
-      apply({room_focus:68+10*Math.sin(t*.43)+2*Math.sin(t*1.7),room_excitement:71+8*Math.sin(t*.31+.8)+3*Math.sin(t*1.3),faces:Array.from({length:12},()=>({}))});
+    function handleEvent(flag,ts){if(!flag)return;const events=Array.isArray(flag)?flag:[flag];events.forEach(event=>{const text=String(event).trim().toLowerCase();const name=allowedEvents.find(v=>v.toLowerCase()===text||v.toLowerCase().includes(text)||text.includes(v.toLowerCase()));if(!name)return;const key=`${name}-${ts||Date.now()}`;if(tickerSeen.has(key))return;tickerSeen.add(key);const row=document.createElement('div');row.className='ticker-item rounded-xl border border-blue-300/20 bg-blue-300/10 px-3 py-2 text-sm';const time=document.createElement('span');time.className='mono mr-3 text-[10px] text-white/50';time.textContent=new Date(Number(ts)||Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});row.append(time,document.createTextNode(name));$('#ticker').prepend(row);while($('#ticker').children.length>5)$('#ticker').lastElementChild.remove();setTimeout(()=>{row.classList.add('out');setTimeout(()=>row.remove(),520)},7000)})}
+    function mockPacket(){const t=performance.now()/1000,f=68+10*Math.sin(t*.43)+2*Math.sin(t*1.7),e=71+8*Math.sin(t*.31+.8)+3*Math.sin(t*1.3);const faces=Array.from({length:12},(_,i)=>({state:i%5===0?'Distracted':i%3===0?'Focused':'Neutral',focus:55+(i*7)%40,excitement:50+(i*9)%45}));return {ts:Date.now(),room_focus:f,room_excitement:e,room_state:crowdState(f,e),faces,event_flag:null}}
+    function drawSparkline(){const canvas=$('#sparkline'),ctx=canvas.getContext('2d'),r=canvas.getBoundingClientRect(),dpr=devicePixelRatio||1;if(canvas.width!==Math.round(r.width*dpr)||canvas.height!==160*dpr){canvas.width=Math.round(r.width*dpr);canvas.height=160*dpr}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,160);ctx.strokeStyle='rgba(255,255,255,.08)';for(let y=20;y<160;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(r.width,y);ctx.stroke()}[['focus','#69a7ff',history.focus],['excitement','#55e6c1',history.excitement]].forEach(([,c,data])=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();data.slice(-300).forEach((v,i,a)=>{const x=a.length<2?0:i/(Math.max(1,a.length-1))*r.width,y=160-v/100*160;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()})}
+    function setConnection(text,color){$('#stream-status').textContent=text;$('#status-dot').style.background=color}
+    function connect(){
+      if(!wsUrl)return;
+      setConnection('Reconnecting','#f59e0b');let socket;try{socket=new WebSocket(wsUrl)}catch(error){scheduleReconnect();return}
+      ws=socket;socket.onopen=()=>{retry=500;setConnection('Live','#34d399');};
+      socket.onmessage=e=>{try{const packet=JSON.parse(e.data);apply(packet);const sent=Number(packet.ts||packet.data?.ts);if(sent){const ms=Math.max(0,Date.now()-sent);$('#latency').textContent=`Latency ${ms} ms`}}catch(error){setConnection('Invalid packet','#ef4444')}};
+      socket.onerror=()=>socket.close();
+      socket.onclose=()=>{setConnection('Reconnecting','#f59e0b');scheduleReconnect()};
     }
-    function drawSparkline(){
-      const canvas=$('#sparkline'),ctx=canvas.getContext('2d'),rect=canvas.getBoundingClientRect();const dpr=devicePixelRatio||1;
-      if(canvas.width!==Math.round(rect.width*dpr)){canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr)}ctx.setTransform(dpr,0,0,dpr,0,0);
-      ctx.clearRect(0,0,rect.width,rect.height);ctx.strokeStyle='rgba(255,255,255,.08)';ctx.lineWidth=1;for(let y=20;y<rect.height;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(rect.width,y);ctx.stroke()}
-      [['focus','#69a7ff',history.focus],['excitement','#55e6c1',history.excitement]].forEach(([,color,data])=>{ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();data.slice(-180).forEach((v,i,a)=>{const x=a.length<2?0:i/(Math.max(1,a.length-1))*rect.width,y=rect.height-(v/100)*rect.height;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()});
+    function scheduleReconnect(){clearTimeout(reconnectTimer);reconnectTimer=setTimeout(()=>{connect();retry=Math.min(retry*2,10000)},retry)}
+    function enterReplay(){
+      replay=true;if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}const video=$('#camera');video.src='assets/debug_gaze_JP_PITCH_A_60-90s-h264.mp4';video.loop=true;video.muted=true;video.play().catch(()=>{});$('#feed-placeholder').classList.add('hidden');$('#replay-toggle').textContent='Replay Active';setConnection('C07 fallback (available clip)','#22d3ee');
     }
-    function loop(now){frames++;if(now-lastTick>=66){mockTick();drawSparkline();if(now-lastTick<1000){ }lastTick=now}if(now%1000<67)$('#fps').textContent='~15 FPS';requestAnimationFrame(loop)}
-    $('#mock-toggle').onclick=()=>{mockOn=!mockOn;$('#mock-toggle').textContent='Mock stream: '+(mockOn?'On':'Off')};
-    $('#replay-toggle').onclick=()=>{
-      replay=!replay;$('#replay-toggle').textContent=replay?'Replay: Active':'Fallback Replay';
-      const video=$('#camera');
-      if(replay){
-        if(video.srcObject){video.srcObject.getTracks().forEach(track=>track.stop());video.srcObject=null}
-        video.removeAttribute('srcObject');video.src='assets/debug_gaze_JP_PITCH_A_60-90s-h264.mp4';video.loop=true;video.muted=true;video.play().catch(()=>{});
-        $('#feed-placeholder').classList.add('hidden');apply({room_focus:74,room_excitement:82,faces:Array.from({length:18},()=>({}))})
-      }else{video.pause();video.removeAttribute('src');$('#feed-placeholder').classList.remove('hidden')}
-    };
+    $('#replay-toggle').onclick=()=>{if(replay){replay=false;$('#camera').pause();$('#camera').removeAttribute('src');$('#feed-placeholder').classList.remove('hidden');$('#replay-toggle').textContent='C07 Replay fallback';setConnection(mockOn?'Mock stream':'Idle','#f59e0b')}else enterReplay()};
+    $('#mock-toggle').onclick=()=>{mockOn=!mockOn;$('#mock-toggle').textContent='Mock stream: '+(mockOn?'On':'Off');if(!wsUrl)setConnection(mockOn?'Mock stream':'Idle',mockOn?'#34d399':'#f59e0b')};
+    $('#presentation-button').onclick=async()=>{if(!document.fullscreenElement){try{await document.documentElement.requestFullscreen()}catch(e){}}document.body.classList.toggle('presentation')};
+    document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('presentation')});
     $('#camera-button').onclick=async()=>{
-      if(cameraStream){
-        cameraStream.getTracks().forEach(track=>track.stop());
-        cameraStream=null;$('#camera').srcObject=null;
-        $('#camera-button').textContent='Enable camera';
-        $('#feed-placeholder').classList.remove('hidden');
-        $('#feed-placeholder').innerHTML='<div><div class="mono text-xs uppercase tracking-widest">Camera / Annotated Feed</div><p class="mt-2 text-sm">Camera stopped; mock feed remains active</p></div>';
-        return;
-      }
-      if(!window.isSecureContext){cameraUnavailable('HTTPS or localhost is required', 'Open this page on HTTPS or localhost, not an insecure network-IP URL.');return}
-      if(!navigator.mediaDevices?.getUserMedia){cameraUnavailable('Camera API unavailable', 'This browser or embedded view does not expose camera access. Try the current Chrome/Edge/Safari tab directly.');return}
-      try{
-        cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
-        $('#camera').srcObject=cameraStream;
-        $('#feed-placeholder').classList.add('hidden');
-        $('#camera-button').textContent='Stop camera';
-        $('#stream-status').textContent='Camera active';
-      }catch(error){
-        const messages={
-          NotAllowedError:['Camera permission denied','Allow camera access in the browser address-bar/site permission settings, then retry.'],
-          PermissionDeniedError:['Camera permission denied','Allow camera access in the browser address-bar/site permission settings, then retry.'],
-          NotFoundError:['No camera found','Connect or enable a webcam and retry.'],
-          NotReadableError:['Camera is in use','Close another app/tab using the camera, then retry.'],
-          OverconstrainedError:['Camera cannot start','The requested camera constraints are unavailable; retry in a standard browser tab.'],
-          SecurityError:['Camera blocked','The browser or embedded viewer blocked camera access. Open the page directly over HTTPS/localhost.']
-        };
-        const [title,detail]=(messages[error.name]||['Camera unavailable',`${error.name||'UnknownError'}: ${error.message||'The browser could not start the camera.'}`]);
-        cameraUnavailable(title,detail);
-      }
+      if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;$('#camera').srcObject=null;$('#camera-button').textContent='Enable camera';$('#feed-placeholder').classList.remove('hidden');return}
+      if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){cameraUnavailable('Camera unavailable','Open directly over HTTPS or localhost in a supported browser.');return}
+      try{cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('#camera').srcObject=cameraStream;$('#feed-placeholder').classList.add('hidden');$('#camera-button').textContent='Stop camera'}catch(error){cameraUnavailable(error.name||'Camera unavailable',error.message||'Allow camera access and retry.')};
     };
-    function cameraUnavailable(title,detail){
-      $('#feed-placeholder').classList.remove('hidden');
-      $('#feed-placeholder').innerHTML=`<div><div class="mono text-xs uppercase tracking-widest">${title}</div><p class="mt-2 max-w-md text-sm">${detail}</p></div>`;
-      $('#camera-button').textContent='Retry camera';
-      $('#stream-status').textContent='Camera unavailable';
-    }
-    if(wsUrl){try{ws=new WebSocket(wsUrl);ws.onopen=()=>{$('#stream-status').textContent='Live WebSocket';$('#status-dot').className='h-2 w-2 rounded-full bg-emerald-400'};ws.onmessage=e=>apply(JSON.parse(e.data));}catch(e){$('#stream-status').textContent='Mock stream (WS unavailable)'}}
-    else if(telemetryUrl){pollTimer=setInterval(async()=>{try{apply(await (await fetch(telemetryUrl)).json())}catch(e){}},200)}
-    requestAnimationFrame(loop);
+    function cameraUnavailable(title,detail){$('#feed-placeholder').classList.remove('hidden');$('#feed-placeholder').innerHTML=`<div><div class="mono text-xs uppercase">${title}</div><p class="mt-2 text-sm">${detail}</p></div>`;$('#camera-button').textContent='Retry camera'}
+    let lastMock=0,packetCount=0,rateStart=performance.now();
+    function loop(now){if(!replay&&mockOn&&!wsUrl&&now-lastMock>=200){apply(mockPacket());lastMock=now;packetCount++}if(!wsUrl&&!replay&&mockOn)setConnection('Mock stream','#34d399');drawSparkline();if(now-rateStart>=1000){$('#fps').textContent=`~${packetCount} Hz`;packetCount=0;rateStart=now}if(lastPacket&&performance.now()-lastPacket>3000){$('#neutral-status').classList.remove('hidden');if(lastValid){apply(lastValid)}}requestAnimationFrame(loop)}
+    if(telemetryUrl){setInterval(async()=>{try{apply(await(await fetch(telemetryUrl)).json())}catch(error){setConnection('Polling unavailable','#ef4444')}},200)}
+    connect();requestAnimationFrame(loop);
   </script>
 </body>
 </html>
