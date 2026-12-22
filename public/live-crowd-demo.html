@@ -16,6 +16,8 @@
     body.presentation header,body.presentation #debug-controls,body.presentation #technical{display:none!important}body.presentation main{min-height:100vh;padding:1.5rem}body.presentation #focus-value,body.presentation #excitement-value{font-size:5.5rem}
     #recovery-prompt{position:fixed;right:1rem;bottom:3.25rem;z-index:20}.footer{position:fixed;left:0;right:0;bottom:0;min-height:28px;background:#090b10;border-top:1px solid rgba(255,255,255,.1)}
     @media(max-width:900px){main{grid-template-columns:1fr!important}#feed{min-height:240px}}
+    @media(min-height:700px) and (min-width:901px){body{height:100vh;overflow:hidden}main{height:calc(100vh - 101px);min-height:0!important;overflow:hidden}main>section{grid-template-rows:minmax(220px,32vh) 120px minmax(70px,1fr);gap:.75rem}main>aside{gap:.75rem}#feed{min-height:220px}#sparkline{height:120px}aside .panel{padding:.75rem}#face-bars{max-height:72px}.ticker-item{padding:.35rem .75rem!important}}
+    @media(min-height:700px) and (max-height:940px) and (min-width:901px){#feed{min-height:210px}main>section{grid-template-rows:minmax(210px,29vh) 105px minmax(62px,1fr)}#sparkline{height:105px}header{padding-top:.65rem!important;padding-bottom:.65rem!important}main{height:calc(100vh - 85px)}.footer{min-height:24px}}
   </style>
 </head>
 <body>
@@ -73,7 +75,7 @@
     const nodes={faceBars:[],faceRows:[],ticker:[]};
 
     function ensureNodes(){
-      for(let i=0;i<8;i++){const row=document.createElement('div');row.className='grid grid-cols-[38px_1fr_28px] items-center gap-2 text-[10px]';row.innerHTML='<span></span><div class="h-1.5 overflow-hidden rounded-full bg-white/10"><div class="h-full" style="width:0;background:#69a7ff"></div></div><span></span>';$('#face-bars').appendChild(row);nodes.faceRows.push(row);nodes.faceBars.push(row.children[1].firstElementChild)}
+      for(let i=0;i<4;i++){const row=document.createElement('div');row.className='grid grid-cols-[38px_1fr_28px] items-center gap-2 text-[10px]';row.innerHTML='<span></span><div class="h-1.5 overflow-hidden rounded-full bg-white/10"><div class="h-full" style="width:0;background:#69a7ff"></div></div><span></span>';$('#face-bars').appendChild(row);nodes.faceRows.push(row);nodes.faceBars.push(row.children[1].firstElementChild)}
       ['Focused','Neutral','Distracted'].forEach(name=>{const el=document.createElement('div');el.className='rounded-xl bg-white/5 p-2';el.innerHTML=`<div class="mono text-[9px] text-white/50">${name}</div><div class="mt-1 text-lg">0%</div>`;$('#face-split').appendChild(el);nodes[name]=el.children[1]});
     }
     ensureNodes();
