@@ -70,7 +70,7 @@
       return {ts:ts??Date.now(),room_focus:focus,room_excitement:exc,room_state:state,faces,event_flag:flags.filter(v=>EVENTS.includes(v))};
     }
 
-    const history={focus:[],excitement:[]};    let mockOn=true,replay=false,cameraStream=null,ws=null,reconnectTimer=null,retry=500,reconnectAttempts=0,lastPacketAt=0,lastValid=null,packetCount=0,rateStart=performance.now(),c07Telemetry=null,c07Clip=null;
+    const history={focus:[],excitement:[]};    let mockOn=true,replay=false,cameraStream=null,ws=null,reconnectTimer=null,retry=500,reconnectAttempts=0,lastPacketAt=0,lastValid=null,packetCount=0,rateStart=performance.now(),demoStart=performance.now(),c07Telemetry=null,c07Clip=null;
     let invalidSince=null,waiting=false,liveWasAvailable=false;
     const nodes={faceBars:[],faceRows:[],ticker:[]};
 
@@ -128,7 +128,7 @@
       if(!replay&&mockOn&&!liveMode&&now-lastMock>=200){applyPacket(mockPacket());packetCount++;lastMock=now}
       flushDom(now);drawSparkline();
       if(now-rateStart>=1000){setText($('#fps'),packetCount+' Hz');packetCount=0;rateStart=now}
-      const elapsed=lastPacketAt?now-lastPacketAt:0;
+      const elapsed=lastPacketAt?now-lastPacketAt:(liveMode?now-demoStart:0);
       if(elapsed>STALE_MS&&!replay)enterReplay('No packets');
       if(elapsed>STALE_MS+WAIT_MS&&!waiting&&lastValid){waiting=true;setText($('#state-badge'),'Waiting for signal');$('#face-split').querySelectorAll('div>div:last-child').forEach(n=>setText(n,'—'))}
       requestAnimationFrame(loop);
