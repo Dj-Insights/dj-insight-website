@@ -48,7 +48,6 @@
 
 ## Remaining human actions
 
-- Manager: merge the appropriate PR(s) and deploy/verify GitHub Pages.
 - Aaryan and Vasu: lock the payload schema and provide the real live_crowd_demo.py endpoint.
 - Disha/presentation team: test the real stream, projector layouts, camera, disconnect/reconnect, replay, and 30-minute soak.
 - Source owners: provide real highlight clips and the C07 clip/telemetry with permission and sync information.
