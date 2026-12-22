@@ -1621,7 +1621,7 @@
     <div id="webcam-workspace" class="hidden mt-5">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="md:col-span-2 relative rounded-xl overflow-hidden bg-ink aspect-video">
-          <video id="webcam-video" autoplay muted playsinline class="w-full h-full object-cover"></video>
+          <video id="webcam-video" autoplay muted playsinline preload="metadata" class="w-full h-full object-cover"></video>
           <canvas id="webcam-overlay" class="absolute inset-0 w-full h-full"></canvas>
         </div>
         <div class="space-y-3">
