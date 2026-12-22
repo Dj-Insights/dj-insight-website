@@ -15,9 +15,27 @@
     #sparkline{width:100%;height:160px}.status-pill{display:inline-flex;align-items:center;gap:.45rem;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.3rem .65rem}
     body.presentation header,body.presentation #debug-controls,body.presentation #technical{display:none!important}body.presentation main{min-height:100vh;padding:1.5rem}body.presentation #focus-value,body.presentation #excitement-value{font-size:5.5rem}
     #recovery-prompt{position:fixed;right:1rem;bottom:3.25rem;z-index:20}.footer{position:fixed;left:0;right:0;bottom:0;min-height:28px;background:#090b10;border-top:1px solid rgba(255,255,255,.1)}
+    @media(min-width:901px){
+      body{height:100vh;overflow:hidden;display:flex;flex-direction:column}
+      main{flex:1 1 auto;min-height:0!important;padding:1rem 2rem 2.25rem!important;gap:1rem}
+      main>section,main>aside{min-height:0;overflow:hidden;gap:.75rem}
+      main>section{display:flex!important;flex-direction:column}main{align-items:stretch}
+      #feed{flex:1 1 auto;min-height:140px}
+      aside .panel{padding:.85rem 1.1rem}
+      #focus-value,#excitement-value{font-size:clamp(2.6rem,7.5vh,5.5rem)!important;line-height:1}
+      aside .gauge{margin-top:.6rem}
+      #state-badge{font-size:clamp(1.1rem,3vh,1.6rem);padding:.45rem 1.2rem;margin-top:.5rem}
+      #face-split,#face-bars{margin-top:.6rem}
+    }
+    @media(min-width:901px) and (max-height:1000px){
+      #face-bars>div:nth-child(n+5){display:none!important}#ticker>*:nth-child(n+4){display:none}
+    }
+    @media(min-width:901px) and (max-height:780px){
+      #face-bars>div:nth-child(n+3){display:none!important}#ticker>*:nth-child(n+3){display:none}header{padding-top:.35rem;padding-bottom:.35rem}header h1{font-size:1rem}main>section,main>aside{gap:.5rem}main{gap:.75rem!important;padding-top:.6rem!important}aside .panel{padding:.55rem .9rem}#focus-value,#excitement-value{font-size:clamp(2.2rem,7vh,5rem)!important}#state-badge{padding:.3rem 1rem}#face-split>div{padding:.3rem}#face-split>div>div:last-child{font-size:1rem}#feed{min-height:90px}
+    }
+    body.presentation main{padding:1.25rem 2rem!important}body.presentation #focus-value,body.presentation #excitement-value{font-size:clamp(3rem,11vh,7.5rem)!important}
+    body.presentation #state-badge{font-size:clamp(1.5rem,4.5vh,2.6rem)}body.presentation #face-bars>div:nth-child(n+5){display:grid!important}
     @media(max-width:900px){main{grid-template-columns:1fr!important}#feed{min-height:240px}}
-    @media(min-height:700px) and (min-width:901px){body{height:100vh;overflow:hidden}main{height:calc(100vh - 101px);min-height:0!important;overflow:hidden}main>section{grid-template-rows:minmax(220px,32vh) 120px minmax(70px,1fr);gap:.75rem}main>aside{gap:.75rem}#feed{min-height:220px}#sparkline{height:120px}aside .panel{padding:.75rem}#face-bars{max-height:72px}.ticker-item{padding:.35rem .75rem!important}}
-    @media(min-height:700px) and (max-height:940px) and (min-width:901px){#feed{min-height:210px}main>section{grid-template-rows:minmax(210px,29vh) 105px minmax(62px,1fr)}#sparkline{height:105px}header{padding-top:.65rem!important;padding-bottom:.65rem!important}main{height:calc(100vh - 85px)}.footer{min-height:24px}}
   </style>
 </head>
 <body>
@@ -44,7 +62,6 @@
     </aside>
   </main>
   <div id="recovery-prompt" class="hidden panel p-3 text-xs">Live stream back - <button id="switch-live" class="ml-1 underline">switch?</button></div>
-  <div class="fixed bottom-8 left-4 max-w-xl text-[9px] text-white/40">Aggregate non-verbal attention, engagement and vocal/interaction signals. No emotion or identity inference.</div>
   <footer id="technical" class="footer mono flex items-center gap-3 px-4 text-[10px] text-white/60"><span id="connection-pill" class="status-pill"><span id="status-dot" class="h-2 w-2 rounded-full bg-amber-400"></span><span id="stream-status">Mock stream</span></span><span id="latency">Latency —</span><span id="fps">~5 Hz</span></footer>
   <script>
   (() => {
@@ -70,19 +87,12 @@
       return {ts:ts??Date.now(),room_focus:focus,room_excitement:exc,room_state:state,faces,event_flag:flags.filter(v=>EVENTS.includes(v))};
     }
 
-    const history={focus:[],excitement:[]};    let mockOn=true,replay=false,cameraStream=null,ws=null,reconnectTimer=null,retry=500,reconnectAttempts=0,lastPacketAt=0,lastValid=null,packetCount=0,rateStart=performance.now(),demoStart=performance.now(),c07Telemetry=null,c07Clip=null;
+    const history={focus:[],excitement:[]};    let mockOn=true,replay=false,cameraStream=null,ws=null,reconnectTimer=null,retry=500,reconnectAttempts=0,lastPacketAt=0,lastValid=null,packetCount=0,rateStart=performance.now(),c07Telemetry=null,c07Clip=null;
     let invalidSince=null,waiting=false,liveWasAvailable=false;
-    const nodes={faceBars:[],faceRows:[],ticker:[]};
-
-    if(liveMode){
-      $('#mode-pill').classList.add('hidden');
-      $('#mock-toggle').classList.add('hidden');
-      mockOn=false;
-      setText($('#fps'),'0 Hz');
-    }
+    const nodes={faceBars:[],faceRows:[],ticker:[]},lastEventAt={},EVENT_DEDUPE_MS=3000;
 
     function ensureNodes(){
-      for(let i=0;i<4;i++){const row=document.createElement('div');row.className='grid grid-cols-[38px_1fr_28px] items-center gap-2 text-[10px]';row.innerHTML='<span></span><div class="h-1.5 overflow-hidden rounded-full bg-white/10"><div class="h-full" style="width:0;background:#69a7ff"></div></div><span></span>';$('#face-bars').appendChild(row);nodes.faceRows.push(row);nodes.faceBars.push(row.children[1].firstElementChild)}
+      for(let i=0;i<8;i++){const row=document.createElement('div');row.className='grid grid-cols-[38px_1fr_28px] items-center gap-2 text-[10px]';row.innerHTML='<span></span><div class="h-1.5 overflow-hidden rounded-full bg-white/10"><div class="h-full" style="width:0;background:#69a7ff"></div></div><span></span>';$('#face-bars').appendChild(row);nodes.faceRows.push(row);nodes.faceBars.push(row.children[1].firstElementChild)}
       ['Focused','Neutral','Distracted'].forEach(name=>{const el=document.createElement('div');el.className='rounded-xl bg-white/5 p-2';el.innerHTML=`<div class="mono text-[9px] text-white/50">${name}</div><div class="mt-1 text-lg">0%</div>`;$('#face-split').appendChild(el);nodes[name]=el.children[1]});
     }
     ensureNodes();
@@ -92,8 +102,7 @@
     function setConnection(text,color){if($('#stream-status').textContent!==text)setText($('#stream-status'),text);$('#status-dot').style.background=color}
     function setMode(text){setText($('#mode-pill'),text)}
     function applyPacket(raw){
-      const packet=normalizePacket(raw);if(!packet){invalidSince=invalidSince||performance.now();return}invalidSince=null;
-      if(liveMode&&!replay)packetCount++;
+      const packet=normalizePacket(raw);if(!packet){invalidSince=invalidSince||performance.now();return}invalidSince=null;packetCount++;
       lastPacketAt=performance.now();lastValid=packet;
       if(waiting){waiting=false;setText($('#state-badge'),packet.room_state||crowdState(packet.room_focus,packet.room_excitement))}
       packetPending(packet);
@@ -117,43 +126,40 @@
       nodes.faceRows.forEach((row,i)=>{const f=faces[i];row.style.display=f?'grid':'none';if(!f)return;setText(row.children[0],f.id??'F'+(i+1));nodes.faceBars[i].style.width=(f.focus??0)+'%';setText(row.children[2],Math.round(f.focus??0))});
       const layer=$('#face-layer');if(!replay&&cameraStream){layer.replaceChildren();return}while(layer.children.length>faces.length)layer.lastElementChild.remove();faces.slice(0,32).forEach((f,i)=>{let b=layer.children[i]||document.createElement('div');if(!b.isConnected){b.className='face-box';layer.appendChild(b)}b.style.width=((f.box?.w??7)+(i%4))+'%';b.style.height=((f.box?.h??17)+(i%3)*3)+'%';b.style.left=((f.box?.x??(4+(i*13)%88)))+'%';b.style.top=((f.box?.y??(12+(i*19)%62)))+'%'});
     }
-    const lastEventAt=new Map();
-    function addEvent(name){if(!EVENTS.includes(name))return;const now=Date.now();if((now-(lastEventAt.get(name)||0))<3000)return;lastEventAt.set(name,now);let row=nodes.ticker.find(n=>n.dataset.used==='0');if(!row){row=document.createElement('div');row.className='ticker-item rounded-xl border border-blue-300/20 bg-blue-300/10 px-3 py-2 text-sm';row.innerHTML='<span class="mono mr-3 text-[10px] text-white/50"></span><span></span>';$('#ticker').prepend(row)}row.dataset.used='1';row.classList.remove('fading');row.children[0].textContent=new Date(now).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});row.children[1].textContent=name;nodes.ticker.unshift(row);while(nodes.ticker.length>TICKER_LIMIT)nodes.ticker.pop();while($('#ticker').children.length>TICKER_LIMIT)$('#ticker').lastElementChild.remove();setTimeout(()=>{row.classList.add('fading');setTimeout(()=>{row.dataset.used='0';row.remove()},520)},7000)}
+    function addEvent(name){if(!EVENTS.includes(name))return;const nowMs=Date.now();if(nowMs-(lastEventAt[name]||0)<EVENT_DEDUPE_MS)return;lastEventAt[name]=nowMs;const key=name+'-'+Date.now();let row=nodes.ticker.find(n=>n.dataset.used==='0');if(!row){row=document.createElement('div');row.className='ticker-item rounded-xl border border-blue-300/20 bg-blue-300/10 px-3 py-2 text-sm';row.innerHTML='<span class="mono mr-3 text-[10px] text-white/50"></span><span></span>';$('#ticker').prepend(row)}row.dataset.used='1';row.classList.remove('fading');row.children[0].textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});row.children[1].textContent=name;nodes.ticker.unshift(row);while(nodes.ticker.length>TICKER_LIMIT)nodes.ticker.pop();while($('#ticker').children.length>TICKER_LIMIT)$('#ticker').lastElementChild.remove();setTimeout(()=>{row.classList.add('fading');setTimeout(()=>{row.dataset.used='0';row.remove()},520)},7000)}
 
     function drawSparkline(){const c=$('#sparkline'),ctx=c.getContext('2d'),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;if(c.width!==Math.round(r.width*dpr)||c.height!==160*dpr){c.width=Math.round(r.width*dpr);c.height=160*dpr}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,160);ctx.strokeStyle='rgba(255,255,255,.08)';for(let y=20;y<160;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(r.width,y);ctx.stroke()}[['#69a7ff',history.focus],['#55e6c1',history.excitement]].forEach(([color,data])=>{ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();data.forEach((v,i,a)=>{const x=a.length<2?0:i/(Math.max(1,a.length-1))*r.width,y=160-v/100*160;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()})}
 
     function mockPacket(){const t=performance.now()/1000,f=68+10*Math.sin(t*.43)+2*Math.sin(t*1.7),e=71+8*Math.sin(t*.31+.8)+3*Math.sin(t*1.3);return {ts:Date.now(),room_focus:f,room_excitement:e,room_state:crowdState(f,e),faces:Array.from({length:12},(_,i)=>({id:'F'+(i+1),state:i%5===0?'Distracted':i%3===0?'Focused':'Neutral',focus:55+(i*7)%40,excitement:50+(i*9)%45}))}}
     let lastMock=0;
     function loop(now){
-      if(!replay&&mockOn&&!liveMode&&now-lastMock>=200){applyPacket(mockPacket());packetCount++;lastMock=now}
+      if(!replay&&mockOn&&!wsUrl&&!telemetryUrl&&now-lastMock>=200){applyPacket(mockPacket());lastMock=now}
       flushDom(now);drawSparkline();
-      if(now-rateStart>=1000){setText($('#fps'),packetCount+' Hz');packetCount=0;rateStart=now}
-      const elapsed=lastPacketAt?now-lastPacketAt:(liveMode?now-demoStart:0);
+      if(now-rateStart>=1000){setText($('#fps'),'~'+packetCount+' Hz');packetCount=0;rateStart=now}
+      const elapsed=lastPacketAt?now-lastPacketAt:0;
       if(elapsed>STALE_MS&&!replay)enterReplay('No packets');
       if(elapsed>STALE_MS+WAIT_MS&&!waiting&&lastValid){waiting=true;setText($('#state-badge'),'Waiting for signal');$('#face-split').querySelectorAll('div>div:last-child').forEach(n=>setText(n,'—'))}
       requestAnimationFrame(loop);
     }
 
     async function findC07(){if(c07Clip!==null)return c07Clip;try{const manifest='assets/'+'c07-'+'telemetry.json';const r=await fetch(manifest,{cache:'no-store'});if(r.ok)c07Telemetry=await r.json()}catch(e){c07Telemetry=null}for(const candidate of ['assets/c07.mp4','assets/c07.webm','assets/C07.mp4','assets/C07.webm']){try{const r=await fetch(candidate,{method:'HEAD'});if(r.ok){c07Clip=candidate;break}}catch(e){}}return c07Clip}
-    async function enterReplay(reason){if(replay)return;replay=true;const v=$('#camera');if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
-      v.src='assets/debug_gaze_JP_PITCH_A_60-90s-h264.mp4';v.loop=true;v.muted=true;v.play().catch(()=>{});$('#feed-placeholder').classList.add('hidden');
-      setText($('#mode-pill'),'Replay');setText($('#stream-status'),'Replay · Sample clip (C07 pending)');setText($('#replay-toggle'),'Replay Active');
-      await findC07();const synced=Array.isArray(c07Telemetry)&&c07Clip;if(synced){v.src=c07Clip;v.loop=false;v.ontimeupdate=()=>{const seconds=v.currentTime,base=Number(c07Telemetry[0]?.ts||0),scale=base>100000000000?1000:1;const packet=c07Telemetry.reduce((nearest,p)=>{const pt=Number(p.ts||p.time||base),distance=Math.abs((pt-base)/scale-seconds);return !nearest||distance<nearest.distance?{packet:p,distance}:nearest},null)?.packet;if(packet)applyPacket(packet)};v.play().catch(()=>{});setText($('#stream-status'),'Replay · C07 synchronized')}
-    }
-    function leaveReplay(){replay=false;const v=$('#camera');v.pause();v.removeAttribute('src');v.load();$('#feed-placeholder').classList.remove('hidden');setText($('#replay-toggle'),'C07 Replay fallback');}
+    async function enterReplay(reason){if(replay)return;replay=true;const v=$('#camera');if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}await findC07();const synced=Array.isArray(c07Telemetry)&&c07Clip;if(synced){v.src=c07Clip;v.ontimeupdate=()=>{const seconds=v.currentTime,base=Number(c07Telemetry[0]?.ts||0),scale=base>100000000000?1000:1;const packet=c07Telemetry.reduce((nearest,p)=>{const pt=Number(p.ts||p.time||base),distance=Math.abs((pt-base)/scale-seconds);return !nearest||distance<nearest.distance?{packet:p,distance}:nearest},null)?.packet;if(packet)applyPacket(packet)}}else v.src='assets/debug_gaze_JP_PITCH_A_60-90s-h264.mp4';v.loop=!synced;v.muted=true;v.play().catch(()=>{});$('#feed-placeholder').classList.add('hidden');setText($('#mode-pill'),'Replay');setText($('#stream-status'),synced?'Replay · C07 synchronized':'Replay · Sample clip (C07 pending)');setText($('#replay-toggle'),'Replay Active');}
+    function liveLabel(){return !liveMode?'Mock':(wsUrl?(ws&&ws.readyState===1?'Live':'Reconnecting'):'Live')}
+    function leaveReplay(){replay=false;lastPacketAt=performance.now();setMode(liveLabel());setConnection(liveMode?liveLabel():'Mock stream',liveLabel()==='Reconnecting'?'#f59e0b':'#34d399');const v=$('#camera');v.pause();v.removeAttribute('src');v.load();$('#feed-placeholder').classList.remove('hidden');setText($('#replay-toggle'),'C07 Replay fallback');}
     $('#replay-toggle').onclick=()=>replay?leaveReplay():enterReplay('Manual');
 
     function connect(){
       if(!wsUrl)return;setConnection('Reconnecting','#f59e0b');
       try{ws=new WebSocket(wsUrl)}catch(e){scheduleReconnect();return}
-      ws.onopen=()=>{retry=500;reconnectAttempts=0;setConnection('Live','#34d399');if(replay){$('#recovery-prompt').classList.remove('hidden');liveWasAvailable=true}};
+      ws.onopen=()=>{retry=500;reconnectAttempts=0;setConnection('Live','#34d399');if(!replay)setMode('Live');if(replay){$('#recovery-prompt').classList.remove('hidden');liveWasAvailable=true}};
       ws.onmessage=e=>{try{const raw=JSON.parse(e.data),sent=normalizePacket(raw)?.ts;if(sent)$('#latency').textContent='Latency '+Math.max(0,Date.now()-sent)+' ms';applyPacket(raw)}catch(e){invalidSince=invalidSince||performance.now()}};
-      ws.onerror=()=>ws.close();ws.onclose=()=>{setConnection('Reconnecting','#f59e0b');reconnectAttempts++;if(reconnectAttempts>=3)enterReplay('3 reconnect attempts');scheduleReconnect()};
+      ws.onerror=()=>ws.close();ws.onclose=()=>{setConnection('Reconnecting','#f59e0b');if(!replay)setMode('Reconnecting');reconnectAttempts++;if(reconnectAttempts>=3)enterReplay('3 reconnect attempts');scheduleReconnect()};
     }
     function scheduleReconnect(){clearTimeout(reconnectTimer);reconnectTimer=setTimeout(()=>{connect();retry=Math.min(retry*2,10000)},retry)}
     $('#switch-live').onclick=()=>{leaveReplay();$('#recovery-prompt').classList.add('hidden')};
 
-    if(telemetryUrl)setInterval(async()=>{try{applyPacket(await(await fetch(telemetryUrl)).json())}catch(e){invalidSince=invalidSince||performance.now()}},200);
+    if(telemetryUrl)setInterval(async()=>{try{applyPacket(await(await fetch(telemetryUrl)).json());setConnection('Live','#34d399');if(!replay)setMode('Live')}catch(e){invalidSince=invalidSince||performance.now();setConnection('Polling unavailable','#ef4444')}},200);
+    if(liveMode){lastPacketAt=performance.now();setMode('Connecting');setConnection('Connecting','#f59e0b');$('#mock-toggle').classList.add('hidden');$('#replay-toggle').classList.add('col-span-2')}
     connect();
 
     $('#mock-toggle').onclick=()=>{mockOn=!mockOn;$('#mock-toggle').textContent='Mock stream: '+(mockOn?'On':'Off')};
@@ -164,7 +170,7 @@
     };
     async function fullscreen(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();document.body.classList.add('presentation')}catch(e){document.body.classList.add('presentation')}}
     $('#presentation-button').onclick=fullscreen;
-    document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key.toLowerCase()==='f')fullscreen();if(e.key.toLowerCase()==='r')replay?leaveReplay():enterReplay('Keyboard');if(e.key.toLowerCase()==='m'){$('#mock-toggle').click()}});
+    document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key.toLowerCase()==='f')fullscreen();if(e.key.toLowerCase()==='r')replay?leaveReplay():enterReplay('Keyboard');if(e.key.toLowerCase()==='m'&&!liveMode){$('#mock-toggle').click()}});
     document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('presentation')});
     addEventListener('beforeunload',()=>{clearTimeout(reconnectTimer);if(ws)ws.close();if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop())});
     requestAnimationFrame(loop);
