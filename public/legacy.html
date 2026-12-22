@@ -11,29 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          ink: '#1E1E1E',
-          ink2: '#333333',
-          mute: '#777777',
-          brand: '#4974DD',
-          brandDeep: '#1A49BD',
-          line: '#DFDFDF',
-          paper: '#F9F9F9'
-        },
-        fontFamily: {
-          sans: ['Figtree', 'Noto Sans JP', 'system-ui', 'sans-serif'],
-          mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          jp: ['Noto Sans JP', 'Figtree', 'sans-serif']
-        }
-      }
-    }
-  }
-</script>
+<link rel="stylesheet" href="assets/tailwind.css">
 <style>
   :root {
     --ink: #1E1E1E;
@@ -1399,7 +1377,7 @@
             <span class="font-mono text-mute group-open:rotate-45 transition-transform">+</span>
           </summary>
           <p class="text-xs text-ink2 leading-relaxed mt-3 pt-3 border-t border-ink/10">
-            Our classroom and workplace deployments are strictly opt-in, transparent, and configured for group-level instructional feedback—never emotion inference, individual student grading, or HR evaluation. We measure non-verbal attention and engagement signals and work with each organization’s compliance team prior to pilot launch.
+            Our classroom and workplace deployments are strictly opt-in, transparent, and configured for group-level instructional feedback—never individual affective or diagnostic claims, student grading, or HR evaluation. We measure non-verbal attention and engagement signals and work with each organization’s compliance team prior to pilot launch.
           </p>
         </details>
 
@@ -1662,7 +1640,7 @@
           <button type="button" id="webcam-stop-btn" class="w-full py-2.5 rounded-full border border-ink text-xs font-medium hover:bg-ink hover:text-white">Stop camera</button>
         </div>
       </div>
-      <p class="text-[10px] text-mute mt-3">*Heuristic on-device preview based on face alignment; not a clinical or emotion assessment.</p>
+      <p class="text-[10px] text-mute mt-3">*Heuristic on-device preview based on face alignment; not a clinical or individual diagnostic assessment.</p>
     </div>
     <div id="webcam-status" class="mt-3 text-xs text-ink2" role="status"></div>
   </div>
