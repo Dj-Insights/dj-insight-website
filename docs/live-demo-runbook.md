@@ -91,3 +91,13 @@ The live packet is:
 ### 5. Stream Drop & Recovery
 - **If the live stream drops:** After 3 s with no packets (or 3 failed reconnect attempts), the page automatically switches to **Replay** mode (`Mode: Replay`) and plays the local fallback clip so the screen never freezes.
 - **Returning to live:** While in Replay, the page continues reconnecting in the background. When the live WebSocket reconnects, a prompt appears at the bottom right: **"Live stream back - switch?"**. Click **`switch?`** (or press `R` to leave Replay) to return to the live feed without losing presentation layout.
+
+## Real stream (Dec 23–25)
+
+- **URL parameter format:** `live-crowd-demo.html?ws=ws://HOST:PORT` (or `?telemetry=http://HOST:PORT/telemetry` for 5 Hz HTTP polling).
+- **HTTPS / mixed-content caveat:** An `https://` page (such as GitHub Pages) may block a plain `ws://` WebSocket endpoint due to browser mixed-content rules. On the presentation laptop, open the page from `http://127.0.0.1:4173/dj-insight-website/live-crowd-demo.html?ws=ws://HOST:PORT` (`npm run preview`) or via the local Vite dev server (`npm run dev`, port `5173`), or serve the live stream over `wss://`.
+- **Presentation laptop checklist:** Follow the **Dec 24–25 Laptop Presentation Checklist** above (100% browser zoom, display scaling verified, Do Not Disturb on, sleep off, AC power plugged in).
+- **Offline fallback:** If the real stream or Wi-Fi drops, `live-crowd-demo.html` automatically enters Replay mode using local `public/assets/` clips (or C07 synchronized replay once `public/assets/C07_demo_2min_720p.mp4` + `public/assets/c07-telemetry.json` are added). Press `M` (when no `?ws=`/`?telemetry=` param is set) for local mock mode.
+- **START COMMAND:** TO BE FILLED IN BY AARYAN
+- **ENDPOINT:** TO BE FILLED IN
+- **AUDIO FUSION NOTE FROM VASU:** TO BE FILLED IN

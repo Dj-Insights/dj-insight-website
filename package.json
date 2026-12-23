@@ -8,6 +8,7 @@
     "build:css": "tailwindcss -i ./tailwind.css -o ./public/assets/tailwind.css --minify",
     "build": "npm run build:css && vite build && npm run check:links",
     "check:links": "node scripts/check-links.mjs",
+    "check:words": "node scripts/check-words.mjs",
     "mock-telemetry": "node scripts/mock-telemetry-server.mjs",
     "soak": "node scripts/soak-test.mjs",
     "test:demo": "node scripts/demo-smoke.mjs",
