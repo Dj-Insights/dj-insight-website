@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
@@ -102,7 +103,10 @@ try {
       await page.waitForFunction(() => document.querySelector('#mode-pill')?.textContent === 'Live', null, {
         timeout: 5000
       });
-      await page.waitForTimeout(300);
+      await page.waitForFunction(() => document.querySelectorAll('#face-layer .face-box').length > 0, null, {
+        timeout: 2000
+      }).catch(() => {});
+      await page.waitForTimeout(200);
 
       if (presentation) {
         await page.keyboard.press('f');
@@ -140,6 +144,16 @@ try {
           compRect.right <= window.innerWidth + 1;
         const debugHidden = getComputedStyle(document.querySelector('#debug-controls')).display === 'none';
         const isPresentation = document.body.classList.contains('presentation');
+        const feedRect = document.querySelector('#feed').getBoundingClientRect();
+        const chipHidden = getComputedStyle(document.querySelector('#simulated-chip')).display === 'none';
+        const boxes = [...document.querySelectorAll('#face-layer .face-box')].map(b => b.getBoundingClientRect());
+        let overlappingBoxes = 0;
+        for (let i = 0; i < boxes.length; i++) {
+          for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i], b = boxes[j];
+            if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) overlappingBoxes++;
+          }
+        }
         return {
           scrollX,
           scrollY,
@@ -152,7 +166,12 @@ try {
           excTransition,
           complianceVisible,
           debugHidden,
-          isPresentation
+          isPresentation,
+          feedW: Math.round(feedRect.width),
+          feedH: Math.round(feedRect.height),
+          chipHidden,
+          boxCount: boxes.length,
+          overlappingBoxes
         };
       });
 
@@ -170,13 +189,16 @@ try {
       if (presentation && (!check.isPresentation || !check.debugHidden)) {
         vpIssues.push(`presentation mode debug controls not hidden (isPresentation=${check.isPresentation}, debugHidden=${check.debugHidden})`);
       }
+      if (!check.chipHidden) vpIssues.push('simulated-chip should be hidden in live mode');
+      if (check.boxCount === 0) vpIssues.push('expected face boxes from mock-telemetry-server in live mode');
+      if (check.overlappingBoxes > 0) vpIssues.push(`overlapping face boxes: ${check.overlappingBoxes}`);
       if (errors.length > 0) vpIssues.push(`console errors: ${errors.join(' | ')}`);
 
       if (vpIssues.length > 0) {
         console.log(`FAIL ${label}: ${vpIssues.join('; ')}`);
         failures.push(`${label}: ${vpIssues.join('; ')}`);
       } else {
-        console.log(`PASS ${label}`);
+        console.log(`PASS ${label} [feed=${check.feedW}x${check.feedH}, boxes=${check.boxCount}]`);
       }
       await context.close();
     }
@@ -207,6 +229,87 @@ try {
     failures.push(msg);
   }
   await context.close();
+
+  // Mock mode (no ?ws=): zero .face-box elements and "Simulated data" chip visible
+  {
+    const mockCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const mockPage = await mockCtx.newPage();
+    await mockPage.goto(`http://127.0.0.1:${httpPort}/live-crowd-demo.html`, { waitUntil: 'domcontentloaded' });
+    await mockPage.waitForTimeout(500);
+    const mockCheck = await mockPage.evaluate(() => ({
+      boxCount: document.querySelectorAll('#face-layer .face-box').length,
+      chipVisible: getComputedStyle(document.querySelector('#simulated-chip')).display !== 'none',
+      chipText: document.querySelector('#simulated-chip')?.textContent?.trim()
+    }));
+    if (mockCheck.boxCount !== 0 || !mockCheck.chipVisible || mockCheck.chipText !== 'Simulated data') {
+      const msg = `mock mode check failed: ${JSON.stringify(mockCheck)}`;
+      console.log(`FAIL mock mode: ${msg}`);
+      failures.push(msg);
+    } else {
+      console.log('PASS mock mode: 0 face boxes, "Simulated data" chip visible');
+    }
+    await mockCtx.close();
+  }
+
+  // Camera check with fake media device at 1920x1080 and 1280x720
+  const camBrowser = await chromium.launch({
+    headless: true,
+    args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
+  });
+  try {
+    for (const [vp, minPct] of [
+      [{ width: 1920, height: 1080 }, 0.45],
+      [{ width: 1280, height: 720 }, 0.40]
+    ]) {
+      const camCtx = await camBrowser.newContext({ viewport: vp, permissions: ['camera'] });
+      const camPage = await camCtx.newPage();
+      await camPage.goto(`http://127.0.0.1:${httpPort}/live-crowd-demo.html`, { waitUntil: 'domcontentloaded' });
+      await camPage.click('#camera-button');
+      await camPage.waitForFunction(() => {
+        const v = document.querySelector('#camera');
+        return v && v.srcObject && v.videoWidth > 0 && v.videoHeight > 0;
+      }, null, { timeout: 5000 });
+      await camPage.waitForTimeout(300);
+
+      const camCheck = await camPage.evaluate(() => {
+        const v = document.querySelector('#camera');
+        const feed = document.querySelector('#feed').getBoundingClientRect();
+        const vr = v.getBoundingClientRect();
+        const style = getComputedStyle(v);
+        return {
+          objectFit: style.objectFit,
+          mirrored: v.classList.contains('mirror'),
+          videoW: v.videoWidth,
+          videoH: v.videoHeight,
+          elemW: Math.round(vr.width),
+          elemH: Math.round(vr.height),
+          feedW: Math.round(feed.width),
+          feedH: Math.round(feed.height),
+          boxCount: document.querySelectorAll('#face-layer .face-box').length
+        };
+      });
+
+      const shotPath = path.join(os.tmpdir(), `live-crowd-demo-cam-${vp.width}x${vp.height}.png`);
+      await camPage.screenshot({ path: shotPath });
+
+      const issues = [];
+      if (camCheck.objectFit !== 'contain') issues.push(`object-fit=${camCheck.objectFit}`);
+      if (!camCheck.mirrored) issues.push('camera not mirrored');
+      if (camCheck.videoW <= 0 || camCheck.videoH <= 0) issues.push('missing video dimensions');
+      if (camCheck.feedH < vp.height * minPct) issues.push(`#feed height ${camCheck.feedH} < ${minPct * 100}% of ${vp.height}`);
+      if (camCheck.boxCount !== 0) issues.push(`expected 0 .face-box with camera on, got ${camCheck.boxCount}`);
+
+      if (issues.length > 0) {
+        console.log(`FAIL camera ${vp.width}x${vp.height}: ${issues.join('; ')}`);
+        failures.push(`camera ${vp.width}x${vp.height}: ${issues.join('; ')}`);
+      } else {
+        console.log(`PASS camera ${vp.width}x${vp.height} [feed=${camCheck.feedW}x${camCheck.feedH} (${((camCheck.feedH / vp.height) * 100).toFixed(1)}%), video=${camCheck.videoW}x${camCheck.videoH}, screenshot=${shotPath}]`);
+      }
+      await camCtx.close();
+    }
+  } finally {
+    await camBrowser.close();
+  }
 
   if (failures.length > 0) {
     console.error('DEMO SMOKE TEST FAILED');
