@@ -9,7 +9,7 @@ from reportlab.pdfgen import canvas
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "assets" / "DJ-Insight-Sample-Classroom-Report.pdf"
+OUTPUT = ROOT / "public" / "assets" / "DJ-Insight-Sample-Classroom-Report.pdf"
 FONT_DIR = Path(r"C:\Windows\Fonts")
 
 pdfmetrics.registerFont(TTFont("DJSans", str(FONT_DIR / "segoeui.ttf")))
@@ -64,7 +64,7 @@ def wrap(c, x, y, value, width, size=10, leading=14, font="DJSans", color=INK):
 def header(c, page, section):
     c.setFillColor(INK)
     c.rect(0, HEIGHT - 74, WIDTH, 74, fill=1, stroke=0)
-    mark = ImageReader(str(ROOT / "assets" / "logo" / "mark-color-dark-1024.png"))
+    mark = ImageReader(str(ROOT / "public" / "assets" / "logo" / "mark-color-dark-1024.png"))
     c.drawImage(mark, MARGIN, HEIGHT - 58, width=38, height=38, mask="auto")
     text(c, MARGIN + 48, HEIGHT - 40, "DJ INSIGHT", 16, "DJSansBold", white)
     text(c, MARGIN + 48, HEIGHT - 57, "TSUTAEAI  /  SAMPLE CLASSROOM REPORT", 8, "DJMono", HexColor("#BFD0FF"))

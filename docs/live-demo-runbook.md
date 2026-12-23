@@ -60,3 +60,34 @@ The live packet is:
 6. **Replay:** press `R` to toggle replay.
 7. **Invalid/empty:** run `--invalid-packets` or `--empty-faces`; confirm neutral/waiting behavior rather than NaN or accidental 0%.
 8. **30-minute memory soak:** open in a supported browser, use live or mock 5 Hz data for 30 minutes, record heap/task-manager trend, and verify no continuously growing DOM, socket, or timer count.
+
+## Dec 24–25 Laptop Presentation Checklist
+
+### 1. Display, Browser & OS Prep
+- **Browser zoom:** Set to **100%** (`Ctrl+0` / `Cmd+0`).
+- **Display scaling:** Verify OS display scaling (e.g., Windows 100% or 125% at 1080p/1440p) so panels fit without clipping; test `live-crowd-demo.html` on the presentation monitor/projector before going live.
+- **Notifications & Sleep:** Turn **Do Not Disturb / Focus Assist** on, disable OS sleep/screen-lock, and close chat/email apps.
+- **Battery & Power:** Plug in the AC adapter and set power mode to **Best Performance** so CPU/WebGL/video decoding does not throttle.
+
+### 2. Network: Wi-Fi vs. Offline Behaviour
+- **With Wi-Fi / Live Stream:** Connect to the venue network and verify the WebSocket (`?ws=wss://...` or `?ws=ws://localhost:PORT`) or polling (`?telemetry=...`) endpoint is reachable.
+- **Offline / Venue Wi-Fi Failure:** `live-crowd-demo.html` works offline when served locally (`npm run preview` or `vite`)—the sample replay clip (`assets/debug_gaze_JP_PITCH_A_60-90s-h264.mp4`) and mock mode (`M`) are bundled locally in `public/assets/` with no external CDN dependency. (Note: the separate "Try it yourself" browser webcam modal on `legacy.html` loads MediaPipe from CDN and requires internet access.)
+
+### 3. Starting the Stream
+- **Mock server (local rehearsal / fallback):**
+  ```powershell
+  node scripts/mock-telemetry-server.mjs --port 8787
+  ```
+  Then open:
+  `http://127.0.0.1:5173/dj-insight-website/live-crowd-demo.html?ws=ws://localhost:8787`
+- **Real stream:** Point `?ws=` to the live telemetry WebSocket URL (use `wss://` when opening the HTTPS GitHub Pages site):
+  `https://dj-insights.github.io/dj-insight-website/live-crowd-demo.html?ws=wss://<YOUR_STREAM_HOST>`
+
+### 4. Keyboard Shortcuts During Presentation
+- **`F`**: Enter **Presentation Full-Screen** mode (hides header, `#debug-controls`, and technical footer while keeping the compliance notice visible). Press `Esc` to exit.
+- **`R`**: Toggle **Replay** fallback on/off manually.
+- **`M`**: Toggle **Mock stream** on/off (available when no `?ws=` or `?telemetry=` query parameter is set).
+
+### 5. Stream Drop & Recovery
+- **If the live stream drops:** After 3 s with no packets (or 3 failed reconnect attempts), the page automatically switches to **Replay** mode (`Mode: Replay`) and plays the local fallback clip so the screen never freezes.
+- **Returning to live:** While in Replay, the page continues reconnecting in the background. When the live WebSocket reconnects, a prompt appears at the bottom right: **"Live stream back - switch?"**. Click **`switch?`** (or press `R` to leave Replay) to return to the live feed without losing presentation layout.
