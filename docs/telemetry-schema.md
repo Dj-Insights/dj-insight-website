@@ -1,6 +1,6 @@
 # Live Crowd Demo Telemetry (`public/live-crowd-demo.html`)
 
-Two things in this file: the **real packet** from Aaryan/Vasu's engine (`live_av_fused_v2`), and the older **mock/legacy** format the page still accepts.
+Two things in this file: the **real packet** from Aaryan's engine (`live_av_fused_v2`), and the older **mock/legacy** format the page still accepts.
 The authoritative description of the real packet is [live_telemetry_format.md](live_telemetry_format.md) (written by Aaryan).
 
 ## Data path
@@ -39,7 +39,7 @@ Created by `scripts/record-telemetry.mjs` (see the runbook). Format: `{"offset_s
 Sync rule: video time = `packet.ts_rel_sec - first.ts_rel_sec + offset_s` (falls back to `ts` differences). If the telemetry starts later or earlier than the video, change `offset_s` in the file.
 The clip is `public/assets/C07_demo_2min_720p.mp4` (or `.webm`). Without both files the replay shows the sample clip.
 
-## Still to confirm with Aaryan / Vasu
+## Still to confirm with Aaryan (sole owner of the AV stream)
 
 - The demo-day start command (runbook has the one from `run_av_demo.py`'s own instructions).
 - Whether the engine will also run a "clap" step at the start of a live demo (it fixes the stage direction at the first clap when `--stage auto`).

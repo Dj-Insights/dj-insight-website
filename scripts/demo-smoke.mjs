@@ -447,7 +447,7 @@ try {
 
   // Shortcuts F, R, M and projector readability at 1920x1080 and 1440x900
   fs.mkdirSync(path.resolve('docs/qa'), { recursive: true });
-  for (const vp of [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }]) {
+  for (const vp of VIEWPORTS) {
     const sCtx = await browser.newContext({ viewport: vp });
     const sPage = await sCtx.newPage();
     // Test M disabled in ?ws= mode
@@ -496,7 +496,10 @@ try {
       }
       return { minPx, small };
     });
-    console.log(`PASS shortcuts & presentation ${vp.width}x${vp.height}: minFont=${fontAudit.minPx}px, under12px=${JSON.stringify(fontAudit.small)}`);
+    const noteBox = await sPage.evaluate(() => { const r = document.querySelector('#compliance-note').getBoundingClientRect(); return { right: r.right, left: r.left, h: r.height, w: innerWidth }; });
+    const fontOk = fontAudit.minPx >= 12 && noteBox.left >= 0 && noteBox.right <= noteBox.w + 1;
+    if (fontOk) console.log(`PASS shortcuts & presentation ${vp.width}x${vp.height}: minFont=${fontAudit.minPx}px, compliance note inside the screen (${Math.round(noteBox.left)}-${Math.round(noteBox.right)} of ${noteBox.w})`);
+    else { const m = `shortcuts & presentation ${vp.width}x${vp.height}: minFont=${fontAudit.minPx}px (need >= 12), under12px=${JSON.stringify(fontAudit.small)}, note=${JSON.stringify(noteBox)}`; console.error('FAIL ' + m); failures.push(m); }
     await sCtx.close();
   }
 
@@ -573,6 +576,15 @@ try {
     sender.kill();
     await rPage.waitForFunction(() => document.querySelector('#mode-pill')?.textContent === 'Replay', null, { timeout: 8000 }).then(
       () => check('sender stopped -> Replay', true), () => check('sender stopped -> Replay', false, 'no Replay within 8 s'));
+    // the engine comes back while the bridge (and the WebSocket) stayed up: the operator must be offered "switch to live"
+    await rPage.evaluate(() => document.querySelector('#recovery-prompt')?.classList.add('hidden'));
+    const sender2 = await startProc('scripts/send-sample-udp.mjs', ['--port', String(UDP), '--faces', '27'], null);
+    await rPage.waitForFunction(() => !document.querySelector('#recovery-prompt')?.classList.contains('hidden'), null, { timeout: 8000 }).then(
+      () => check('engine restarted (bridge up) -> "switch to live" prompt', true), () => check('engine restarted (bridge up) -> "switch to live" prompt', false, 'no prompt within 8 s'));
+    await rPage.click('#switch-live');
+    await rPage.waitForFunction(() => document.querySelector('#mode-pill')?.textContent === 'Live', null, { timeout: 5000 }).then(
+      () => check('engine restarted -> switch to Live works', true), () => check('engine restarted -> switch to Live works', false, 'mode never became Live'));
+    sender2.kill();
     await rCtx.close();
     bridge.kill();
 

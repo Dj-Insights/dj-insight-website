@@ -94,7 +94,7 @@ The live packet is:
 
 ## Real stream (Dec 23-25)
 
-The engine (Aaryan + Vasu) sends **UDP**, the page needs a **WebSocket**, so a small bridge sits in between. Packet details: `docs/telemetry-schema.md`, `docs/live_telemetry_format.md`.
+The engine (owner of the AV stream: **Aaryan**; the audio part is included in his engine) sends **UDP**, the page needs a **WebSocket**, so a small bridge sits in between. Packet details: `docs/telemetry-schema.md`, `docs/live_telemetry_format.md`.
 
 ### Start-up order (three programs)
 
@@ -109,7 +109,7 @@ The engine (Aaryan + Vasu) sends **UDP**, the page needs a **WebSocket**, so a s
 An https page (the GitHub Pages site) cannot open a plain `ws://` socket, so always use the local preview on the demo laptop.
 
 ### Ports
-- `5005` UDP: Vasu's audio engine -> Aaryan's engine (internal, leave alone).
+- `5005` UDP: audio part -> Aaryan's engine (internal to the engine, leave alone).
 - `5006` UDP: engine -> bridge (the fused packet).
 - `8787` WebSocket: bridge -> page.
 Windows may ask to allow Node/Python through the firewall: allow on private networks.
@@ -134,7 +134,28 @@ These two files are in `.gitignore` until the footage is cleared for public use 
 ### Offline fallback
 If the stream or Wi-Fi drops, the page enters Replay with local `public/assets/` clips. `M` (mock) only works when no `?ws=` / `?telemetry=` is set.
 
-### To be filled in by Aaryan / Vasu
+### Cold start in under 30 seconds (Dec 24 version)
+
+Once, the day before (needs internet): `npm ci` and `npm run build`.
+
+On the day, two terminals:
+
+| Terminal | Command | What it does |
+|---|---|---|
+| 1 (this repo) | `npm run demo:up` | Starts the UDP-to-WebSocket bridge and the built site. Prints `READY` and the URL. |
+| 2 (Aaryan's engine folder) | the START COMMAND below | Starts camera + microphone analysis and sends 5 Hz telemetry to `127.0.0.1:5006`. |
+
+Then open the printed URL (`http://127.0.0.1:4173/dj-insight-website/live-crowd-demo.html?ws=ws://127.0.0.1:8787`) and press **F** for presentation mode. The webcam permission prompt appears once; choose Allow.
+
+No engine yet? In terminal 2 run `npm run sample` for simulated telemetry in the same format. The page cannot tell the difference, which makes it a safe rehearsal.
+
+If the engine stops or restarts during the demo (bridge still running): after about 3 seconds the page switches to the C07 replay by itself. When live data returns, a **"Live stream back - switch?"** prompt appears in the bottom right; click it (or press **R**) to return to live. Nothing else needs restarting.
+
+If the bridge or the page is closed: restart `npm run demo:up`, reload the URL.
+
+Soak checks (run by the engineer, not during the demo): `npm run soak -- --minutes 30 --real --presentation --drop-every 120` (see `docs/soak-report-2026-12-24.md`). Add `--no-gc` only to see raw heap numbers.
+
+### To be filled in by Aaryan (sole owner of the AV stream)
 - **START COMMAND (final):** TO BE CONFIRMED BY AARYAN
-- **MICROPHONE `--device` NUMBER on the demo laptop:** TO BE FILLED IN BY VASU
-- **AUDIO NOTES (thresholds / room setup):** TO BE FILLED IN BY VASU
+- **MICROPHONE `--device` NUMBER on the demo laptop:** TO BE FILLED IN BY AARYAN
+- **AUDIO NOTES (thresholds / room setup):** TO BE FILLED IN BY AARYAN
