@@ -92,12 +92,49 @@ The live packet is:
 - **If the live stream drops:** After 3 s with no packets (or 3 failed reconnect attempts), the page automatically switches to **Replay** mode (`Mode: Replay`) and plays the local fallback clip so the screen never freezes.
 - **Returning to live:** While in Replay, the page continues reconnecting in the background. When the live WebSocket reconnects, a prompt appears at the bottom right: **"Live stream back - switch?"**. Click **`switch?`** (or press `R` to leave Replay) to return to the live feed without losing presentation layout.
 
-## Real stream (Dec 23–25)
+## Real stream (Dec 23-25)
 
-- **URL parameter format:** `live-crowd-demo.html?ws=ws://HOST:PORT` (or `?telemetry=http://HOST:PORT/telemetry` for 5 Hz HTTP polling).
-- **HTTPS / mixed-content caveat:** An `https://` page (such as GitHub Pages) may block a plain `ws://` WebSocket endpoint due to browser mixed-content rules. On the presentation laptop, open the page from `http://127.0.0.1:4173/dj-insight-website/live-crowd-demo.html?ws=ws://HOST:PORT` (`npm run preview`) or via the local Vite dev server (`npm run dev`, port `5173`), or serve the live stream over `wss://`.
-- **Presentation laptop checklist:** Follow the **Dec 24–25 Laptop Presentation Checklist** above (100% browser zoom, display scaling verified, Do Not Disturb on, sleep off, AC power plugged in).
-- **Offline fallback:** If the real stream or Wi-Fi drops, `live-crowd-demo.html` automatically enters Replay mode using local `public/assets/` clips (or C07 synchronized replay once `public/assets/C07_demo_2min_720p.mp4` + `public/assets/c07-telemetry.json` are added). Press `M` (when no `?ws=`/`?telemetry=` param is set) for local mock mode.
-- **START COMMAND:** TO BE FILLED IN BY AARYAN
-- **ENDPOINT:** TO BE FILLED IN
-- **AUDIO FUSION NOTE FROM VASU:** TO BE FILLED IN
+The engine (Aaryan + Vasu) sends **UDP**, the page needs a **WebSocket**, so a small bridge sits in between. Packet details: `docs/telemetry-schema.md`, `docs/live_telemetry_format.md`.
+
+### Start-up order (three programs)
+
+1. **Engine** (Aaryan's repo, on the machine that has the models). Live webcam + microphone:
+   `python src\live\run_av_demo.py --source 0 --stage camera --out-udp 127.0.0.1:5006`
+   *(command taken from the instructions inside `run_av_demo.py`; Aaryan to confirm the final flags. Do NOT add `--normals` for a webcam: the seat normals are only valid for the C07 camera view.)*
+   Recorded clip instead of the webcam: `--source data\demo\C07_demo_2min_720p_av.mp4` (the sound is read from the same file).
+2. **Bridge** (this repo): `npm run bridge` -> prints `Bridge ready: UDP 127.0.0.1:5006 -> ws://127.0.0.1:8787` and one status line per second (`pkt/s` should be about 5).
+3. **Page** (this repo, local build): `npm run build && npm run preview`, then open
+   `http://127.0.0.1:4173/dj-insight-website/live-crowd-demo.html?ws=ws://127.0.0.1:8787` and press `F` for presentation mode.
+
+An https page (the GitHub Pages site) cannot open a plain `ws://` socket, so always use the local preview on the demo laptop.
+
+### Ports
+- `5005` UDP: Vasu's audio engine -> Aaryan's engine (internal, leave alone).
+- `5006` UDP: engine -> bridge (the fused packet).
+- `8787` WebSocket: bridge -> page.
+Windows may ask to allow Node/Python through the firewall: allow on private networks.
+
+### Rehearse without the engine
+`npm run bridge` in one terminal and `npm run sample` in another: the sample sender produces the same packet format (27 faces, all room states, one event about every 8 s, null values at the start, audio drop-out after 20 s). Open the page with `?ws=ws://127.0.0.1:8787`.
+
+### Things to watch
+- **Webcam**: a Windows webcam is usually usable by one program at a time. While the engine uses it, the page's own "Enable camera" button may fail. In live mode the left panel shows the **face map** (boxes at the camera's proportions), not a video.
+- **Microphone calibration**: the audio engine calibrates in the first 5 s, keep the room quiet. The `r` (recalibrate) key does not work on Windows; restart the engine to recalibrate.
+- **Stream drop**: after 3 s without packets the page switches to Replay; when the stream returns it offers "switch to live". Test it by stopping and restarting the bridge or the engine.
+- **Audio**: the status text says "Live · audio + visual" or "Live · visual only".
+
+### Recording the C07 replay (needs the engine on the C07 clip)
+1. `npm run bridge`
+2. `npm run record:c07 -- --ws ws://127.0.0.1:8787 --out public/assets/c07-telemetry.json --seconds 125`
+3. Straight after, on the engine machine, with the same flags that made the annotated recording plus `--headless`:
+   `python src\live\run_av_demo.py --source data\demo\C07_demo_2min_720p_av.mp4 --headless --out-udp 127.0.0.1:5006`
+4. Put the clip at `public/assets/C07_demo_2min_720p.mp4` (a copy of `C07_demo_2min_720p_av.mp4`). `Replay · C07 synchronized` appears when both files exist. If the boxes are early/late against the video, edit `offset_s` in the JSON.
+These two files are in `.gitignore` until the footage is cleared for public use (it shows identifiable people); remove the two lines in `.gitignore` to publish them. `npm run build` copies them into `dist/` for the local preview either way.
+
+### Offline fallback
+If the stream or Wi-Fi drops, the page enters Replay with local `public/assets/` clips. `M` (mock) only works when no `?ws=` / `?telemetry=` is set.
+
+### To be filled in by Aaryan / Vasu
+- **START COMMAND (final):** TO BE CONFIRMED BY AARYAN
+- **MICROPHONE `--device` NUMBER on the demo laptop:** TO BE FILLED IN BY VASU
+- **AUDIO NOTES (thresholds / room setup):** TO BE FILLED IN BY VASU
