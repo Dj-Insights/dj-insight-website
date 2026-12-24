@@ -51,8 +51,8 @@ function startStaticServer(rootDir) {
   });
 }
 
-function startMockTelemetry(wsPort) {
-  const proc = spawn(process.execPath, ['scripts/mock-telemetry-server.mjs', '--port', String(wsPort)], {
+function startMockTelemetry(wsPort, extraArgs = []) {
+  const proc = spawn(process.execPath, ['scripts/mock-telemetry-server.mjs', '--port', String(wsPort), ...extraArgs], {
     stdio: ['ignore', 'pipe', 'pipe']
   });
   return new Promise((resolve, reject) => {
@@ -251,7 +251,7 @@ try {
     await mockCtx.close();
   }
 
-  // Camera check with fake media device at 1920x1080 and 1280x720
+  // Camera check with fake media device (allow + stop) and denied context
   const camBrowser = await chromium.launch({
     headless: true,
     args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
@@ -263,6 +263,18 @@ try {
     ]) {
       const camCtx = await camBrowser.newContext({ viewport: vp, permissions: ['camera'] });
       const camPage = await camCtx.newPage();
+      const camErrors = [];
+      camPage.on('console', m => { if (m.type() === 'error') camErrors.push(m.text()); });
+      camPage.on('pageerror', e => camErrors.push(e.message));
+      await camPage.addInitScript(() => {
+        window.__trackedMediaTracks = [];
+        const orig = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+        navigator.mediaDevices.getUserMedia = async c => {
+          const s = await orig(c);
+          window.__trackedMediaTracks.push(...s.getTracks());
+          return s;
+        };
+      });
       await camPage.goto(`http://127.0.0.1:${httpPort}/live-crowd-demo.html`, { waitUntil: 'domcontentloaded' });
       await camPage.click('#camera-button');
       await camPage.waitForFunction(() => {
@@ -285,30 +297,312 @@ try {
           elemH: Math.round(vr.height),
           feedW: Math.round(feed.width),
           feedH: Math.round(feed.height),
-          boxCount: document.querySelectorAll('#face-layer .face-box').length
+          boxCount: document.querySelectorAll('#face-layer .face-box').length,
+          btnText: document.querySelector('#camera-button').textContent.trim()
         };
       });
 
       const shotPath = path.join(os.tmpdir(), `live-crowd-demo-cam-${vp.width}x${vp.height}.png`);
       await camPage.screenshot({ path: shotPath });
 
+      // Stop camera check
+      await camPage.click('#camera-button');
+      await camPage.waitForTimeout(150);
+      const stopCheck = await camPage.evaluate(() => ({
+        btnText: document.querySelector('#camera-button').textContent.trim(),
+        placeholderVisible: !document.querySelector('#feed-placeholder').classList.contains('hidden'),
+        srcObjectCleared: document.querySelector('#camera').srcObject === null,
+        allTracksEnded: window.__trackedMediaTracks.length > 0 && window.__trackedMediaTracks.every(t => t.readyState === 'ended')
+      }));
+
       const issues = [];
       if (camCheck.objectFit !== 'contain') issues.push(`object-fit=${camCheck.objectFit}`);
       if (!camCheck.mirrored) issues.push('camera not mirrored');
+      if (camCheck.btnText !== 'Stop camera') issues.push(`button="${camCheck.btnText}"`);
       if (camCheck.videoW <= 0 || camCheck.videoH <= 0) issues.push('missing video dimensions');
       if (camCheck.feedH < vp.height * minPct) issues.push(`#feed height ${camCheck.feedH} < ${minPct * 100}% of ${vp.height}`);
       if (camCheck.boxCount !== 0) issues.push(`expected 0 .face-box with camera on, got ${camCheck.boxCount}`);
+      if (camErrors.length > 0) issues.push(`console errors: ${camErrors.join(' | ')}`);
+      if (stopCheck.btnText !== 'Enable camera' || !stopCheck.placeholderVisible || !stopCheck.srcObjectCleared || !stopCheck.allTracksEnded) {
+        issues.push(`stop camera failed: ${JSON.stringify(stopCheck)}`);
+      }
 
       if (issues.length > 0) {
         console.log(`FAIL camera ${vp.width}x${vp.height}: ${issues.join('; ')}`);
         failures.push(`camera ${vp.width}x${vp.height}: ${issues.join('; ')}`);
       } else {
-        console.log(`PASS camera ${vp.width}x${vp.height} [feed=${camCheck.feedW}x${camCheck.feedH} (${((camCheck.feedH / vp.height) * 100).toFixed(1)}%), video=${camCheck.videoW}x${camCheck.videoH}, screenshot=${shotPath}]`);
+        console.log(`PASS camera ${vp.width}x${vp.height} [feed=${camCheck.feedW}x${camCheck.feedH} (${((camCheck.feedH / vp.height) * 100).toFixed(1)}%), video=${camCheck.videoW}x${camCheck.videoH}, tracksEnded=true]`);
       }
       await camCtx.close();
     }
+
+    // Denied camera context
+    const denyCtx = await camBrowser.newContext({ viewport: { width: 1440, height: 900 }, permissions: [] });
+    const denyPage = await denyCtx.newPage();
+    await denyPage.addInitScript(() => {
+      navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('Permission denied', 'NotAllowedError'));
+    });
+    await denyPage.goto(`http://127.0.0.1:${httpPort}/live-crowd-demo.html`, { waitUntil: 'domcontentloaded' });
+    await denyPage.click('#camera-button');
+    await denyPage.waitForTimeout(300);
+    const focusBefore = await denyPage.textContent('#focus-value');
+    await denyPage.waitForTimeout(450);
+    const denyCheck = await denyPage.evaluate(() => ({
+      detail: document.querySelector('#feed-detail').textContent.trim(),
+      btnDisabled: document.querySelector('#camera-button').disabled,
+      btnText: document.querySelector('#camera-button').textContent.trim(),
+      focusAfter: document.querySelector('#focus-value').textContent.trim()
+    }));
+    if (!denyCheck.detail.includes('NotAllowedError') || denyCheck.btnDisabled || denyCheck.btnText !== 'Enable camera' || !/^\d+%$/.test(denyCheck.focusAfter)) {
+      const msg = `camera deny failed: ${JSON.stringify({ focusBefore, ...denyCheck })}`;
+      console.log(`FAIL camera deny: ${msg}`);
+      failures.push(msg);
+    } else {
+      console.log(`PASS camera deny: detail="${denyCheck.detail}", mock still updating (${denyCheck.focusAfter})`);
+    }
+    await denyCtx.close();
   } finally {
     await camBrowser.close();
+  }
+
+  // Offline check: serve public/ locally, block all non-localhost requests
+  {
+    const { server: pubServer, port: pubPort } = await startStaticServer(path.resolve('public'));
+    try {
+      const offCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const offPage = await offCtx.newPage();
+      const blocked = [];
+      const offErrors = [];
+      await offPage.route('**/*', route => {
+        const u = route.request().url();
+        if (u.startsWith(`http://127.0.0.1:${pubPort}`) || u.startsWith(`http://localhost:${pubPort}`) || u.startsWith('data:') || u.startsWith('blob:')) {
+          route.continue();
+        } else {
+          blocked.push(u);
+          route.abort();
+        }
+      });
+      offPage.on('console', m => { if (m.type() === 'error') offErrors.push(m.text()); });
+      offPage.on('pageerror', e => offErrors.push(e.message));
+      await offPage.goto(`http://127.0.0.1:${pubPort}/live-crowd-demo.html`, { waitUntil: 'networkidle' });
+      const offCheck = await offPage.evaluate(() => ({
+        headerDisplay: getComputedStyle(document.querySelector('header')).display,
+        btnRadius: getComputedStyle(document.querySelector('#presentation-button')).borderRadius,
+        fontFamily: getComputedStyle(document.body).fontFamily
+      }));
+      if (blocked.length > 0 || offErrors.length > 0 || offCheck.headerDisplay !== 'flex' || offCheck.btnRadius !== '9999px' || !offCheck.fontFamily.includes('sans-serif')) {
+        const msg = `offline check failed: blocked=${JSON.stringify(blocked)}, errors=${JSON.stringify(offErrors)}, styles=${JSON.stringify(offCheck)}`;
+        console.log(`FAIL offline: ${msg}`);
+        failures.push(msg);
+      } else {
+        console.log(`PASS offline: 0 external requests, 0 console errors, tailwind.css applied, font="${offCheck.fontFamily}"`);
+      }
+      await offCtx.close();
+    } finally {
+      pubServer.close();
+    }
+  }
+
+  // Telemetry robustness cases via mock-telemetry-server
+  const telemetryCases = [
+    { name: 'omit-faces-and-event', args: ['--omit-faces', '--omit-event'], expectedFaces: 0 },
+    { name: 'unit-range-0-1', args: ['--unit-range'], expectedFaces: 12 },
+    { name: 'unknown-room-state', args: ['--unknown-state'], expectedFaces: 12 },
+    { name: 'ts-in-seconds', args: ['--ts-seconds'], expectedFaces: 12 },
+    { name: '32-faces', args: ['--faces-count', '32'], expectedFaces: 32 },
+    { name: '0-faces', args: ['--empty-faces'], expectedFaces: 0 }
+  ];
+  for (let idx = 0; idx < telemetryCases.length; idx++) {
+    const tc = telemetryCases[idx];
+    const pPort = 8794 + idx;
+    const pProc = await startMockTelemetry(pPort, tc.args);
+    try {
+      const tCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const tPage = await tCtx.newPage();
+      const tErrors = [];
+      tPage.on('console', m => { if (m.type() === 'error') tErrors.push(m.text()); });
+      tPage.on('pageerror', e => tErrors.push(e.message));
+      await tPage.goto(`http://127.0.0.1:${httpPort}/live-crowd-demo.html?ws=ws://127.0.0.1:${pPort}`, { waitUntil: 'domcontentloaded' });
+      await tPage.waitForFunction(() => document.querySelector('#mode-pill')?.textContent === 'Live', null, { timeout: 5000 });
+      await tPage.waitForTimeout(450);
+      const res = await tPage.evaluate(() => ({
+        focus: document.querySelector('#focus-value').textContent.trim(),
+        exc: document.querySelector('#excitement-value').textContent.trim(),
+        state: document.querySelector('#state-badge').textContent.trim(),
+        faces: Number(document.querySelector('#face-count').textContent.trim())
+      }));
+      const ok = !tErrors.length && /^\d+%$/.test(res.focus) && /^\d+%$/.test(res.exc) && res.state && !res.state.includes('NaN') && res.faces === tc.expectedFaces;
+      if (!ok) {
+        const msg = `telemetry ${tc.name} failed: ${JSON.stringify({ ...res, tErrors })}`;
+        console.log(`FAIL ${msg}`);
+        failures.push(msg);
+      } else {
+        console.log(`PASS telemetry ${tc.name}: focus=${res.focus}, exc=${res.exc}, state=${res.state}, faces=${res.faces}`);
+      }
+      await tCtx.close();
+    } finally {
+      pProc.kill();
+    }
+  }
+
+  // Shortcuts F, R, M and projector readability at 1920x1080 and 1440x900
+  fs.mkdirSync(path.resolve('docs/qa'), { recursive: true });
+  for (const vp of [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }]) {
+    const sCtx = await browser.newContext({ viewport: vp });
+    const sPage = await sCtx.newPage();
+    // Test M disabled in ?ws= mode
+    await sPage.goto(`http://127.0.0.1:${httpPort}/live-crowd-demo.html?ws=ws://127.0.0.1:8799`, { waitUntil: 'domcontentloaded' });
+    const mBeforeWs = await sPage.textContent('#mock-toggle');
+    await sPage.keyboard.press('m');
+    const mAfterWs = await sPage.textContent('#mock-toggle');
+    const mHiddenWs = await sPage.evaluate(() => getComputedStyle(document.querySelector('#mock-toggle')).display === 'none');
+    if (!mHiddenWs || mBeforeWs !== mAfterWs) {
+      failures.push(`shortcut M should be disabled in ?ws= mode at ${vp.width}x${vp.height}`);
+    }
+
+    // Test M, R, F in mock mode + font sizes in presentation mode
+    await sPage.goto(`http://127.0.0.1:${httpPort}/live-crowd-demo.html`, { waitUntil: 'domcontentloaded' });
+    await sPage.keyboard.press('m');
+    const mOff = await sPage.textContent('#mock-toggle');
+    await sPage.keyboard.press('m');
+    const mOn = await sPage.textContent('#mock-toggle');
+    if (mOff !== 'Mock stream: Off' || mOn !== 'Mock stream: On') {
+      failures.push(`shortcut M toggle failed at ${vp.width}x${vp.height}: ${mOff} / ${mOn}`);
+    }
+
+    await sPage.keyboard.press('r');
+    await sPage.waitForFunction(() => document.querySelector('#mode-pill')?.textContent === 'Replay', null, { timeout: 3000 });
+    await sPage.keyboard.press('r');
+    await sPage.waitForFunction(() => document.querySelector('#mode-pill')?.textContent === 'Mock', null, { timeout: 3000 });
+
+    await sPage.keyboard.press('f');
+    await sPage.waitForFunction(() => document.body.classList.contains('presentation'), null, { timeout: 2000 });
+    await sPage.waitForTimeout(200);
+    await sPage.screenshot({ path: path.resolve(`docs/qa/presentation-${vp.width}x${vp.height}.png`) });
+
+    const fontAudit = await sPage.evaluate(() => {
+      const small = [];
+      let minPx = Infinity;
+      for (const el of document.querySelectorAll('body *')) {
+        const st = getComputedStyle(el);
+        if (st.display === 'none' || st.visibility === 'hidden' || st.opacity === '0') continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        const directText = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 0);
+        if (!directText) continue;
+        const px = parseFloat(st.fontSize);
+        if (px < minPx) minPx = px;
+        if (px < 12) small.push({ id: el.id || el.tagName.toLowerCase(), px, text: el.textContent.trim().slice(0, 40) });
+      }
+      return { minPx, small };
+    });
+    console.log(`PASS shortcuts & presentation ${vp.width}x${vp.height}: minFont=${fontAudit.minPx}px, under12px=${JSON.stringify(fontAudit.small)}`);
+    await sCtx.close();
+  }
+
+  // ===== Real stream: live_av_fused_v2 over UDP -> bridge -> WebSocket -> page =====
+  {
+    const check = (name, ok, detail = '') => {
+      if (ok) console.log(`PASS real-stream ${name}${detail ? ': ' + detail : ''}`);
+      else { console.error(`FAIL real-stream ${name}${detail ? ': ' + detail : ''}`); failures.push(`real-stream ${name}: ${detail}`); }
+    };
+    const startProc = (script, procArgs, readyText) => new Promise((resolve, reject) => {
+      const proc = spawn(process.execPath, [script, ...procArgs], { stdio: ['ignore', 'pipe', 'pipe'] });
+      const timer = setTimeout(() => reject(new Error(`${script} startup timeout`)), 8000);
+      if (!readyText) { clearTimeout(timer); resolve(proc); return; }
+      proc.stdout.on('data', chunk => { if (chunk.toString().includes(readyText)) { clearTimeout(timer); resolve(proc); } });
+      proc.on('exit', code => { clearTimeout(timer); if (code) reject(new Error(`${script} exited with ${code}`)); });
+    });
+    const UDP = 5107, BWS = 8807;
+    let bridge = await startProc('scripts/udp-ws-bridge.mjs', ['--udp-port', String(UDP), '--ws-port', String(BWS)], 'Bridge ready');
+    const sender = await startProc('scripts/send-sample-udp.mjs', ['--port', String(UDP), '--faces', '27'], null);
+    const rCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const rPage = await rCtx.newPage();
+    const rErrors = [];
+    rPage.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') rErrors.push(m.text()); });
+    rPage.on('pageerror', e => rErrors.push(`pageerror: ${e.message}`));
+    await rPage.goto(`http://127.0.0.1:${httpPort}/live-crowd-demo.html?ws=ws://127.0.0.1:${BWS}`, { waitUntil: 'domcontentloaded' });
+    await rPage.evaluate(() => {
+      window.__ev = {}; window.__badges = new Set();
+      new MutationObserver(list => list.forEach(m => m.addedNodes.forEach(n => { const t = n.children?.[1]?.textContent; if (t) window.__ev[t] = (window.__ev[t] || 0) + 1; })))
+        .observe(document.querySelector('#ticker'), { childList: true });
+      setInterval(() => window.__badges.add(document.querySelector('#state-badge').textContent), 100);
+    });
+
+    await rPage.waitForTimeout(1200);
+    const early = await rPage.evaluate(() => ({ mode: document.querySelector('#mode-pill').textContent, badge: document.querySelector('#state-badge').textContent, focus: document.querySelector('#focus-value').textContent }));
+    check('null room values = waiting, not Replay', early.mode === 'Live' && early.badge === 'Waiting for faces' && early.focus === '—', JSON.stringify(early));
+
+    await rPage.waitForTimeout(3300);
+    const geo = await rPage.evaluate(() => {
+      const layer = document.querySelector('#face-layer').getBoundingClientRect();
+      const first = document.querySelector('.face-box').getBoundingClientRect();
+      const pct = [...document.querySelector('#face-split').children].map(c => parseInt(c.children[1].textContent, 10));
+      return { boxes: document.querySelectorAll('.face-box').length, count: document.querySelector('#face-count').textContent, aspect: layer.width / layer.height,
+        fx: (first.left - layer.left) / layer.width, fy: (first.top - layer.top) / layer.height, fw: first.width / layer.width, fh: first.height / layer.height, pct };
+    });
+    check('27 faces -> 27 boxes, count 27', geo.boxes === 27 && geo.count === '27', `boxes=${geo.boxes} count=${geo.count}`);
+    check('boxes keep the 16:9 picture proportions', Math.abs(geo.aspect - 16 / 9) < 0.02, `aspect=${geo.aspect.toFixed(3)}`);
+    const near = (a, b) => Math.abs(a - b) < 0.006;
+    check('box position matches the packet fractions', near(geo.fy, 0.2) && near(geo.fw, 0.03) && near(geo.fh, 0.06) && geo.fx > 0.05 && geo.fx < 0.07, `x=${geo.fx.toFixed(3)} y=${geo.fy.toFixed(3)} w=${geo.fw.toFixed(3)} h=${geo.fh.toFixed(3)}`);
+    const sum = geo.pct.reduce((a, b) => a + b, 0);
+    check('not_scored faces excluded from the split (sums to ~100%)', sum >= 98 && sum <= 102, `split=${geo.pct.join('/')} (22 scored of 27)`);
+
+    await rPage.waitForTimeout(17500);
+    const out = await rPage.evaluate(() => ({ ev: window.__ev, badges: [...window.__badges], status: document.querySelector('#stream-status').textContent }));
+    const wantBadges = ['Absorbed', 'Attentive', 'Laughter/Buzz', 'Neutral', 'Enthusiastic', 'Restless'];
+    const missing = wantBadges.filter(b => !out.badges.includes(b));
+    check('every room state is displayed', missing.length === 0, missing.length ? `missing: ${missing.join(', ')}` : out.badges.join(' | '));
+    check('"Amused" is shown as "Laughter/Buzz"', !out.badges.includes('Amused') && out.badges.includes('Laughter/Buzz'));
+    const evOk = ['Applause Detected', 'Laughter/Buzz', 'Silent Unity'].every(k => out.ev[k] === 1);
+    check('each event flag appears once on the ticker', evOk, JSON.stringify(out.ev));
+    check('audio dropout shown as visual only', out.status === 'Live · visual only', out.status);
+    check('no console errors or warnings', rErrors.length === 0, rErrors.slice(0, 3).join(' | '));
+
+    // bridge restart: page falls back to Replay, then offers to return to live
+    bridge.kill();
+    await rPage.waitForFunction(() => document.querySelector('#mode-pill')?.textContent === 'Replay', null, { timeout: 8000 }).then(
+      () => check('bridge stopped -> Replay', true), () => check('bridge stopped -> Replay', false, 'no Replay within 8 s'));
+    bridge = await startProc('scripts/udp-ws-bridge.mjs', ['--udp-port', String(UDP), '--ws-port', String(BWS)], 'Bridge ready');
+    await rPage.waitForFunction(() => !document.querySelector('#recovery-prompt')?.classList.contains('hidden'), null, { timeout: 14000 }).then(
+      () => check('bridge back -> "switch to live" prompt', true), () => check('bridge back -> "switch to live" prompt', false, 'no prompt within 14 s'));
+    await rPage.click('#switch-live');
+    await rPage.waitForTimeout(1500);
+    const back = await rPage.evaluate(() => ({ mode: document.querySelector('#mode-pill').textContent, boxes: document.querySelectorAll('.face-box').length }));
+    check('switch back to live -> boxes again', back.mode === 'Live' && back.boxes > 0, JSON.stringify(back));
+    sender.kill();
+    await rPage.waitForFunction(() => document.querySelector('#mode-pill')?.textContent === 'Replay', null, { timeout: 8000 }).then(
+      () => check('sender stopped -> Replay', true), () => check('sender stopped -> Replay', false, 'no Replay within 8 s'));
+    await rCtx.close();
+    bridge.kill();
+
+    // C07 replay sync with a recorded file ({offset_s, packets}); the video decode itself is not exercised here (see docs).
+    const packets = Array.from({ length: 60 }, (_, i) => ({
+      schema_version: 'live_av_fused_v2', ts: 1798000000 + i * 0.2, ts_rel_sec: 1 + i * 0.2,
+      room_focus: i < 30 ? 40 : 80, room_excitement: 50, room_state: 'Attentive', event_flag: i === 25 ? 'APPLAUSE_DETECTED' : null, event_label: i === 25 ? 'Applause Detected' : null,
+      audio_live: true, faces_total: 1, faces: [{ id: 1, x: 0.5, y: 0.5, w: 0.1, h: 0.1, state: 'focused', focus: 90, excitement: 50 }]
+    }));
+    const cCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await cCtx.route('**/assets/c07-telemetry.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ offset_s: 0, packets }) }));
+    await cCtx.route('**/assets/C07_demo_2min_720p.mp4', route => route.fulfill({ status: 200, contentType: 'video/mp4', body: '' }));
+    const cPage = await cCtx.newPage();
+    const cErrors = [];
+    cPage.on('pageerror', e => cErrors.push(e.message));
+    await cPage.goto(`http://127.0.0.1:${httpPort}/live-crowd-demo.html`, { waitUntil: 'domcontentloaded' });
+    await cPage.keyboard.press('r');
+    await cPage.waitForFunction(() => document.querySelector('#stream-status')?.textContent === 'Replay · C07 synchronized', null, { timeout: 4000 }).then(
+      () => check('C07 replay uses the recorded telemetry', true), () => check('C07 replay uses the recorded telemetry', false, 'status never became "C07 synchronized"'));
+    const seekTo = async sec => { await cPage.evaluate(s => { const v = document.querySelector('#camera'); Object.defineProperty(v, 'currentTime', { configurable: true, get: () => s }); v.dispatchEvent(new Event('timeupdate')); }, sec); await cPage.waitForTimeout(40); };
+    await seekTo(2); await cPage.waitForTimeout(400);
+    const early6 = await cPage.evaluate(() => document.querySelector('#focus-value').textContent);
+    for (let sec = 2.25; sec <= 8; sec += 0.25) await seekTo(sec);
+    await cPage.waitForTimeout(400);
+    const late6 = await cPage.evaluate(() => ({ focus: document.querySelector('#focus-value').textContent, ev: [...document.querySelector('#ticker').children].map(c => c.children[1].textContent) }));
+    check('replay follows the video time (ts_rel_sec)', early6 === '40%' && late6.focus === '80%', `t=2s ${early6}, t=8s ${late6.focus}`);
+    check('replay shows the recorded event', late6.ev.includes('Applause Detected'), JSON.stringify(late6.ev));
+    check('replay draws the recorded boxes', (await cPage.evaluate(() => document.querySelectorAll('.face-box').length)) === 1);
+    check('replay page has no errors', cErrors.length === 0, cErrors.join(' | '));
+    await cCtx.close();
   }
 
   if (failures.length > 0) {

@@ -3,3 +3,9 @@ dist/
 .env
 .env.*
 *.local
+
+incoming/
+
+# Footage shows identifiable people: keep out of git until public use is confirmed (remove these two lines to publish)
+public/assets/C07_demo_2min_720p.*
+public/assets/c07-telemetry.json
