@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engagement Replay Studio (prototype) | DJ Insight</title>
+<style>
+:root{--ink:#1E1E1E;--mut:#666;--bg:#F9F9F9;--card:#fff;--line:rgba(0,0,0,.12);--blue:#4974DD;--amber:#B8741A;--good:#1F7A4D}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:1120px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar a{color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cta{padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff!important}
+main{max-width:1120px;margin:0 auto;padding:40px 16px 64px}
+.eyebrow{font:12px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:clamp(28px,5vw,48px);font-weight:300;margin:10px 0 8px}
+.lede{color:var(--mut);max-width:680px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.chip.proto{border-color:var(--amber);color:var(--amber)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:28px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font-size:14px;margin:0 0 10px;font-weight:600}
+svg{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
+.readout{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px}
+.readout b{display:block;font-size:26px;font-weight:300}.readout span{font-size:12px;color:var(--mut)}
+.moments{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.moments button{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;min-height:44px}
+.moments button[aria-pressed=true]{border:2px solid var(--ink)}
+.moments .t{font:12px ui-monospace,monospace;color:var(--mut)}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;margin-left:6px}
+.tag.high{background:#E5F3EC;color:var(--good)}.tag.low{background:#FBEFD9;color:var(--amber)}
+.note{font-size:13px;color:var(--mut);line-height:1.5;margin-top:12px}
+.foot{margin-top:28px;padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.err{color:#a33;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="./">DJ Insight</a><a class="cta" href="./legacy.html#pilot">Discuss a Pilot</a></div></header>
+<main>
+  <p class="eyebrow">Concept prototype &middot; Events</p>
+  <h1>Engagement Replay Studio</h1>
+  <p class="lede">Scrub a full event and see when the room leaned in, when it drifted, and which moments are worth a second look. Every number is a group-level non-verbal attention signal: no individual is identified or scored.</p>
+  <div class="chips"><span class="chip proto">Prototype &middot; Tokyo pitch event, 2 h 46 min, aggregated</span><span class="chip">Group level only</span><span class="chip">No identity inference</span></div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="t1">
+      <h2 id="t1">Room attention across the event</h2>
+      <div id="chartWrap"><svg id="chart" viewBox="0 0 720 260" role="img" aria-label="Room attention over time"></svg></div>
+      <div class="legend"><span><i style="background:#4974DD"></i>Attention index (30 s average)</span><span><i style="background:#9aa5b8;height:2px"></i>Gaze convergence</span></div>
+      <div class="readout" aria-live="polite">
+        <div><b id="rTime">0:00:00</b><span>Position</span></div>
+        <div><b id="rFocus">&mdash;</b><span>Attention index (0&ndash;100)</span></div>
+        <div><b id="rConv">&mdash;</b><span>Gaze convergence (0&ndash;100)</span></div>
+      </div>
+      <label style="display:block;margin-top:14px;font-size:12px;color:var(--mut)" for="scrub">Drag to scrub the event</label>
+      <input id="scrub" type="range" min="0" max="1" step="1" value="0" style="width:100%">
+      <p class="note" id="msg"></p>
+    </section>
+
+    <aside class="card" aria-labelledby="t2">
+      <h2 id="t2">Moments worth reviewing</h2>
+      <ul class="moments" id="moments"></ul>
+      <p class="note">Moments are picked automatically as the highest and lowest sustained one-minute windows with a well-populated audience view. In a real report each one links to the matching clip.</p>
+    </aside>
+  </div>
+
+  <div class="foot" id="peakNote"></div>
+  <div class="foot">Aggregate non-verbal attention, engagement and vocal/interaction signals. No emotion or identity inference.</div>
+</main>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg',W=720,H=260,L=36,R=8,T=10,B=26;
+  var svg=document.getElementById('chart'),scrub=document.getElementById('scrub'),D=null,sel=-1,cursor=null;
+  function fmt(s){s=Math.max(0,Math.round(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+  function X(t){return L+(W-L-R)*t/D.duration_s}function Y(v){return T+(H-T-B)*(1-v)}
+  function path(arr){var d='',pen=false;arr.forEach(function(v,i){if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i*D.bucket_s+D.bucket_s/2).toFixed(1)+' '+Y(v).toFixed(1);pen=true});return d}
+  function draw(){
+    svg.innerHTML='';
+    [0,.25,.5,.75,1].forEach(function(v){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'rgba(0,0,0,.08)'});var t=el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','font-size':10,fill:'#666'});t.textContent=Math.round(v*100)});
+    for(var h=0;h*3600<=D.duration_s;h++){var t2=el('text',{x:X(h*3600),y:H-8,'font-size':10,fill:'#666','text-anchor':h?'middle':'start'});t2.textContent=h+' h'}
+    D.moments.forEach(function(m,i){el('rect',{x:X(m.start_s),y:T,width:Math.max(3,X(m.end_s)-X(m.start_s)),height:H-T-B,fill:m.kind==='high'?'rgba(31,122,77,.14)':'rgba(184,116,26,.16)'})});
+    el('path',{d:path(D.convergence_30s_mean),fill:'none',stroke:'#9aa5b8','stroke-width':1.5});
+    el('path',{d:path(D.focus_30s_mean),fill:'none',stroke:'#4974DD','stroke-width':2.5});
+    cursor=el('line',{y1:T,y2:H-B,stroke:'#1E1E1E','stroke-width':1.5});dot=el('circle',{r:4.5,fill:'#1E1E1E'});
+    move(scrub.value)
+  }
+  var dot;
+  function move(t){
+    t=+t;var x=X(t);cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);
+    var i=Math.min(D.focus_30s_mean.length-1,Math.floor(t/D.bucket_s)),f=D.focus_30s_mean[i],c=D.convergence_30s_mean[i];
+    dot.setAttribute('cx',x);dot.setAttribute('cy',f==null?Y(0):Y(f));
+    document.getElementById('rTime').textContent=fmt(t);
+    document.getElementById('rFocus').textContent=f==null?'\u2014':Math.round(f*100);
+    document.getElementById('rConv').textContent=c==null?'\u2014':Math.round(c*100)
+  }
+  function select(i){
+    sel=i;var m=D.moments[i];scrub.value=m.start_s;move(m.start_s);
+    Array.prototype.forEach.call(document.querySelectorAll('#moments button'),function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});
+    document.getElementById('msg').textContent=m.kind==='high'
+      ?'Sustained high attention: the room averaged '+Math.round(m.mean_focus*100)+' for a full minute with about '+Math.round(m.avg_tracked_faces)+' audience members in view. A good place to look for what the speaker did.'
+      :'Sustained low attention: the room averaged '+Math.round(m.mean_focus*100)+' for a full minute with about '+Math.round(m.avg_tracked_faces)+' audience members in view. Worth checking the slide, pacing or room conditions at this point.'
+  }
+  function pos(e){var r=svg.getBoundingClientRect(),p=(e.touches?e.touches[0]:e).clientX;var t=((p-r.left)/r.width*W-L)/(W-L-R)*D.duration_s;return Math.max(0,Math.min(D.duration_s,t))}
+  var drag=false;
+  svg.addEventListener('pointerdown',function(e){drag=true;var t=pos(e);scrub.value=t;move(t)});
+  window.addEventListener('pointerup',function(){drag=false});
+  svg.addEventListener('pointermove',function(e){if(drag){var t=pos(e);scrub.value=t;move(t)}});
+  scrub.addEventListener('input',function(){move(scrub.value)});
+  fetch('assets/pitch-event-timeline.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){
+    D=j;scrub.max=D.duration_s;
+    var ul=document.getElementById('moments');
+    D.moments.forEach(function(m,i){var li=document.createElement('li'),b=document.createElement('button');b.setAttribute('aria-pressed','false');
+      b.innerHTML='<span class="t">'+fmt(m.start_s)+' &ndash; '+fmt(m.end_s)+'</span><span class="tag '+m.kind+'">'+(m.kind==='high'?'High attention':'Low attention')+'</span><br>Average '+Math.round(m.mean_focus*100)+' / 100';
+      b.addEventListener('click',function(){select(i)});li.appendChild(b);ul.appendChild(li)});
+    document.getElementById('peakNote').textContent='Highest single second: attention index '+Math.round(D.peak.focus_index_smooth*1000)/10+' at '+fmt(D.peak.t_s)+'. This is a smoothed index at one moment with roughly 20 audience members tracked, so it is a spike to investigate, not "99.7% of people focused". The event average is '+Math.round(D.mean_focus*100)+'.';
+    draw();select(0)
+  }).catch(function(e){document.getElementById('msg').innerHTML='<span class="err">Could not load the event data ('+e.message+').</span>'});
+})();
+</script>
+</body>
+</html>
