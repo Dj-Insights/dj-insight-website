@@ -12,6 +12,12 @@ const option = name => {
 
 const minutes = Number(option('--minutes') || 30);
 const dropEvery = Number(option('--drop-every') || 0);
+// --real: drive the page through the REAL path (sample sender -> UDP -> bridge -> WebSocket) instead of the mock server.
+// --presentation: press F (projector mode). --no-gc: do not force garbage collection before each heap reading.
+const real = args.includes('--real');
+const presentation = args.includes('--presentation');
+const forceGc = !args.includes('--no-gc');
+const outOption = option('--out');
 const intervalMs = 10_000;
 const distDir = path.resolve('dist');
 
@@ -87,6 +93,17 @@ function startMockTelemetry(wsPort, dropAfterSec) {
   });
 }
 
+function startProc(script, procArgs, readyText) {
+  const proc = spawn(process.execPath, [script, ...procArgs], { stdio: ['ignore', 'pipe', 'pipe'] });
+  proc.stderr.on('data', chunk => process.stderr.write(`[${path.basename(script)}] ${chunk}`));
+  if (!readyText) return Promise.resolve(proc);
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`${script} startup timeout`)), 10_000);
+    proc.stdout.on('data', chunk => { if (chunk.toString().includes(readyText)) { clearTimeout(timer); resolve(proc); } });
+    proc.on('exit', code => { clearTimeout(timer); if (code) reject(new Error(`${script} exited with ${code}`)); });
+  });
+}
+
 function hasSteadyGrowth(values) {
   if (values.length < 4) return false;
   const first = values[0];
@@ -104,13 +121,27 @@ function hasSteadyGrowth(values) {
 
 const wsPort = 8791;
 const { server: httpServer, port: httpPort } = await startStaticServer(distDir);
-const mockProc = await startMockTelemetry(wsPort, dropEvery);
+const UDP_PORT = 5109;
+let mockProc = null, bridgeProc = null, senderProc = null, dropTimer = null;
+if (real) {
+  bridgeProc = await startProc('scripts/udp-ws-bridge.mjs', ['--udp-port', String(UDP_PORT), '--ws-port', String(wsPort)], 'Bridge ready');
+  senderProc = await startProc('scripts/send-sample-udp.mjs', ['--port', String(UDP_PORT), '--faces', '27'], null);
+  if (dropEvery > 0) {
+    // stream outage: the engine stops for 6 s every N seconds, then comes back
+    dropTimer = setInterval(async () => {
+      try { senderProc.kill(); await new Promise(r => setTimeout(r, 6000)); senderProc = await startProc('scripts/send-sample-udp.mjs', ['--port', String(UDP_PORT), '--faces', '27'], null); } catch (e) { console.error('drop cycle failed:', e.message); }
+    }, dropEvery * 1000);
+  }
+} else {
+  mockProc = await startMockTelemetry(wsPort, dropEvery);
+}
+let recoveries = 0;
 let browser;
 
 try {
   browser = await chromium.launch({
     headless: true,
-    args: ['--enable-precise-memory-info']
+    args: ['--enable-precise-memory-info', '--js-flags=--expose-gc']
   });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await context.addInitScript(() => {
@@ -184,7 +215,11 @@ try {
 
   const page = await context.newPage();
   const consoleErrors = [];
+  const missingAssets = new Set();
+  page.on('response', res => { if (res.status() === 404) missingAssets.add(new URL(res.url()).pathname); });
   page.on('console', msg => {
+    // the generic "Failed to load resource ... 404" line has no URL; the response handler above records which file it was
+    if (msg.type() === 'error' && /status of 404/.test(msg.text())) return;
     if (msg.type() === 'error') consoleErrors.push(msg.text());
   });
   page.on('pageerror', err => {
@@ -193,6 +228,7 @@ try {
 
   const targetUrl = `http://127.0.0.1:${httpPort}/live-crowd-demo.html?ws=ws://127.0.0.1:${wsPort}`;
   await page.goto(targetUrl, { waitUntil: 'domcontentloaded' });
+  if (presentation) { await page.waitForTimeout(500); await page.keyboard.press('f'); }
 
   const totalSamples = Math.max(1, Math.round((minutes * 60_000) / intervalMs));
   const samples = [];
@@ -202,6 +238,11 @@ try {
   for (let i = 1; i <= totalSamples; i++) {
     await new Promise(r => setTimeout(r, intervalMs));
     const now = Date.now();
+    // an operator would click "switch to live" after an outage: do the same, and count it
+    const switched = await page.evaluate(() => { const b = document.querySelector('#switch-live'); const prompt = document.querySelector('#recovery-prompt'); if (b && prompt && !prompt.classList.contains('hidden')) { b.click(); return true; } return false; });
+    if (switched) recoveries++;
+    const raw = await page.evaluate(() => window.__soakMetrics());
+    if (forceGc) await page.evaluate(() => { if (typeof gc === 'function') { gc(); gc(); } });
     const m = await page.evaluate(() => window.__soakMetrics());
     const dtSec = Math.max(0.001, (now - prevTime) / 1000);
     const pps = Number(((m.totalMessages - prevMessages) / dtSec).toFixed(2));
@@ -211,6 +252,7 @@ try {
     const row = {
       tSec: i * (intervalMs / 1000),
       heapMB: m.usedHeap !== null ? Number((m.usedHeap / 1024 / 1024).toFixed(2)) : null,
+      rawHeapMB: raw.usedHeap !== null ? Number((raw.usedHeap / 1024 / 1024).toFixed(2)) : null,
       domNodes: m.domNodes,
       activeTimers: m.activeTimers,
       openWS: m.openWebSockets,
@@ -219,7 +261,7 @@ try {
     };
     samples.push(row);
     console.log(
-      `[soak ${row.tSec}s] heap=${row.heapMB}MB dom=${row.domNodes} timers=${row.activeTimers} ws=${row.openWS} pps=${row.pps} errors=${row.errors}`
+      `[soak ${row.tSec}s] heap=${row.heapMB}MB (raw ${row.rawHeapMB}MB) dom=${row.domNodes} timers=${row.activeTimers} ws=${row.openWS} pps=${row.pps} errors=${row.errors}`
     );
   }
 
@@ -237,16 +279,25 @@ try {
   if (heapGrowthPct > 20) failures.push(`Heap grew ${heapGrowthPct}% after warm-up (limit 20%)`);
   if (domSteadyGrowth) failures.push('DOM node count grew steadily after warm-up');
   if (timerSteadyGrowth) failures.push('Active timer/interval count grew steadily after warm-up');
+  // a 404 is only acceptable for the optional, gitignored C07 replay assets (replay falls back to the built-in sample)
+  const unexpected404 = [...missingAssets].filter(u => !/\/assets\/(c07|C07)/i.test(u));
+  if (unexpected404.length) failures.push(`Unexpected 404s: ${unexpected404.join(', ')}`);
   if (consoleErrors.length > 0) failures.push(`Console/page errors detected: ${consoleErrors.length}`);
 
   const dateStr = new Date().toISOString().slice(0, 10);
-  const reportPath = path.resolve('docs', `soak-report-${dateStr}.md`);
+  const reportPath = outOption ? path.resolve(outOption) : path.resolve('docs', `soak-report-${dateStr}.md`);
   const md = [
     `# Soak Test Report (${dateStr})`,
     '',
     `- **Duration:** ${minutes} minute(s) (${samples.length} samples @ 10 s)`,
     `- **Drop interval:** ${dropEvery > 0 ? `${dropEvery} s` : 'None'}`,
     `- **URL:** \`${targetUrl}\``,
+    `- **Source:** ${real ? 'real path: sample sender -> UDP -> udp-ws-bridge -> WebSocket (live_av_fused_v2, 27 faces)' : 'mock telemetry server'}`,
+    `- **Presentation mode:** ${presentation ? 'yes (F)' : 'no'}`,
+    `- **Heap reading:** ${forceGc ? 'after forced garbage collection (raw reading also logged)' : 'raw, no forced garbage collection'}`,
+    `- **Optional files not found (404, expected when C07 assets are absent):** ${[...missingAssets].join(', ') || 'none'}`,
+    `- **Stream outages recovered by "switch to live":** ${recoveries}`,
+    `- **Machine:** ${process.platform} ${process.arch}, Node ${process.version}, headless Chromium (${browser.version()})`,
     `- **Result:** ${failures.length === 0 ? 'PASS' : 'FAIL'}`,
     `- **Warm-up baseline (sample #${warmupCount + 1}):** ${baselineHeap} MB`,
     `- **Final heap:** ${finalHeap} MB (${heapGrowthPct >= 0 ? '+' : ''}${heapGrowthPct}% vs warm-up)`,
@@ -259,9 +310,9 @@ try {
     ...(consoleErrors.length ? ['## Console Errors', ...consoleErrors.map(e => `- \`${e}\``), ''] : []),
     '## Samples',
     '',
-    '| Time (s) | JS Heap (MB) | DOM Nodes | Active Timers | Open WS | Packets/s | Errors |',
-    '|---:|---:|---:|---:|---:|---:|---:|',
-    ...samples.map(s => `| ${s.tSec} | ${s.heapMB ?? 'n/a'} | ${s.domNodes} | ${s.activeTimers} | ${s.openWS} | ${s.pps} | ${s.errors} |`)
+    '| Time (s) | JS Heap after GC (MB) | Raw heap (MB) | DOM Nodes | Active Timers | Open WS | Packets/s | Errors |',
+    '|---:|---:|---:|---:|---:|---:|---:|---:|',
+    ...samples.map(s => `| ${s.tSec} | ${s.heapMB ?? 'n/a'} | ${s.rawHeapMB ?? 'n/a'} | ${s.domNodes} | ${s.activeTimers} | ${s.openWS} | ${s.pps} | ${s.errors} |`)
   ].join('\n');
 
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
@@ -275,7 +326,8 @@ try {
     console.log('SOAK TEST PASSED');
   }
 } finally {
+  if (dropTimer) clearInterval(dropTimer);
   if (browser) await browser.close();
-  mockProc.kill();
+  for (const proc of [mockProc, bridgeProc, senderProc]) { if (proc) proc.kill(); }
   httpServer.close();
 }

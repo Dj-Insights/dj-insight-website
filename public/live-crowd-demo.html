@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Live Crowd Sentiment Demo | DJ Insight</title>
+  <title>Live Audience Engagement Demo | DJ Insight</title>
   <link rel="stylesheet" href="assets/tailwind.css">
   <style>
     *{box-sizing:border-box}body{margin:0;background:#090b10;color:#f5f7fb;font-family:Inter,system-ui,sans-serif}
@@ -41,12 +41,14 @@
     body.presentation main{padding:1.25rem 2rem 2.25rem!important}body.presentation #focus-value,body.presentation #excitement-value{font-size:clamp(3rem,11vh,7.5rem)!important}
     body.presentation #state-badge{font-size:clamp(1.5rem,4.5vh,2.6rem)}body.presentation #face-bars>div:nth-child(n+5){display:grid!important}
     @media(min-width:901px) and (max-height:780px){body.presentation #face-bars>div:nth-child(n+5){display:none!important}}
+    /* Projector readability: nothing below 12 px in presentation mode */
+    body.presentation [class*="text-[9px]"],body.presentation [class*="text-[10px]"],body.presentation [class*="text-[11px]"],body.presentation #compliance-note,body.presentation #simulated-chip,body.presentation #face-map-caption{font-size:12px!important}
     @media(max-width:900px){main{grid-template-columns:1fr!important}#feed{min-height:240px}}
   </style>
 </head>
 <body>
   <header class="flex items-center justify-between border-b border-white/10 px-4 py-4 md:px-8">
-    <div><div class="mono text-[10px] uppercase tracking-[.25em] text-blue-300">DJ Insight · Executive Demo</div><h1 class="mt-1 text-xl font-semibold">Live Crowd Sentiment</h1></div>
+    <div><div class="mono text-[10px] uppercase tracking-[.25em] text-blue-300">DJ Insight · Executive Demo</div><h1 class="mt-1 text-xl font-semibold">Live Audience Engagement</h1></div>
     <div class="flex items-center gap-2"><span id="mode-pill" class="status-pill mono text-xs">Mock</span><button id="presentation-button" class="rounded-full border border-white/20 px-4 py-2 text-xs">Presentation Full-Screen</button></div>
   </header>
   <main class="grid min-h-[calc(100vh-101px)] gap-4 p-4 md:grid-cols-[minmax(0,1.55fr)_minmax(330px,.75fr)] md:p-8">
@@ -131,7 +133,7 @@
     function setMode(text){setText($('#mode-pill'),text)}
     let audioNote='';
     function applyPacket(raw,fromReplay){
-      if(replay&&!fromReplay)return;
+      if(replay&&!fromReplay){if(liveMode&&normalizePacket(raw)){liveWasAvailable=true;$('#recovery-prompt').classList.remove('hidden')}return}
       const packet=normalizePacket(raw);if(!packet){invalidSince=invalidSince||performance.now();return}invalidSince=null;packetCount++;
       lastPacketAt=performance.now();lastValid=packet;packet.event_flag.forEach(addEvent);
       if(typeof packet.audio_live==='boolean')audioNote=packet.audio_live?' · audio + visual':' · visual only';
