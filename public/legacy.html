@@ -11,12 +11,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<script>
+/* canvas colours follow the theme (read every frame, so a theme switch shows on the next draw) */
+(function(){var d=function(){return document.documentElement.getAttribute('data-theme')==='dark'};
+window.INK=function(){return d()?'236,238,242':'30,30,30'};window.BRAND=function(){return d()?'111,149,240':'73,116,221'};window.DEEP=function(){return d()?'143,174,245':'26,73,189'};
+window.INKHEX=function(){return d()?'#ECEEF2':'#1E1E1E'};window.BRANDHEX=function(){return d()?'#6F95F0':'#4974DD'};window.DEEPHEX=function(){return d()?'#8FAEF5':'#1A49BD'};})();
+</script>
 <link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/theme.css">
 <style>
   :root {
     --ink: #1E1E1E;
     --ink-2: #333333;
-    --mute: #777777;
+    --mute: #696969;
     --blue: #4974DD;
     --blue-deep: #1A49BD;
     --line: #DFDFDF;
@@ -182,7 +190,7 @@
 <div id="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title">
   <div class="opening-stage">
     <div class="opening-logo">
-      <img id="openingLogo" src="assets/logo/wordmark-color.svg" alt="DJ Insight">
+      <img id="openingLogo" class="logo-l" src="assets/logo/wordmark-color.svg" alt="DJ Insight"><img id="openingLogoDark" class="logo-d" src="assets/logo/wordmark-color-on-dark.svg" alt="DJ Insight">
       <span class="opening-logo-text" id="openingLogoText" hidden>DJ INSIGHT</span>
     </div>
     <div class="opening-rings" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -199,7 +207,7 @@
 <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-ink/10">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
     <a href="#top" class="site-logo group shrink-0" aria-label="DJ Insight home">
-      <img src="assets/logo/wordmark-color.svg" alt="DJ Insight">
+      <img class="logo-l" src="assets/logo/wordmark-color.svg" alt="DJ Insight"><img class="logo-d" src="assets/logo/wordmark-color-on-dark.svg" alt="DJ Insight">
     </a>
 
     <!-- Navigation Links -->
@@ -210,10 +218,15 @@
       <a href="case-studies.html" class="hover:text-brand transition-colors">Case Studies</a>
       <a href="partners.html" class="hover:text-brand transition-colors">Partners</a>
       <a href="trust.html" class="hover:text-brand transition-colors">Trust &amp; FAQ</a>
+      <a href="about.html" class="hover:text-brand transition-colors">About</a>
     </nav>
 
     <!-- Header CTAs -->
     <div class="flex items-center gap-2.5">
+      <button type="button" data-theme-toggle class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
       <button type="button" data-open-demo class="pill-btn hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-ink text-xs uppercase tracking-wider hover:bg-ink hover:text-white transition-colors">
         <span>See a Demo</span>
         <span class="arr inline-block">↗</span>
@@ -575,7 +588,7 @@
                 <h3 class="text-lg font-medium mt-1">Lecture #04</h3>
                 <p class="text-[10px] text-mute mt-0.5">Illustrative · 45 minutes · Group aggregate</p>
               </div>
-              <img src="assets/logo/mark-color.svg" alt="DJ Insight" class="w-9 h-9 shrink-0">
+              <img src="assets/logo/mark-color.svg" alt="DJ Insight" class="logo-l w-9 h-9 shrink-0"><img src="assets/logo/mark-color-on-dark.svg" alt="DJ Insight" class="logo-d w-9 h-9 shrink-0">
             </div>
 
             <div class="grid grid-cols-2 gap-2 py-4">
@@ -1468,7 +1481,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-ink2">
     <div>
       <a href="#top" class="footer-logo inline-block mb-3" aria-label="DJ Insight home">
-        <img src="assets/logo/wordmark-black.svg" alt="DJ Insight">
+        <img class="logo-l" src="assets/logo/wordmark-black.svg" alt="DJ Insight"><img class="logo-d" src="assets/logo/wordmark-color-on-dark.svg" alt="DJ Insight">
       </a>
       <div class="font-semibold text-ink text-sm">DJ Insight Co., Ltd.</div>
       <div class="text-mute mt-0.5">Growth Shibuya 3F, 23-3 Sakuragaokacho, Shibuya-ku, Tokyo 150-0031, Japan</div>
@@ -1477,6 +1490,7 @@
       <a href="#demo" class="hover:text-brand">Demo</a>
       <a href="#product" class="hover:text-brand">Product</a>
       <a href="#trust" class="hover:text-brand">Privacy &amp; FAQ</a>
+      <a href="about.html" class="hover:text-brand">About</a>
       <a href="#pilot" class="hover:text-brand">Pilot</a>
       <a href="https://dj-insight.jp/privacy_policy" target="_blank" rel="noopener" class="hover:text-brand">Privacy Policy ↗</a>
     </div>
@@ -1919,7 +1933,7 @@
   }
 
   function landmarks(ctx, g, la, blue, r) {
-    const col = blue ? '73,116,221' : '30,30,30';
+    const col = blue ? BRAND() : INK();
     ctx.lineWidth = 0.85;
     ctx.strokeStyle = `rgba(${col},${(blue ? 0.42 : 0.3) * la})`;
     ctx.beginPath();
@@ -1931,7 +1945,7 @@
     for (const gr of g.groups) for (const i of gr.idx) { ctx.moveTo(g.sx[i] + r, g.sy[i]); ctx.arc(g.sx[i], g.sy[i], r, 0, TAU); }
     ctx.fill();
 
-    ctx.fillStyle = `rgba(26,73,189,${0.9 * la})`;
+    ctx.fillStyle = `rgba(${DEEP()},${0.9 * la})`;
     ctx.beginPath();
     for (const i of g.pupils) { ctx.moveTo(g.sx[i] + r * 1.4, g.sy[i]); ctx.arc(g.sx[i], g.sy[i], r * 1.4, 0, TAU); }
     ctx.fill();
@@ -1941,10 +1955,10 @@
     if (a <= 0.01) return;
     ctx.globalAlpha = a;
     ctx.lineWidth = o.lw || 0.7;
-    ctx.strokeStyle = 'rgba(30,30,30,0.07)';
+    ctx.strokeStyle = `rgba(${INK()},0.07)`;
     strokeAll(ctx, g, g.cols);
     ctx.lineWidth = o.lw2 || 0.8;
-    ctx.strokeStyle = 'rgba(30,30,30,0.18)';
+    ctx.strokeStyle = `rgba(${INK()},0.18)`;
     strokeAll(ctx, g, g.rows);
     landmarks(ctx, g, o.la == null ? 1 : o.la, o.blue == null ? true : o.blue, o.dot || 1.6);
     ctx.globalAlpha = 1;
@@ -1973,13 +1987,13 @@
 
       const scanY = markY + ((t * 0.16) % 1) * markH;
       ctx.globalAlpha = 0.46 * alpha;
-      ctx.fillStyle = '#4974DD';
+      ctx.fillStyle = BRANDHEX();
       ctx.fillRect(markX, scanY - 1, markW, 2);
       ctx.restore();
     }
 
     ctx.globalAlpha = 0.32 * alpha;
-    ctx.strokeStyle = '#4974DD';
+    ctx.strokeStyle = BRANDHEX();
     ctx.lineWidth = 0.8;
     ctx.beginPath();
     ctx.arc(cx, cy, size * 0.58, t * 0.12, t * 0.12 + Math.PI * 1.35);
@@ -1994,7 +2008,7 @@
     ];
     componentAnchors.forEach(([px, py], i) => {
       const pulse = 0.55 + 0.45 * Math.sin(t * (0.8 + i * 0.08) + i);
-      ctx.fillStyle = i % 2 ? '#1E1E1E' : '#4974DD';
+      ctx.fillStyle = i % 2 ? INKHEX() : BRANDHEX();
       ctx.globalAlpha = (0.32 + pulse * 0.5) * alpha;
       ctx.beginPath();
       ctx.arc(cx + size * px, cy + size * py, 2.2 + pulse * 2.1, 0, TAU);
@@ -2011,7 +2025,7 @@
     for (let r = 0.34; r <= 1; r += 0.22) {
       ctx.beginPath();
       ctx.ellipse(cx, cy, radius * r, radius * r * (0.58 + r * 0.12), t * 0.018 + r, 0, TAU);
-      ctx.strokeStyle = r > 0.9 ? 'rgba(30,30,30,.12)' : 'rgba(30,30,30,.07)';
+      ctx.strokeStyle = r > 0.9 ? `rgba(${INK()},.12)` : `rgba(${INK()},.07)`;
       ctx.stroke();
     }
 
@@ -2026,7 +2040,7 @@
       const y = cy + Math.sin(angle) * radius * band * 0.64;
       const active = (i + Math.floor(t * 0.7)) % 11 === 0;
 
-      ctx.fillStyle = active ? `rgba(73,116,221,${0.62 + pulse * 0.34})` : `rgba(30,30,30,${0.18 + pulse * 0.18})`;
+      ctx.fillStyle = active ? `rgba(${BRAND()},${0.62 + pulse * 0.34})` : `rgba(${INK()},${0.18 + pulse * 0.18})`;
       ctx.beginPath();
       ctx.arc(x, y, active ? 2.2 + pulse * 1.2 : 1.1 + pulse * 0.7, 0, TAU);
       ctx.fill();
@@ -2035,12 +2049,12 @@
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.lineTo(x, y);
-        ctx.strokeStyle = active ? 'rgba(73,116,221,.13)' : 'rgba(30,30,30,.045)';
+        ctx.strokeStyle = active ? `rgba(${BRAND()},.13)` : `rgba(${INK()},.045)`;
         ctx.stroke();
       }
     }
 
-    ctx.fillStyle = 'rgba(73,116,221,.9)';
+    ctx.fillStyle = `rgba(${BRAND()},.9)`;
     ctx.beginPath();
     ctx.arc(cx + Math.cos(t * 0.28) * radius * 0.12, cy + Math.sin(t * 0.22) * radius * 0.08, 3.5, 0, TAU);
     ctx.fill();
@@ -2131,12 +2145,12 @@
         if (f === front) { pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; }
         else pen = false;
       }
-      ctx.strokeStyle = `rgba(30,30,30,${front ? 0.24 : 0.1})`;
+      ctx.strokeStyle = `rgba(${INK()},${front ? 0.24 : 0.1})`;
       ctx.stroke();
 
       const n = ringPt(rg, t * rg.sp * 2 + rg.ph, t, k, cx, cy);
       if ((n[2] > 0) === front) {
-        ctx.fillStyle = `rgba(73,116,221,${front ? 0.95 : 0.45})`;
+        ctx.fillStyle = `rgba(${BRAND()},${front ? 0.95 : 0.45})`;
         ctx.beginPath();
         ctx.arc(n[0], n[1], front ? 2.8 : 2, 0, TAU);
         ctx.fill();
@@ -2436,8 +2450,8 @@
       audCtx.rotate(yawDrift * 0.025);
 
       // Pale rounded icon tile, matching the calm reference style.
-      audCtx.fillStyle = flagged ? 'rgba(73,116,221,.055)' : 'rgba(30,30,30,.028)';
-      audCtx.strokeStyle = flagged ? 'rgba(73,116,221,.18)' : 'rgba(30,30,30,.10)';
+      audCtx.fillStyle = flagged ? `rgba(${BRAND()},.055)` : `rgba(${INK()},.028)`;
+      audCtx.strokeStyle = flagged ? `rgba(${BRAND()},.18)` : `rgba(${INK()},.10)`;
       audCtx.lineWidth = Math.max(0.7, k * 0.012);
       audCtx.beginPath();
       audCtx.roundRect(-iconSize * 0.48, -iconSize * 0.48, iconSize * 0.96, iconSize * 0.96, iconSize * 0.18);
@@ -2446,7 +2460,7 @@
 
       const eyeY = -iconSize * 0.10;
       const eyeSpread = iconSize * 0.18;
-      const line = flagged ? '#4974DD' : '#4974DD';
+      const line = flagged ? BRANDHEX() : BRANDHEX();
       audCtx.strokeStyle = line;
       audCtx.lineWidth = Math.max(1, k * 0.027);
       audCtx.lineCap = 'round';
@@ -2477,10 +2491,10 @@
       const bw = k * 1.15;
       const bx = cx - bw / 2;
       const by = cy - k * 1.28;
-      audCtx.strokeStyle = flagged ? 'rgba(73,116,221,0.55)' : 'rgba(30,30,30,0.28)';
+      audCtx.strokeStyle = flagged ? `rgba(${BRAND()},0.55)` : `rgba(${INK()},0.28)`;
       audCtx.lineWidth = 0.8;
       audCtx.strokeRect(bx, by, bw, 3.5);
-      audCtx.fillStyle = flagged ? '#4974DD' : 'rgba(30,30,30,0.45)';
+      audCtx.fillStyle = flagged ? BRANDHEX() : `rgba(${INK()},0.45)`;
       audCtx.fillRect(bx, by, bw * lvl, 3.5);
     }
   }
@@ -2521,12 +2535,12 @@
     strokeAll(robotCtx, RB, RB.rows);
 
     robotCtx.lineWidth = 1.1;
-    robotCtx.strokeStyle = 'rgba(73,116,221,0.85)';
+    robotCtx.strokeStyle = `rgba(${BRAND()},0.85)`;
     robotCtx.beginPath();
     for (const gr of RB.groups) { poly(robotCtx, RB, gr.idx); if (gr.closed) robotCtx.closePath(); }
     robotCtx.stroke();
 
-    robotCtx.fillStyle = '#4974DD';
+    robotCtx.fillStyle = BRANDHEX();
     robotCtx.beginPath();
     for (const i of [...RB.pupils, RB.ant]) {
       robotCtx.moveTo(RB.sx[i] + 2.8, RB.sy[i]);
@@ -2665,8 +2679,8 @@
         ctx.clearRect(0, 0, rect.width, rect.height);
         if (result.faceLandmarks?.length) {
           const points = result.faceLandmarks[0];
-          ctx.fillStyle = '#4974DD';
-          ctx.strokeStyle = '#4974DD';
+          ctx.fillStyle = BRANDHEX();
+          ctx.strokeStyle = BRANDHEX();
           ctx.lineWidth = 1.5;
           [33, 263, 1, 61, 291, 199].forEach(index => {
             const point = points[index];

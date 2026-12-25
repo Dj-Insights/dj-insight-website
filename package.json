@@ -16,7 +16,8 @@
     "bridge": "node scripts/udp-ws-bridge.mjs",
     "sample": "node scripts/send-sample-udp.mjs",
     "record:c07": "node scripts/record-telemetry.mjs",
-    "demo:up": "node scripts/demo-up.mjs"
+    "demo:up": "node scripts/demo-up.mjs",
+    "test:theme": "node scripts/theme-smoke.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",

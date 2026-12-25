@@ -1,29 +1,112 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Use Cases | DJ Insight</title><link rel="stylesheet" href="assets/tailwind.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use Cases | DJ Insight</title>
+<meta name="description" content="Where DJ Insight helps: education and training, sales and customer teams, beauty salons, events and seminars, and AI and robotics R&D.">
+<meta name="theme-color" content="#F9F9F9">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/theme.css">
+<style>html{scroll-behavior:smooth}body{font-family:"Figtree","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+nav a:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid rgb(var(--c-brand));outline-offset:3px;border-radius:6px}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+details[open]>summary .plus{transform:rotate(45deg)}.plus{transition:transform .2s;display:inline-block}</style>
 </head>
-<body class="bg-[#F9F9F9] text-[#1E1E1E]">
-  <header class="sticky top-0 z-40 bg-white/90 border-b border-black/10">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="./"><img src="assets/logo/wordmark-color.svg" alt="DJ Insight" class="h-8"></a>
-      <nav class="hidden lg:flex gap-6 text-xs uppercase tracking-wider">
-        <a href="demo.html">Demo</a><a href="product.html">Product</a>
-        <a href="use-cases.html" class="text-[#4974DD] font-semibold">Use Cases</a><a href="case-studies.html">Case Studies</a><a href="partners.html">Partners</a><a href="trust.html">Trust &amp; FAQ</a>
-      </nav>
-      <a href="./legacy.html#pilot" class="px-4 py-2 rounded-full bg-[#1E1E1E] text-white text-xs uppercase">Discuss a Pilot</a>
+<body class="bg-canvas text-ink antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">Skip to content</a>
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-ink/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="./" class="shrink-0" aria-label="DJ Insight home"><img class="logo-l h-8" src="assets/logo/wordmark-color.svg" alt="DJ Insight"><img class="logo-d h-8" src="assets/logo/wordmark-color-on-dark.svg" alt="DJ Insight"></a>
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-wider text-ink2"><a href="demo.html" class="hover:text-brand transition-colors">Demo</a><a href="product.html" class="hover:text-brand transition-colors">Product</a><a href="use-cases.html" class="hover:text-brand transition-colors text-brandDeep font-semibold" aria-current="page">Use Cases</a><a href="case-studies.html" class="hover:text-brand transition-colors">Case Studies</a><a href="partners.html" class="hover:text-brand transition-colors">Partners</a><a href="trust.html" class="hover:text-brand transition-colors">Trust &amp; FAQ</a><a href="about.html" class="hover:text-brand transition-colors">About</a></nav>
+    <div class="flex items-center gap-2.5">
+      <button type="button" data-theme-toggle class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="legacy.html#pilot" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Discuss a Pilot <span aria-hidden="true">↗</span></a>
     </div>
-  </header>
-  <main class="max-w-7xl mx-auto px-4 py-16 sm:py-24">
-    <p class="font-mono text-xs uppercase tracking-widest text-[#4974DD]">Applications</p>
-    <h1 class="text-4xl sm:text-6xl font-light mt-3">One engine across human-facing environments.</h1>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-      <article class="p-6 rounded-2xl bg-white border-2 border-[#1E1E1E]"><h2 class="font-semibold">Education &amp; Training</h2><p class="text-sm text-[#666] mt-2">Lectures, test-prep cohorts, and corporate workshops.</p></article>
-      <article class="p-6 rounded-2xl bg-white border border-black/15"><h2 class="font-semibold">Sales &amp; Customer Teams</h2><p class="text-sm text-[#666] mt-2">Retail, hospitality, banking, and advisory calls.</p></article>
-      <article class="p-6 rounded-2xl bg-white border border-black/15"><h2 class="font-semibold">Beauty Salons</h2><p class="text-sm text-[#666] mt-2">Consultation clarity and repeat-service coaching.</p></article>
-      <article class="p-6 rounded-2xl bg-white border border-black/15"><h2 class="font-semibold">Events &amp; Seminars</h2><p class="text-sm text-[#666] mt-2">Crowd response and speaker resonance analysis.</p></article>
+  </div>
+  <nav aria-label="Primary (mobile)" class="lg:hidden border-t border-ink/10 overflow-x-auto"><div class="flex gap-2 px-4 py-2 w-max"><a href="demo.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Demo</a><a href="product.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Product</a><a href="use-cases.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs bg-ink text-white border-ink">Use Cases</a><a href="case-studies.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Case Studies</a><a href="partners.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Partners</a><a href="trust.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Trust &amp; FAQ</a><a href="about.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">About</a></div></nav>
+</header>
+<main id="main">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-6">
+  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Applications</p>
+  <h1 class="mt-3 text-4xl sm:text-6xl font-light leading-[1.05] max-w-4xl">One engine across human-facing environments.</h1>
+  <p class="mt-6 text-lg text-ink2 max-w-3xl leading-relaxed">The same group-level signals help a lecturer pace a class, a salon improve a consultation, an organizer see what moved a room, and a robotics lab give machines situational awareness.</p>
+</section><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10"><div class="grid gap-6 lg:grid-cols-2"><article class="rounded-2xl border-2 border-ink bg-surface p-6 sm:p-8"><div class="flex flex-wrap items-center gap-3"><span class="mono text-[11px] text-mute">#01</span><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Event and learning</span></div>
+<h2 class="mt-3 text-2xl font-semibold">Education, training and corporate workshops</h2>
+<dl class="mt-5 grid gap-5 sm:grid-cols-2 text-sm"><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Who it is for</dt><dd class="mt-1 text-ink2 leading-relaxed">Academic directors, L&amp;D leads, trainers and course owners.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">The situation</dt><dd class="mt-1 text-ink2 leading-relaxed">A dense slide loses the room, but nobody says so. By the time feedback forms arrive, the moment is long gone.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What is measured</dt><dd class="mt-1 text-ink2 leading-relaxed">Group attention and engagement over time, gaze and posture shifts, pauses and silences, at room or zone level.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What you get</dt><dd class="mt-1 text-ink2 leading-relaxed">Flagged moments (for example an attention dip after a formula slide) with a recommended response, a pacing checklist and a zone comparison. No student is graded.</dd></div></dl>
+<a class="mt-5 inline-block text-sm font-semibold text-brandDeep underline underline-offset-4" href="demo.html">See the classroom simulation</a></article><article class="rounded-2xl border border-ink/15 bg-surface p-6 sm:p-8"><div class="flex flex-wrap items-center gap-3"><span class="mono text-[11px] text-mute">#02</span><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Customer interaction</span></div>
+<h2 class="mt-3 text-2xl font-semibold">Sales and customer-facing teams</h2>
+<dl class="mt-5 grid gap-5 sm:grid-cols-2 text-sm"><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Who it is for</dt><dd class="mt-1 text-ink2 leading-relaxed">Retail, hospitality, banking and advisory teams, and the managers who coach them.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">The situation</dt><dd class="mt-1 text-ink2 leading-relaxed">Conversations with customers are hard to review, and the techniques of the best staff stay in their heads.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What is measured</dt><dd class="mt-1 text-ink2 leading-relaxed">Pacing, pauses and interaction flow across a conversation, reviewed as data rather than memory.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What you get</dt><dd class="mt-1 text-ink2 leading-relaxed">A reviewable record of what went well and what to improve, and a way to share successful techniques across the whole organization.</dd></div></dl>
+<a class="mt-5 inline-block text-sm font-semibold text-brandDeep underline underline-offset-4" href="case-studies.html">See the expo booth pilot</a></article><article class="rounded-2xl border border-ink/15 bg-surface p-6 sm:p-8"><div class="flex flex-wrap items-center gap-3"><span class="mono text-[11px] text-mute">#03</span><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Live on iOS and Android</span></div>
+<h2 class="mt-3 text-2xl font-semibold">Beauty salons</h2>
+<dl class="mt-5 grid gap-5 sm:grid-cols-2 text-sm"><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Who it is for</dt><dd class="mt-1 text-ink2 leading-relaxed">Salon owners, chains and stylists.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">The situation</dt><dd class="mt-1 text-ink2 leading-relaxed">A consultation is the moment a client decides on a service, and a hesitation is easy to miss in a busy chair.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What is measured</dt><dd class="mt-1 text-ink2 leading-relaxed">Consultation pacing and interaction signals from a phone or tablet in the salon.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What you get</dt><dd class="mt-1 text-ink2 leading-relaxed">Post-session coaching notes for stylists, aimed at clearer consultations and better repeat-visit rates, without storing private conversations.</dd></div></dl>
+<a class="mt-5 inline-block text-sm font-semibold text-brandDeep underline underline-offset-4" href="product.html">See TsutaeAI for Salon</a></article><article class="rounded-2xl border border-ink/15 bg-surface p-6 sm:p-8"><div class="flex flex-wrap items-center gap-3"><span class="mono text-[11px] text-mute">#04</span><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Event and learning</span></div>
+<h2 class="mt-3 text-2xl font-semibold">Events, seminars and conferences</h2>
+<dl class="mt-5 grid gap-5 sm:grid-cols-2 text-sm"><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Who it is for</dt><dd class="mt-1 text-ink2 leading-relaxed">Event organizers, producers, speakers and sponsors.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">The situation</dt><dd class="mt-1 text-ink2 leading-relaxed">You know the programme ran, but not which talk, slide or question actually held the room.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What is measured</dt><dd class="mt-1 text-ink2 leading-relaxed">Room attention across a full event, applause, laughter/buzz and silent unity, and group synchrony.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What you get</dt><dd class="mt-1 text-ink2 leading-relaxed">A full-event timeline with auto-picked high and low moments, so every session can be compared. The Tokyo pitch event covered 2 h 46 min.</dd></div></dl>
+<a class="mt-5 inline-block text-sm font-semibold text-brandDeep underline underline-offset-4" href="replay-studio.html">Open the replay studio</a></article><article class="rounded-2xl border border-ink/15 bg-surface p-6 sm:p-8"><div class="flex flex-wrap items-center gap-3"><span class="mono text-[11px] text-mute">#05</span><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Research and development</span></div>
+<h2 class="mt-3 text-2xl font-semibold">AI and robotics R&amp;D</h2>
+<dl class="mt-5 grid gap-5 sm:grid-cols-2 text-sm"><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Who it is for</dt><dd class="mt-1 text-ink2 leading-relaxed">Robotics labs, foundation-model teams and enterprise R&amp;D divisions.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">The situation</dt><dd class="mt-1 text-ink2 leading-relaxed">Robots and conversational agents act on words alone and miss the cues people give without speaking.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What is measured</dt><dd class="mt-1 text-ink2 leading-relaxed">A real-time stream of group-level attention, movement and vocal signals, available as structured telemetry.</dd></div>
+<div><dt class="mono text-[11px] uppercase tracking-widest text-mute">What you get</dt><dd class="mt-1 text-ink2 leading-relaxed">Joint R&amp;D, SDK or API licensing and proof-of-concept co-development for service robots, mobility and drones.</dd></div></dl>
+<a class="mt-5 inline-block text-sm font-semibold text-brandDeep underline underline-offset-4" href="partners.html">Explore partnerships</a></article></div></section><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
+  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Getting started</p>
+  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">A pilot that fits in a week.</h2>
+  <div class="mt-8"><div class="grid gap-5 sm:grid-cols-3"><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] text-mute">01</span><h3 class="mt-2 text-lg font-semibold">Pick one scope</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">One class, one event, one booth or one branch. Up to three recorded sessions.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] text-mute">02</span><h3 class="mt-2 text-lg font-semibold">Use what you have</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Your room camera, a Zoom/Teams/Meet recording or a phone or tablet. No new hardware.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] text-mute">03</span><h3 class="mt-2 text-lg font-semibold">Get the report</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">A week-one insight report and debrief with flagged moments, a friction map and concrete coaching actions.</p></article></div></div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24">
+  <div class="rounded-3xl border border-ink/15 bg-surface p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+    <div><h2 class="text-2xl sm:text-3xl font-light">See it on your own room.</h2><p class="mt-2 text-ink2 max-w-2xl">Start with one class, one event or one site. We calibrate to your setup and deliver a group-level insight report within a week.</p></div>
+    <div class="flex flex-wrap gap-3"><a href="legacy.html#pilot" class="px-6 py-3 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Discuss a Pilot ↗</a><a href="demo.html" class="px-6 py-3 rounded-full border border-ink text-xs uppercase tracking-wider hover:bg-ink hover:text-white transition-colors">See a demo</a></div>
+  </div>
+</section>
+</main>
+<footer class="border-t border-ink/15 bg-surface mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 md:grid-cols-3 text-sm text-ink2">
+    <div>
+      <img class="logo-l h-8" src="assets/logo/wordmark-black.svg" alt="DJ Insight"><img class="logo-d h-8" src="assets/logo/wordmark-color-on-dark.svg" alt="DJ Insight">
+      <p class="mt-4 font-semibold text-ink">DJ Insight Co., Ltd.</p>
+      <p class="mt-1 text-mute">Growth Shibuya 3F, 23-3 Sakuragaoka-cho, Shibuya-ku, Tokyo 150-0031, Japan</p>
+      <p class="mt-3 text-mute">Tokyo Metropolitan KOSEN startup · Patent pending</p>
     </div>
-  </main>
+    <div>
+      <p class="mono text-[11px] uppercase tracking-widest text-mute">Explore</p>
+      <div class="mt-3 grid grid-cols-2 gap-y-2 text-xs uppercase tracking-wider"><a href="demo.html" class="hover:text-brand">Demo</a><a href="product.html" class="hover:text-brand">Product</a><a href="use-cases.html" class="hover:text-brand">Use Cases</a><a href="case-studies.html" class="hover:text-brand">Case Studies</a><a href="partners.html" class="hover:text-brand">Partners</a><a href="trust.html" class="hover:text-brand">Trust &amp; FAQ</a><a href="about.html" class="hover:text-brand">About</a></div>
+    </div>
+    <div>
+      <p class="mono text-[11px] uppercase tracking-widest text-mute">Official sites</p>
+      <ul class="mt-3 space-y-2">
+        <li><a class="hover:text-brand underline underline-offset-4" href="https://dj-insight.jp/en" rel="noopener">dj-insight.jp (English)</a></li>
+        <li><a class="hover:text-brand underline underline-offset-4" href="https://dj-insight.jp" rel="noopener">dj-insight.jp (日本語)</a></li>
+        <li><a class="hover:text-brand underline underline-offset-4" href="https://tsutae.ai" rel="noopener">tsutae.ai</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-ink/10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-xs text-mute">
+    <p>Aggregate non-verbal attention, engagement and vocal/interaction signals. No emotion or identity inference.</p>
+    <p>© 2026 DJ Insight Co., Ltd.</p>
+  </div></div>
+</footer>
+<script>/* header shadow on scroll is not needed; theme toggle handled by assets/theme.js */</script>
 </body>
 </html>
