@@ -1,15 +1,20 @@
+// Colours read CSS variables (defined in public/assets/theme.css) so every page can switch between light and dark.
+// Light values are identical to the original hex colours.
+const v = name => `rgb(var(--c-${name}) / <alpha-value>)`;
 module.exports = {
   content: ['./public/*.html'],
   theme: {
     extend: {
       colors: {
-        ink: '#1E1E1E',
-        ink2: '#333333',
-        mute: '#777777',
-        brand: '#4974DD',
-        brandDeep: '#1A49BD',
-        line: '#D8D8D8',
-        paper: '#F3F3F1'
+        ink: v('ink'),
+        ink2: v('ink2'),
+        mute: v('mute'),
+        brand: v('brand'),
+        brandDeep: v('brandDeep'),
+        line: v('line'),
+        paper: v('paper'),
+        surface: v('surface'),
+        canvas: v('canvas')
       },
       fontFamily: {
         sans: ['Figtree', 'Noto Sans JP', 'sans-serif'],

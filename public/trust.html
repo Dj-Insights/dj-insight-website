@@ -1,29 +1,108 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Trust &amp; FAQ | DJ Insight</title><link rel="stylesheet" href="assets/tailwind.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust &amp; FAQ | DJ Insight</title>
+<meta name="description" content="How DJ Insight handles privacy, ethics and governance: group-level coaching, no emotion or identity inference, no stored speech, consent-based pilots.">
+<meta name="theme-color" content="#F9F9F9">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/theme.css">
+<style>html{scroll-behavior:smooth}body{font-family:"Figtree","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+nav a:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid rgb(var(--c-brand));outline-offset:3px;border-radius:6px}
+details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+details[open]>summary .plus{transform:rotate(45deg)}.plus{transition:transform .2s;display:inline-block}</style>
 </head>
-<body class="bg-[#F9F9F9] text-[#1E1E1E]">
-  <header class="sticky top-0 z-40 bg-white/90 border-b border-black/10">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <a href="./"><img src="assets/logo/wordmark-color.svg" alt="DJ Insight" class="h-8"></a>
-      <nav class="hidden lg:flex gap-6 text-xs uppercase tracking-wider">
-        <a href="demo.html">Demo</a><a href="product.html">Product</a>
-        <a href="use-cases.html">Use Cases</a><a href="case-studies.html">Case Studies</a><a href="partners.html">Partners</a>
-        <a href="trust.html" class="text-[#4974DD] font-semibold">Trust &amp; FAQ</a>
-      </nav>
-      <a href="./legacy.html#pilot" class="px-4 py-2 rounded-full bg-[#1E1E1E] text-white text-xs uppercase">Discuss a Pilot</a>
+<body class="bg-canvas text-ink antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">Skip to content</a>
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-ink/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="./" class="shrink-0" aria-label="DJ Insight home"><img class="logo-l h-8" src="assets/logo/wordmark-color.svg" alt="DJ Insight"><img class="logo-d h-8" src="assets/logo/wordmark-color-on-dark.svg" alt="DJ Insight"></a>
+    <nav aria-label="Primary" class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-wider text-ink2"><a href="demo.html" class="hover:text-brand transition-colors">Demo</a><a href="product.html" class="hover:text-brand transition-colors">Product</a><a href="use-cases.html" class="hover:text-brand transition-colors">Use Cases</a><a href="case-studies.html" class="hover:text-brand transition-colors">Case Studies</a><a href="partners.html" class="hover:text-brand transition-colors">Partners</a><a href="trust.html" class="hover:text-brand transition-colors text-brandDeep font-semibold" aria-current="page">Trust &amp; FAQ</a><a href="about.html" class="hover:text-brand transition-colors">About</a></nav>
+    <div class="flex items-center gap-2.5">
+      <button type="button" data-theme-toggle class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="legacy.html#pilot" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Discuss a Pilot <span aria-hidden="true">↗</span></a>
     </div>
-  </header>
-  <main class="max-w-5xl mx-auto px-4 py-16 sm:py-24">
-    <p class="font-mono text-xs uppercase tracking-widest text-[#4974DD]">Privacy, ethics &amp; governance</p>
-    <h1 class="text-4xl sm:text-6xl font-light mt-3">Built for group-level coaching—not surveillance.</h1>
-    <div class="mt-10 space-y-4">
-      <details open class="p-5 rounded-xl bg-white border border-black/15"><summary class="cursor-pointer font-semibold">Do you store raw video or what people say?</summary><p class="text-sm text-[#666] mt-3">Processing focuses on minimized non-linguistic cues and aggregate session or room-zone feedback. Raw recordings and transcripts are not retained by the browser-only preview.</p></details>
-      <details class="p-5 rounded-xl bg-white border border-black/15"><summary class="cursor-pointer font-semibold">Does TsutaeAI infer emotions?</summary><p class="text-sm text-[#666] mt-3">No. Deployments are configured for non-verbal attention and engagement signals; no emotion labels or individual grading are used.</p></details>
-      <details class="p-5 rounded-xl bg-white border border-black/15"><summary class="cursor-pointer font-semibold">How are cultural differences handled?</summary><p class="text-sm text-[#666] mt-3">Within-group relative baselines are used rather than universal static thresholds, with pilot-specific calibration and validation.</p></details>
+  </div>
+  <nav aria-label="Primary (mobile)" class="lg:hidden border-t border-ink/10 overflow-x-auto"><div class="flex gap-2 px-4 py-2 w-max"><a href="demo.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Demo</a><a href="product.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Product</a><a href="use-cases.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Use Cases</a><a href="case-studies.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Case Studies</a><a href="partners.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Partners</a><a href="trust.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs bg-ink text-white border-ink">Trust &amp; FAQ</a><a href="about.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">About</a></div></nav>
+</header>
+<main id="main">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-6">
+  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Privacy, ethics and governance</p>
+  <h1 class="mt-3 text-4xl sm:text-6xl font-light leading-[1.05] max-w-4xl">Built for group-level coaching, not surveillance.</h1>
+  <p class="mt-6 text-lg text-ink2 max-w-3xl leading-relaxed">Non-verbal AI in classrooms, events and workplaces needs clear boundaries. TsutaeAI is designed around consent, data minimization and cross-cultural validity.</p>
+</section><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
+  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Principles</p>
+  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">Five commitments we build around.</h2>
+  <div class="mt-8"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">01</span><h3 class="mt-2 text-lg font-semibold">Group level only</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Feedback is aggregate: a room, a zone, a session. Nobody is ranked, graded or evaluated as an individual.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">02</span><h3 class="mt-2 text-lg font-semibold">Non-verbal attention and engagement</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">We measure attention, movement and vocal/interaction signals. We make no emotion or identity inference.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">03</span><h3 class="mt-2 text-lg font-semibold">No speech content kept</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Tone, cadence and pauses are measured. Transcripts and verbatim speech are not retained.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">04</span><h3 class="mt-2 text-lg font-semibold">Consent and transparency</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Deployments are opt-in, announced to participants, and set up with your compliance team before launch.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">05</span><h3 class="mt-2 text-lg font-semibold">Fair across cultures</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Models follow relative changes inside a group, not fixed cultural thresholds, and are audited across regions.</p></article></div></div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
+  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Data handling</p>
+  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">What is processed, what is kept, what is never kept.</h2>
+  <div class="mt-8"><div class="overflow-x-auto rounded-2xl border border-ink/15 bg-surface"><table class="w-full text-sm text-left"><thead class="text-xs uppercase tracking-wider text-mute"><tr><th class="p-4">Item</th><th class="p-4">Processed</th><th class="p-4">Kept in reports</th></tr></thead><tbody class="divide-y divide-ink/10 text-ink2">
+<tr><td class="p-4 font-medium text-ink">Gaze, head orientation, posture, movement</td><td class="p-4">Yes, as anonymous points</td><td class="p-4">Aggregate curves and counts only</td></tr>
+<tr><td class="p-4 font-medium text-ink">Loudness, pauses, vocal rhythm</td><td class="p-4">Yes</td><td class="p-4">Aggregate curves and event flags</td></tr>
+<tr><td class="p-4 font-medium text-ink">What people say (speech content)</td><td class="p-4">No</td><td class="p-4">Never kept</td></tr>
+<tr><td class="p-4 font-medium text-ink">Who someone is, or how they feel</td><td class="p-4">No emotion or identity inference</td><td class="p-4">Never inferred, stored or reported</td></tr>
+<tr><td class="p-4 font-medium text-ink">Naming, ranking or grading individuals</td><td class="p-4">No</td><td class="p-4">Never in reports</td></tr></tbody></table></div>
+<p class="mt-4 text-sm text-mute">The browser-only webcam preview on this site runs on your device and does not retain recordings or transcripts. Contract-level retention terms for pilots are agreed in writing with each customer.</p></div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
+  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Pilot checklist</p>
+  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">What a responsible pilot looks like.</h2>
+  <div class="mt-8"><div class="grid gap-5 sm:grid-cols-3"><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Before</span><h3 class="mt-2 text-lg font-semibold">Scope and consent</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Agree the purpose, the group-level outputs and who sees them. We recommend a plain-language notice where recording happens, with an opt-out process agreed with your compliance team.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">During</span><h3 class="mt-2 text-lg font-semibold">Minimal capture</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Use the camera or recording you already have. No extra hardware, no speech transcription, no identification.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">After</span><h3 class="mt-2 text-lg font-semibold">Aggregate report and retention</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Receive a group-level report. Retention and deletion terms are agreed in writing, and findings are reviewed together with your compliance team.</p></article></div></div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
+  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Regulation</p>
+  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">Working with the EU AI Act and local rules.</h2>
+  <div class="mt-8"><div class="rounded-2xl border border-ink/15 bg-surface p-6 sm:p-8 text-sm text-ink2 leading-relaxed max-w-4xl space-y-3"><p>Our classroom and workplace deployments are strictly opt-in, transparent and configured for group-level instructional or operational feedback, never emotion inference, individual grading or HR evaluation. We measure non-verbal attention and engagement signals and work with each organization's compliance team before a pilot launches.</p><p>This page describes how we design and configure the product; it is not legal advice. Each customer should confirm its own obligations, including under the EU AI Act and Japanese privacy law, with its own counsel.</p></div></div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
+  <p class="mono text-xs uppercase tracking-widest text-brandDeep">FAQ</p>
+  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">Questions we hear most.</h2>
+  <div class="mt-8"><div class="grid gap-3 max-w-4xl"><details class="rounded-xl border border-ink/15 bg-surface p-5 group"><summary class="flex items-center justify-between gap-4 font-medium"><span>Do you store raw video or what people say?</span><span class="plus text-xl text-mute" aria-hidden="true">+</span></summary><p class="mt-3 text-sm text-ink2 leading-relaxed">No. Conversation content and speech transcripts are not kept. Processing focuses on anonymized non-linguistic cues (gaze direction, posture shifts and vocal rhythm) aggregated at the session or room-zone level. Raw recordings and transcripts are not retained by the browser-only preview.</p></details><details class="rounded-xl border border-ink/15 bg-surface p-5 group"><summary class="flex items-center justify-between gap-4 font-medium"><span>Does TsutaeAI infer emotions?</span><span class="plus text-xl text-mute" aria-hidden="true">+</span></summary><p class="mt-3 text-sm text-ink2 leading-relaxed">No. Deployments are configured for non-verbal attention and engagement signals. No emotion labels or individual grading are used.</p></details><details class="rounded-xl border border-ink/15 bg-surface p-5 group"><summary class="flex items-center justify-between gap-4 font-medium"><span>How does TsutaeAI approach EU AI Act rules on non-verbal attention analysis?</span><span class="plus text-xl text-mute" aria-hidden="true">+</span></summary><p class="mt-3 text-sm text-ink2 leading-relaxed">Classroom and workplace deployments are strictly opt-in, transparent and configured for group-level feedback, never emotion inference, individual student grading or HR evaluation. We work with each organization's compliance team before pilot launch.</p></details><details class="rounded-xl border border-ink/15 bg-surface p-5 group"><summary class="flex items-center justify-between gap-4 font-medium"><span>How are cultural differences handled?</span><span class="plus text-xl text-mute" aria-hidden="true">+</span></summary><p class="mt-3 text-sm text-ink2 leading-relaxed">Within-group relative baselines are used rather than universal static thresholds, for example comparing minute 5 against minute 31 for the same group. Pilots include calibration and validation, and our India vs. Japan audit is published on the case studies page.</p></details><details class="rounded-xl border border-ink/15 bg-surface p-5 group"><summary class="flex items-center justify-between gap-4 font-medium"><span>What camera or recording setup is required for a pilot?</span><span class="plus text-xl text-mute" aria-hidden="true">+</span></summary><p class="mt-3 text-sm text-ink2 leading-relaxed">No proprietary hardware. Pilots can use existing wide-angle room cameras, Zoom/Teams/Meet recordings, or a single tablet or smartphone at the front of the room.</p></details><details class="rounded-xl border border-ink/15 bg-surface p-5 group"><summary class="flex items-center justify-between gap-4 font-medium"><span>Who can see the results?</span><span class="plus text-xl text-mute" aria-hidden="true">+</span></summary><p class="mt-3 text-sm text-ink2 leading-relaxed">Whoever you decide inside your organization. Reports are group-level, so they contain no individual scores to protect or misuse.</p></details><details class="rounded-xl border border-ink/15 bg-surface p-5 group"><summary class="flex items-center justify-between gap-4 font-medium"><span>How are participants informed?</span><span class="plus text-xl text-mute" aria-hidden="true">+</span></summary><p class="mt-3 text-sm text-ink2 leading-relaxed">Deployments are opt-in and transparent. We agree the notice, signage and opt-out process with your compliance team before the pilot starts.</p></details><details class="rounded-xl border border-ink/15 bg-surface p-5 group"><summary class="flex items-center justify-between gap-4 font-medium"><span>How long does a pilot take?</span><span class="plus text-xl text-mute" aria-hidden="true">+</span></summary><p class="mt-3 text-sm text-ink2 leading-relaxed">The packaged starter pilot is seven days: up to three recorded sessions from one room or site, a week-one insight report and a debrief.</p></details><details class="rounded-xl border border-ink/15 bg-surface p-5 group"><summary class="flex items-center justify-between gap-4 font-medium"><span>Where is the company based?</span><span class="plus text-xl text-mute" aria-hidden="true">+</span></summary><p class="mt-3 text-sm text-ink2 leading-relaxed">Growth Shibuya 3F, 23-3 Sakuragaoka-cho, Shibuya-ku, Tokyo 150-0031. DJ Insight Co., Ltd. was founded in November 2025.</p></details></div></div>
+</section>
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24">
+  <div class="rounded-3xl border border-ink/15 bg-surface p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+    <div><h2 class="text-2xl sm:text-3xl font-light">Questions for your security or legal team?</h2><p class="mt-2 text-ink2 max-w-2xl">We will walk your compliance team through the data flow before a pilot starts.</p></div>
+    <div class="flex flex-wrap gap-3"><a href="legacy.html#pilot" class="px-6 py-3 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Discuss a Pilot ↗</a><a href="demo.html" class="px-6 py-3 rounded-full border border-ink text-xs uppercase tracking-wider hover:bg-ink hover:text-white transition-colors">See a demo</a></div>
+  </div>
+</section>
+</main>
+<footer class="border-t border-ink/15 bg-surface mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 md:grid-cols-3 text-sm text-ink2">
+    <div>
+      <img class="logo-l h-8" src="assets/logo/wordmark-black.svg" alt="DJ Insight"><img class="logo-d h-8" src="assets/logo/wordmark-color-on-dark.svg" alt="DJ Insight">
+      <p class="mt-4 font-semibold text-ink">DJ Insight Co., Ltd.</p>
+      <p class="mt-1 text-mute">Growth Shibuya 3F, 23-3 Sakuragaoka-cho, Shibuya-ku, Tokyo 150-0031, Japan</p>
+      <p class="mt-3 text-mute">Tokyo Metropolitan KOSEN startup · Patent pending</p>
     </div>
-  </main>
+    <div>
+      <p class="mono text-[11px] uppercase tracking-widest text-mute">Explore</p>
+      <div class="mt-3 grid grid-cols-2 gap-y-2 text-xs uppercase tracking-wider"><a href="demo.html" class="hover:text-brand">Demo</a><a href="product.html" class="hover:text-brand">Product</a><a href="use-cases.html" class="hover:text-brand">Use Cases</a><a href="case-studies.html" class="hover:text-brand">Case Studies</a><a href="partners.html" class="hover:text-brand">Partners</a><a href="trust.html" class="hover:text-brand">Trust &amp; FAQ</a><a href="about.html" class="hover:text-brand">About</a></div>
+    </div>
+    <div>
+      <p class="mono text-[11px] uppercase tracking-widest text-mute">Official sites</p>
+      <ul class="mt-3 space-y-2">
+        <li><a class="hover:text-brand underline underline-offset-4" href="https://dj-insight.jp/en" rel="noopener">dj-insight.jp (English)</a></li>
+        <li><a class="hover:text-brand underline underline-offset-4" href="https://dj-insight.jp" rel="noopener">dj-insight.jp (日本語)</a></li>
+        <li><a class="hover:text-brand underline underline-offset-4" href="https://tsutae.ai" rel="noopener">tsutae.ai</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-ink/10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between text-xs text-mute">
+    <p>Aggregate non-verbal attention, engagement and vocal/interaction signals. No emotion or identity inference.</p>
+    <p>© 2026 DJ Insight Co., Ltd.</p>
+  </div></div>
+</footer>
+<script>/* header shadow on scroll is not needed; theme toggle handled by assets/theme.js */</script>
 </body>
 </html>
