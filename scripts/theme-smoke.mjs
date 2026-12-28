@@ -16,7 +16,7 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/`;
-const PAGES = ['legacy.html', 'demo.html', 'product.html', 'use-cases.html', 'case-studies.html', 'partners.html', 'trust.html', 'about.html', 'replay-studio.html'];
+const PAGES = ['legacy.html', 'demo.html', 'product.html', 'use-cases.html', 'case-studies.html', 'partners.html', 'trust.html', 'about.html', 'members.html', 'replay-studio.html'];
 let failed = 0;
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '  ' + extra}`); if (!ok) failed++; };
 const lum = rgb => { const [r, g, b] = rgb.match(/\d+(\.\d+)?/g).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
