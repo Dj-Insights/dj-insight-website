@@ -370,16 +370,6 @@ window.INKHEX=function(){return d()?'#ECEEF2':'#1E1E1E'};window.BRANDHEX=functio
             </button>
             <span class="font-mono text-[10px] text-mute">Move cursor to test gaze vector</span>
 
-            <!-- Tooltip / Toast for Try It Yourself -->
-            <div id="try-self-toast" class="hidden absolute bottom-14 left-0 right-0 mx-auto max-w-sm p-3 rounded-xl bg-ink text-white text-xs shadow-lg z-10">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="font-mono text-[10px] uppercase tracking-wider text-brand block mb-0.5">Browser-Only Preview (In Development)</span>
-                  <p class="leading-relaxed text-white/90">Client-side webcam mesh mode is planned for a future update. It will run 100% locally in your browser with zero video uploaded.</p>
-                </div>
-                <button type="button" id="close-toast" class="text-white/60 hover:text-white text-sm px-1" aria-label="Close notice">✕</button>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -426,8 +416,8 @@ window.INKHEX=function(){return d()?'#ECEEF2':'#1E1E1E'};window.BRANDHEX=functio
       <!-- Non-intrusive notice when clicking non-active industry tabs -->
       <div id="scenario-notice" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-white border border-brand/30 text-xs text-ink2 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded-full bg-brand text-white font-mono text-[10px] uppercase">Coming Soon</span>
-          <span id="scenario-notice-text">Classroom demo active — dedicated interactive scenario for this industry is coming soon.</span>
+          <span id="scenario-badge" class="px-2 py-0.5 rounded-full bg-brand text-white font-mono text-[10px] uppercase">Classroom demo shown</span>
+          <span id="scenario-notice-text">The interactive demo below shows a classroom. Here is what this setting looks like in a pilot.</span>
         </div>
         <button type="button" id="reset-classroom-btn" class="font-mono text-[11px] uppercase underline text-brandDeep hover:text-ink">Return to Classroom</button>
       </div>
@@ -2762,6 +2752,12 @@ window.INKHEX=function(){return d()?'#ECEEF2':'#1E1E1E'};window.BRANDHEX=functio
     event: 'Live Event & Seminar'
   };
 
+  const scenarioBadge = $('#scenario-badge');
+  const scenarioCopy = {
+    retail: 'Retail and customer service: a pilot reviews group-level attention and interaction pacing at counters and displays, by zone, and returns a friction map with coaching actions. <a class="underline text-brandDeep" href="use-cases.html">See use cases</a>',
+    salon: 'Beauty salon: TsutaeAI for Salon, our mobile app released in November 2026, reviews consultation pacing and interaction signals so stylists can coach clearer consultations. <a class="underline text-brandDeep" href="product.html">See the product</a>',
+    sales: 'Sales call: a pilot reviews the pacing, pauses and interaction flow of recorded conversations, so teams can share what worked. <a class="underline text-brandDeep" href="use-cases.html">See use cases</a>'
+  };
   function selectScenario(key) {
     scenarioBtns.forEach(btn => {
       const isTarget = btn.dataset.scenario === key;
@@ -2779,12 +2775,14 @@ window.INKHEX=function(){return d()?'#ECEEF2':'#1E1E1E'};window.BRANDHEX=functio
       scenarioNotice.classList.add('hidden');
       $('#scenario-status-pill').innerHTML = '<span>ACTIVE SCENARIO: CLASSROOM &amp; LECTURE</span>';
     } else if (key === 'event') {
-      scenarioNoticeText.textContent = 'Event proof workspace: supplied pitch clips are available; the 2h 46m source export and synchronized telemetry JSON are not yet present in this repository.';
+      scenarioNoticeText.innerHTML = 'Real event data: explore the full 2 h 46 min Tokyo pitch event in the <a class="underline text-brandDeep" href="replay-studio.html">Replay Studio</a>, or watch the supplied pitch clips below.';
+      scenarioBadge.textContent = 'Real event data';
       scenarioNotice.classList.remove('hidden');
       $('#scenario-status-pill').innerHTML = '<span>ACTIVE SCENARIO: LIVE EVENT &amp; SEMINAR</span>';
       document.querySelector('#pitch-sample-video')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
-      scenarioNoticeText.textContent = `Classroom demo active — dedicated "${scenarioNames[key]}" interactive scenario is coming soon.`;
+      scenarioNoticeText.innerHTML = scenarioCopy[key];
+      scenarioBadge.textContent = 'Classroom demo shown';
       scenarioNotice.classList.remove('hidden');
       $('#scenario-status-pill').innerHTML = `<span>ACTIVE SCENARIO: ${scenarioNames[key].toUpperCase()}</span>`;
     }

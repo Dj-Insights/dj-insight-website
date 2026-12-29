@@ -13,6 +13,7 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/tailwind.css">
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/editorial.css">
 <style>html{scroll-behavior:smooth}body{font-family:"Figtree","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 nav a:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid rgb(var(--c-brand));outline-offset:3px;border-radius:6px}
 details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
@@ -34,103 +35,127 @@ details[open]>summary .plus{transform:rotate(45deg)}.plus{transition:transform .
   </div>
   <nav aria-label="Primary (mobile)" class="lg:hidden border-t border-ink/10 overflow-x-auto"><div class="flex gap-2 px-4 py-2 w-max"><a href="demo.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Demo</a><a href="product.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Product</a><a href="use-cases.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Use Cases</a><a href="case-studies.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs bg-ink text-white border-ink">Case Studies</a><a href="partners.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Partners</a><a href="trust.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Trust &amp; FAQ</a><a href="about.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">About</a><a href="members.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Members</a></div></nav>
 </header>
-<main id="main" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-    <div class="max-w-3xl">
-      <p class="font-mono text-xs uppercase tracking-widest text-brandDeep">Executive Case Studies &amp; Proof</p>
-      <h1 class="mt-3 text-4xl font-light sm:text-6xl">Verified product proof, structured for executive review.</h1>
-      <p class="mt-6 text-lg text-ink2 leading-relaxed">Real sessions, real numbers. Each study states what was measured, how, and what the result does and does not show. All figures are group-level.</p>
-    </div>
+<main id="main" class="ed">
+<section class="ed-hero"><div class="glow"></div><div class="wrap">
+  <p class="mono acc rv">Case studies · verified proof</p>
+  <h1 class="rv">Real rooms. <em class="acc">Real numbers.</em></h1>
+  <p class="lead soft rv">Each study states what was measured, how, and what the result does and does not show. Every figure describes a room, a segment or a session, never an individual.</p>
+</div></section>
+<div class="ticker" aria-hidden="true"><div class="track"><span><b>2 h 46 min</b> longest event analysed</span><span><b>13 / 13</b> applause rounds with a movement rise</span><span><b>1,000+</b> analyses to date</span><span><b>ILS2026</b> Top 20 startup</span><span><b>59.4 min</b> booth pilot</span><span><b>2 countries</b> calibrated, India and Japan</span><span><b>2 h 46 min</b> longest event analysed</span><span><b>13 / 13</b> applause rounds with a movement rise</span><span><b>1,000+</b> analyses to date</span><span><b>ILS2026</b> Top 20 startup</span><span><b>59.4 min</b> booth pilot</span><span><b>2 countries</b> calibrated, India and Japan</span></div></div>
 
-    <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-      <article class="flex flex-col rounded-2xl border border-ink/15 bg-surface p-6">
-        <div class="font-mono text-[11px] uppercase tracking-widest text-brandDeep">Case Study 01 · Event</div>
-        <h2 class="mt-3 text-xl font-semibold">Tokyo Pitch Event</h2>
-        <p class="mt-1 text-xs text-mute">Verified session duration: 2h 46m</p>
-        <div class="mt-5 grid grid-cols-3 gap-2">
-          <div class="rounded-xl border border-ink/10 bg-paper p-3"><div class="font-mono text-[11px] uppercase text-mute">Mean Focus</div><div class="mt-1 font-mono text-lg font-semibold">68.6%</div></div>
-          <div class="rounded-xl border border-ink/10 bg-paper p-3"><div class="font-mono text-[11px] uppercase text-mute">Applause</div><div class="mt-1 font-mono text-base font-semibold">13 rounds</div></div>
-          <div class="rounded-xl border border-ink/10 bg-paper p-3"><div class="font-mono text-[11px] uppercase text-mute">Movement</div><div class="mt-1 font-mono text-base font-semibold">1.3–3.3×</div></div>
-        </div>
-        <dl class="mt-5 space-y-4 text-sm">
-          <div><dt class="font-mono text-[11px] uppercase text-mute">Challenge</dt><dd class="mt-1 text-ink2">Understand audience attention and synchrony across a long Japanese pitch event.</dd></div>
-          <div><dt class="font-mono text-[11px] uppercase text-mute">Measured signal</dt><dd class="mt-1 text-ink2">Room focus, applause rounds, movement, and multimodal moments.</dd></div>
-          <div><dt class="font-mono text-[11px] uppercase text-mute">Verified result</dt><dd class="mt-1 text-ink2">68.6% mean focus; 13 of 13 applause rounds measured at 1.3–3.3× movement; 45 multimodal moments.</dd></div>
-        </dl>
-        <a href="replay-studio.html" class="mt-5 inline-block text-sm font-semibold text-brandDeep underline">Explore the full-event replay (prototype)</a>
-        <details class="mt-5 border-t border-ink/10 pt-4">
-          <summary class="cursor-pointer text-xs font-medium">Event highlight media</summary>
-          <div class="mt-3 space-y-4">
-            <video controls preload="metadata" class="w-full rounded-xl bg-black" poster="assets/logo/wordmark-white.svg">
-              <source src="assets/debug_gaze_JP_001_8-28s-h264.mp4" type="video/mp4">
-              <source src="assets/debug_gaze_JP_001_8-28s-vp8.webm" type="video/webm">
-            </video>
-            <video controls preload="metadata" class="w-full rounded-xl bg-black" poster="assets/logo/wordmark-white.svg">
-              <source src="assets/debug_gaze_JP_PITCH_A_60-90s-h264.mp4" type="video/mp4">
-              <source src="assets/debug_gaze_JP_PITCH_A_60-90s-vp8.webm" type="video/webm">
-            </video>
-            <p class="text-xs text-mute">Two highlight clips from the Tokyo pitch event are available here. Additional full-event clips will be added when ready.</p>
-          </div>
-        </details>
-      </article>
+<section class="chap" id="tokyo"><div class="wrap">
+  <div class="chap-top rv"><div class="idx" aria-hidden="true">01</div><div><p class="mono acc">Event · 2 h 46 min</p><h2>Tokyo Pitch Event</h2></div></div>
+  <p class="sub soft rv" style="margin-top:22px">How did attention and energy move through a long Japanese pitch event? Drag across the timeline to read it.</p>
+  <div class="viz rv"><svg id="fchart" class="fchart" viewBox="0 0 1200 300" role="img" aria-label="Room attention over the 2 hour 46 minute Tokyo pitch event, 30-second averages, with sustained high and low windows shaded"></svg>
+    <div class="readout mono mute" id="fread">Relative room attention index, 30-second averages. Shaded: sustained high and low windows.</div></div>
+  <div class="nums rv"><div><div class="bignum">13<small>of 13</small></div><div class="lab mono">Applause rounds with a movement rise</div></div>
+    <div><div class="bignum">1.3–3.3<small>×</small></div><div class="lab mono">Movement above baseline</div></div>
+    <div><div class="bignum">68.6<small>%</small></div><div class="lab mono">Mean focus</div></div>
+    <div><div class="bignum">45</div><div class="lab mono">Multimodal moments</div></div></div>
+  <div class="media2 rv"><div><video controls muted loop playsinline preload="metadata" aria-label="Event highlight clip 1"><source src="assets/debug_gaze_JP_001_8-28s-h264.mp4" type="video/mp4"><source src="assets/debug_gaze_JP_001_8-28s-vp8.webm" type="video/webm"></video><p class="cap">Highlight clip 1</p></div>
+    <div><video controls muted loop playsinline preload="metadata" aria-label="Event highlight clip 2"><source src="assets/debug_gaze_JP_PITCH_A_60-90s-h264.mp4" type="video/mp4"><source src="assets/debug_gaze_JP_PITCH_A_60-90s-vp8.webm" type="video/webm"></video><p class="cap">Highlight clip 2</p></div></div>
+  <div class="cols3 rv"><div><h3 class="mono">Challenge</h3><p class="soft">Understand audience attention and synchrony across a long Japanese pitch event.</p></div>
+    <div><h3 class="mono">Measured signal</h3><p class="soft">Room focus, applause rounds, movement, and multimodal moments.</p></div>
+    <div><h3 class="mono">Verified result</h3><p class="soft">68.6% mean focus; 13 of 13 applause rounds measured at 1.3–3.3× movement; 45 multimodal moments.</p></div></div>
+  <p class="rv" style="margin-top:36px"><a class="link" href="replay-studio.html">Explore the full-event replay (prototype) →</a></p>
+</div></section>
 
-      <article class="rounded-2xl border border-ink/15 bg-surface p-6">
-        <div class="font-mono text-[11px] uppercase tracking-widest text-brandDeep">Case Study 02 · Calibration</div>
-        <h2 class="mt-3 text-xl font-semibold">India vs. Japan Bias Audit</h2>
-        <p class="mt-1 text-xs text-mute">Cross-cultural calibration and bias audit</p>
-        <div class="mt-5 grid grid-cols-2 gap-2">
-          <div class="rounded-xl border border-ink/10 bg-paper p-3"><div class="font-mono text-[11px] uppercase text-mute">Face bias</div><div class="mt-1 font-mono text-base font-semibold">54% vs. 27%</div></div>
-          <div class="rounded-xl border border-ink/10 bg-paper p-3"><div class="font-mono text-[11px] uppercase text-mute">Voice bias</div><div class="mt-1 font-mono text-base font-semibold">83.8% vs. 54.4%</div></div>
-          <div class="col-span-2 rounded-xl border border-ink/10 bg-paper p-3"><div class="font-mono text-[11px] uppercase text-mute">Loudness gap · closed</div><div class="mt-1 font-mono text-base font-semibold">3.6× → 11.6% vs. 13.5%</div></div>
-        </div>
-        <dl class="mt-5 space-y-4 text-sm">
-          <div><dt class="font-mono text-[11px] uppercase text-mute">Challenge</dt><dd class="mt-1 text-ink2">Test whether nonverbal attention baselines transfer across India and Japan.</dd></div>
-          <div><dt class="font-mono text-[11px] uppercase text-mute">Measured signal</dt><dd class="mt-1 text-ink2">Face bias, voice bias, and relative loudness-gap calibration.</dd></div>
-          <div><dt class="font-mono text-[11px] uppercase text-mute">Verified result</dt><dd class="mt-1 text-ink2">Face bias 54% vs. 27%; voice bias 83.8% vs. 54.4%; loudness gap closed from 3.6× to 11.6% vs. 13.5%.</dd></div>
-        </dl>
-      </article>
-
-      <article class="rounded-2xl border border-ink/15 bg-surface p-6">
-        <div class="font-mono text-[11px] uppercase tracking-widest text-brandDeep">Case Study 03 · Pilot</div>
-        <h2 class="mt-3 text-xl font-semibold">Expo Booth 1-on-1</h2>
-        <p class="mt-1 text-xs text-mute">Verified booth pilot</p>
-        <div class="mt-5 grid grid-cols-3 gap-2">
-          <div class="rounded-xl border border-ink/10 bg-paper p-3"><div class="font-mono text-[11px] uppercase text-mute">Duration</div><div class="mt-1 font-mono text-lg font-semibold">59.4 min</div></div>
-          <div class="rounded-xl border border-ink/10 bg-paper p-3"><div class="font-mono text-[11px] uppercase text-mute">Segments</div><div class="mt-1 font-mono text-lg font-semibold">201</div></div>
-          <div class="rounded-xl border border-ink/10 bg-paper p-3"><div class="font-mono text-[11px] uppercase text-mute">Curious</div><div class="mt-1 font-mono text-lg font-semibold">30.3%</div></div>
-        </div>
-        <dl class="mt-5 space-y-4 text-sm">
-          <div><dt class="font-mono text-[11px] uppercase text-mute">Challenge</dt><dd class="mt-1 text-ink2">Measure visitor attention, engagement, and interaction signals in a live expo booth.</dd></div>
-          <div><dt class="font-mono text-[11px] uppercase text-mute">Measured signal</dt><dd class="mt-1 text-ink2">Attention segments and visitor interest cues, alongside privacy and deployment objections.</dd></div>
-          <div><dt class="font-mono text-[11px] uppercase text-mute">Verified result</dt><dd class="mt-1 text-ink2">59.4-minute pilot; 201 segments; 30.3% Curious visitors; automatic EU privacy and deployment objection capture.</dd></div>
-        </dl>
-      </article>
-    </div>
-<div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4"><div class="rounded-2xl border border-ink/15 bg-surface p-5"><div class="text-3xl font-light">1,000+</div><div class="mt-1 text-xs text-mute">Cumulative analyses across customer service, events, training and education</div></div><div class="rounded-2xl border border-ink/15 bg-surface p-5"><div class="text-3xl font-light">2 h 46 min</div><div class="mt-1 text-xs text-mute">Longest event analysed: the Tokyo pitch event</div></div><div class="rounded-2xl border border-ink/15 bg-surface p-5"><div class="text-3xl font-light">13 of 13</div><div class="mt-1 text-xs text-mute">Applause rounds measured with a movement rise (1.3–3.3×)</div></div><div class="rounded-2xl border border-ink/15 bg-surface p-5"><div class="text-3xl font-light">ILS TOP 20</div><div class="mt-1 text-xs text-mute">Selected among the Top 20 Startups at ILS2026</div></div></div>
-
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
-  <p class="mono text-xs uppercase tracking-widest text-brandDeep">More projects</p>
-  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">Recent work.</h2>
-  <div class="mt-8"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Case study · Dec 2026</span><h3 class="mt-2 text-lg font-semibold">Renaissance online exercise class</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Video of an online gymnastics class for Renaissance Inc. was analysed with AI, announced on December 23, 2026. Results are shared with the client.</p><a class="mt-4 inline-block text-sm font-semibold text-brandDeep underline underline-offset-4" href="https://dj-insight.jp/works/all" rel="noopener">See it on the official site ↗</a></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Live product · Nov 2026</span><h3 class="mt-2 text-lg font-semibold">TsutaeAI for Salon</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">The same engine, delivered as an iOS and Android app for beauty salons and used in daily consultations.</p><a class="mt-4 inline-block text-sm font-semibold text-brandDeep underline underline-offset-4" href="product.html" rel="noopener">About the product</a></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Replay · Prototype</span><h3 class="mt-2 text-lg font-semibold">Full-event replay studio</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Scrub the whole Tokyo pitch event and jump to the highest and lowest sustained attention moments.</p><a class="mt-4 inline-block text-sm font-semibold text-brandDeep underline underline-offset-4" href="replay-studio.html" rel="noopener">Open the replay studio</a></article></div></div>
-</section>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
-  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Talks and exhibitions</p>
-  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">Where we show the work.</h2>
-  <div class="mt-8"><figure class="mb-6 max-w-md"><img src="assets/team/tokyo-ai-conference-2026-talk.jpg" alt="CEO Ryuju Saito presenting at Tokyo AI Conference 2026" width="611" height="617" loading="lazy" class="w-full h-auto rounded-2xl border border-ink/15"><figcaption class="mt-2 text-sm text-mute">Tokyo AI Conference 2026.</figcaption></figure><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Event</span><h3 class="mt-2 text-lg font-semibold">ILS2026 TOP20 Startup Pitch (Part 2)</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Speaker slot as one of the ILS2026 Top 20 startups.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Exhibition</span><h3 class="mt-2 text-lg font-semibold">Sumitomo Fudosan Venture Summit 2026</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">TsutaeAI exhibited.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Exhibition</span><h3 class="mt-2 text-lg font-semibold">Chiyoda CULTURE×TECH Akihabara Future Conference</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">TsutaeAI exhibited.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Exhibition</span><h3 class="mt-2 text-lg font-semibold">Tokyo AI Conference 2026</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">TsutaeAI exhibited on December 1, 2026, with a presentation by CEO Ryuju Saito.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Talk</span><h3 class="mt-2 text-lg font-semibold">SIN Tokyo #12</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">CEO Ryuju Saito spoke.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Support</span><h3 class="mt-2 text-lg font-semibold">Tokyo Startup Talent individual support program, 2nd term</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Selected by the Tokyo Metropolitan Government.</p></article></div></div>
-</section>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
-  <p class="mono text-xs uppercase tracking-widest text-brandDeep">How to read these numbers</p>
-  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">What the figures mean, and what they do not.</h2>
-  <div class="mt-8"><div class="grid gap-5 lg:grid-cols-2"><div class="rounded-2xl border border-ink/15 bg-surface p-6 text-sm text-ink2 leading-relaxed space-y-3"><p><strong class="text-ink">Group-level.</strong> Every figure describes a room, a segment or a session. No individual is scored or identified.</p><p><strong class="text-ink">Relative, not absolute.</strong> Attention and focus are measured against the same group's own baseline. A high point means "high for this audience in this event", not a universal grade.</p><p><strong class="text-ink">Peaks need context.</strong> A single-second peak can occur when only a few people are in view. We show sustained windows next to peaks, as in the replay studio.</p></div>
-<div class="rounded-2xl border border-ink/15 bg-surface p-6 text-sm text-ink2 leading-relaxed space-y-3"><p><strong class="text-ink">Proxy measures.</strong> The cross-cultural audit uses automatic proxy measures and does not yet have human-labelled ground truth.</p><p><strong class="text-ink">Verified vs. illustrative.</strong> Pages marked "Verified" come from supplied session data. Anything marked "Illustrative" is simulated for explanation.</p><p><strong class="text-ink">Questions?</strong> Our team can walk you through the method on a call: <a class="underline underline-offset-4 text-brandDeep" href="legacy.html#pilot">request a walkthrough</a>.</p></div></div></div>
-</section>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24">
-  <div class="rounded-3xl border border-ink/15 bg-surface p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-    <div><h2 class="text-2xl sm:text-3xl font-light">Want a study like this for your event?</h2><p class="mt-2 text-ink2 max-w-2xl">Start with a single event or booth and get a group-level report in a week.</p></div>
-    <div class="flex flex-wrap gap-3"><a href="legacy.html#pilot" class="px-6 py-3 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Discuss a Pilot ↗</a><a href="demo.html" class="px-6 py-3 rounded-full border border-ink text-xs uppercase tracking-wider hover:bg-ink hover:text-white transition-colors">See a demo</a></div>
+<section class="chap band" id="calibration"><div class="wrap">
+  <div class="chap-top rv"><div class="idx" aria-hidden="true">02</div><div><p class="mono" style="color:var(--acc)">Calibration · two countries</p><h2>India vs. Japan bias audit</h2></div></div>
+  <p class="sub rv" style="margin-top:22px">Do nonverbal attention baselines transfer across cultures? We tested it, then calibrated.</p>
+  <div class="viz vs rv">
+    <div class="row"><div class="t"><span class="mono">Face bias</span><span class="mono">India vs. Japan</span></div>
+      <div class="bar in-a"><i data-go style="--w:54%">54%</i></div><div class="bar in-b"><i data-go style="--w:27%">27%</i></div></div>
+    <div class="row"><div class="t"><span class="mono">Voice bias</span><span class="mono">India vs. Japan</span></div>
+      <div class="bar in-a"><i data-go style="--w:83.8%">83.8%</i></div><div class="bar in-b"><i data-go style="--w:54.4%">54.4%</i></div></div>
   </div>
-</section>
+  <div class="nums rv"><div><div class="bignum">3.6<small>×</small> → 11.6<small>%</small></div><div class="lab mono">Loudness gap closed (vs. 13.5% in Japan)</div></div></div>
+  <div class="cols3 rv"><div><h3 class="mono">Challenge</h3><p>Test whether nonverbal attention baselines transfer across India and Japan.</p></div>
+    <div><h3 class="mono">Measured signal</h3><p>Face bias, voice bias, and relative loudness-gap calibration.</p></div>
+    <div><h3 class="mono">Verified result</h3><p>Face bias 54% vs. 27%; voice bias 83.8% vs. 54.4%; loudness gap closed from 3.6× to 11.6% vs. 13.5%. Proxy measures, not human-labelled ground truth.</p></div></div>
+</div></section>
+
+<section class="chap" id="expo"><div class="wrap">
+  <div class="chap-top rv"><div class="idx" aria-hidden="true">03</div><div><p class="mono acc">Pilot · live expo booth</p><h2>Expo booth, 1-on-1</h2></div></div>
+  <p class="sub soft rv" style="margin-top:22px">A 59.4-minute pilot split into 201 segments. Highlighted: the share of segments with curious visitors.</p>
+  <div class="viz rv"><div class="ticks rv" id="ticks" data-go aria-label="201 booth segments, 30.3 percent highlighted"></div><p class="cap">Proportion only. The order of segments is not shown.</p></div>
+  <div class="nums rv"><div><div class="bignum">59.4<small>min</small></div><div class="lab mono">Pilot duration</div></div>
+    <div><div class="bignum">201</div><div class="lab mono">Segments</div></div>
+    <div><div class="bignum">30.3<small>%</small></div><div class="lab mono">Curious visitors</div></div></div>
+  <div class="cols3 rv"><div><h3 class="mono">Challenge</h3><p class="soft">Measure visitor attention, engagement, and interaction signals in a live expo booth.</p></div>
+    <div><h3 class="mono">Measured signal</h3><p class="soft">Attention segments and visitor interest cues, alongside privacy and deployment objections.</p></div>
+    <div><h3 class="mono">Verified result</h3><p class="soft">59.4-minute pilot; 201 segments; 30.3% Curious visitors; automatic EU privacy and deployment objection capture.</p></div></div>
+</div></section>
+
+<section class="chap"><div class="wrap">
+  <p class="mono acc rv">More projects</p><h2 class="sec-title rv">Recent work.</h2>
+  <div class="rows rv">
+    <a href="https://dj-insight.jp/works/all" rel="noopener"><div class="nm"><span class="tg mono">Case study · Dec 2026</span>Renaissance online exercise class</div><div class="ds">Video of an online gymnastics class for Renaissance Inc. was analysed with AI, announced on December 23, 2026. Results are shared with the client.</div><div class="ar" aria-hidden="true">↗</div></a>
+    <a href="product.html"><div class="nm"><span class="tg mono">Live product · Nov 2026</span>TsutaeAI for Salon</div><div class="ds">The same engine, delivered as an iOS and Android app for beauty salons and used in daily consultations.</div><div class="ar" aria-hidden="true">→</div></a>
+    <a href="replay-studio.html"><div class="nm"><span class="tg mono">Replay · Prototype</span>Full-event replay studio</div><div class="ds">Scrub the whole Tokyo pitch event and jump to the highest and lowest sustained attention moments.</div><div class="ar" aria-hidden="true">→</div></a>
+  </div>
+</div></section>
+
+<section class="chap"><div class="wrap split">
+  <figure class="rv"><img src="assets/team/tokyo-ai-conference-2026-talk.jpg" alt="Speaker presenting at a lectern at Tokyo AI Conference 2026" loading="lazy"><figcaption class="cap">Tokyo AI Conference 2026.</figcaption></figure>
+  <div><p class="mono acc rv">Talks and exhibitions</p><h2 class="sec-title rv">Where we show the work.</h2>
+    <div class="rows compact rv">
+      <div class="r"><div class="nm"><span class="tg mono">Event</span>ILS2026 TOP20 Startup Pitch (Part 2)</div><div class="ds">Speaker slot as one of the ILS2026 Top 20 startups.</div><span></span></div>
+      <div class="r"><div class="nm"><span class="tg mono">Exhibition</span>Sumitomo Fudosan Venture Summit 2026</div><div class="ds">TsutaeAI exhibited.</div><span></span></div>
+      <div class="r"><div class="nm"><span class="tg mono">Exhibition</span>Chiyoda CULTURE×TECH Akihabara Future Conference</div><div class="ds">TsutaeAI exhibited.</div><span></span></div>
+      <div class="r"><div class="nm"><span class="tg mono">Exhibition</span>Tokyo AI Conference 2026</div><div class="ds">TsutaeAI exhibited on December 1, 2026, with a presentation by CEO Ryuju Saito.</div><span></span></div>
+      <div class="r"><div class="nm"><span class="tg mono">Talk</span>SIN Tokyo #12</div><div class="ds">CEO Ryuju Saito spoke.</div><span></span></div>
+      <div class="r"><div class="nm"><span class="tg mono">Support</span>Tokyo Startup Talent program, 2nd term</div><div class="ds">Selected by the Tokyo Metropolitan Government for its individual support program.</div><span></span></div>
+    </div></div>
+</div></section>
+
+<section class="chap band"><div class="wrap">
+  <p class="mono rv" style="color:var(--acc)">How to read these numbers</p><h2 class="sec-title rv">What the figures mean, and what they do not.</h2>
+  <div class="points rv" style="columns:2;column-gap:clamp(24px,5vw,80px)">
+    <p><b>Group-level.</b>Every figure describes a room, a segment or a session. No individual is scored or identified.</p>
+    <p><b>Relative, not absolute.</b>Attention and focus are measured against the same group's own baseline. A high point means "high for this audience in this event", not a universal grade.</p>
+    <p><b>Peaks need context.</b>A single-second peak can occur when only a few people are in view. We show sustained windows next to peaks, as in the replay studio.</p>
+    <p><b>Proxy measures.</b>The cross-cultural audit uses automatic proxy measures and does not yet have human-labelled ground truth.</p>
+    <p><b>Verified vs. illustrative.</b>Pages marked "Verified" come from supplied session data. Anything marked "Illustrative" is simulated for explanation.</p>
+    <p><b>Questions?</b>Our team can walk you through the method on a call: <a class="link" href="legacy.html#pilot">request a walkthrough</a>.</p>
+  </div>
+</div></section>
+
+<section class="big-cta"><div class="wrap">
+  <h2 class="rv">Want a study like this <em class="acc">for your room?</em></h2>
+  <p class="lead soft rv" style="margin-top:24px;max-width:52ch;font-size:1.2rem">Start with a single event or booth and get a group-level report in a week.</p>
+  <div class="acts rv"><a class="pill solid" href="legacy.html#pilot">Discuss a pilot ↗</a><a class="pill line" href="demo.html">See a demo</a></div>
+</div></section>
 </main>
-<footer class="border-t border-ink/15 bg-surface mt-20">
+<style>@media(max-width:860px){.points{columns:1!important}}.points p{break-inside:avoid}</style>
+<script>
+(function(){
+var D={"f": [0.314, 0.276, 0.619, 0.605, 0.459, 0.439, 0.304, 0.24, 0.33, 0.299, 0.353, 0.328, 0.252, 0.209, 0.137, 0.226, 0.141, 0.202, 0.198, 0.147, 0.151, 0.153, 0.176, 0.127, 0.166, 0.31, 0.258, 0.296, 0.333, 0.437, 0.459, 0.459, 0.516, 0.522, 0.57, 0.514, 0.586, 0.585, 0.619, 0.662, 0.56, 0.702, 0.713, 0.678, 0.717, 0.623, 0.757, 0.762, 0.695, 0.696, 0.702, 0.712, 0.722, 0.73, 0.801, 0.758, 0.681, 0.695, 0.739, 0.778, 0.628, 0.729, 0.722, 0.754, 0.665, 0.617, 0.526, 0.543, 0.516, 0.551, 0.583, 0.509, 0.564, 0.509, 0.573, 0.662, 0.61, 0.683, 0.548, 0.588, 0.706, 0.693, 0.619, 0.704, 0.716, 0.717, 0.791, 0.757, 0.732, 0.812, 0.734, 0.75, 0.731, 0.814, 0.776, 0.809, 0.732, 0.729, 0.688, 0.635, 0.703, 0.708, 0.702, 0.709, 0.716, 0.708, 0.644, 0.659, 0.663, 0.651, 0.618, 0.578, 0.653, 0.722, 0.613, 0.627, 0.689, 0.716, 0.716, 0.725, 0.809, 0.693, 0.708, 0.746, 0.714, 0.744, 0.761, 0.756, 0.756, 0.668, 0.635, 0.667, 0.626, 0.656, 0.703, 0.676, 0.567, 0.612, 0.655, 0.662, 0.59, 0.576, 0.649, 0.609, 0.573, 0.545, 0.47, 0.581, 0.667, 0.645, 0.706, 0.682, 0.63, 0.626, 0.774, 0.7, 0.676, 0.702, 0.752, 0.717, 0.805, 0.758, 0.715, 0.745, 0.76, 0.747, 0.742, 0.644, 0.547, 0.579, 0.61, 0.54, 0.593, 0.581, 0.68, 0.633, 0.621, 0.655, 0.667, 0.649, 0.605, 0.652, 0.754, 0.812, 0.703, 0.718, 0.656, 0.7, 0.566, 0.67, 0.72, 0.682, 0.576, 0.7, 0.748, 0.703, 0.647, 0.698, 0.692, 0.638, 0.709, 0.606, 0.741, 0.672, 0.609, 0.588, 0.651, 0.56, 0.596, 0.573, 0.6, 0.766, 0.682, 0.686, 0.714, 0.666, 0.76, 0.694, 0.779, 0.695, 0.721, 0.777, 0.669, 0.714, 0.709, 0.656, 0.588, 0.713, 0.722, 0.684, 0.635, 0.672, 0.703, 0.754, 0.653, 0.536, 0.603, 0.637, 0.665, 0.562, 0.554, 0.663, 0.766, 0.636, 0.618, 0.622, 0.601, 0.472, 0.5, 0.419, 0.397, 0.397, 0.273, 0.245, 0.324, 0.31, 0.3, 0.366, 0.217, 0.228, 0.234, 0.307, 0.317, 0.315, 0.251, 0.391, 0.407, 0.344, 0.342, 0.393, 0.408, 0.35, 0.372, 0.44, 0.465, 0.38, 0.453, 0.443, 0.412, 0.406, 0.439, 0.321, 0.382, 0.276, 0.23, 0.461, 0.474, 0.475, 0.327, 0.41, 0.393, 0.42, 0.373, 0.462, 0.276, 0.319, 0.407, 0.407, 0.334, 0.287, 0.351, 0.438, 0.335, 0.381, 0.406, 0.332, 0.288, 0.391, 0.353, 0.238, 0.154, 0.243, 0.369, 0.233, 0.162, 0.237, 0.171, 0.259, 0.294, 0.405, 0.174, 0.301, 0.182, 0.225, 0.21, 0.25, 0.149, 0.217, 0.247, 0.208, 0.183, 0.156, 0.307], "b": 30, "d": 9981, "m": [[2805, 2865, "high"], [1605, 1665, "high"], [5460, 5520, "high"], [4800, 4860, "high"], [675, 735, "low"], [9285, 9345, "low"]]};
+var svg=document.getElementById('fchart'),W=1200,H=300,pl=0,pt=14,pb=34,ih=H-pt-pb;
+var n=D.f.length,mn=Math.min.apply(null,D.f),mx=Math.max.apply(null,D.f),rg=(mx-mn)||1;
+function X(i){return pl+i*(W-pl)/(n-1)}function Y(v){return pt+ih-((v-mn)/rg)*ih*.92-ih*.04}
+var NS='http://www.w3.org/2000/svg',h='';
+D.m.forEach(function(m){var x1=X(m[0]/D.b),x2=X(m[1]/D.b);h+='<rect class="'+(m[2]==='high'?'hi':'lo')+'" x="'+x1+'" y="'+pt+'" width="'+Math.max(4,x2-x1)+'" height="'+ih+'" rx="4"/>'});
+var d='M'+X(0)+' '+Y(D.f[0]);for(var i=1;i<n;i++)d+=' L'+X(i).toFixed(1)+' '+Y(D.f[i]).toFixed(1);
+h+='<path class="area" d="'+d+' L'+X(n-1)+' '+(pt+ih)+' L'+X(0)+' '+(pt+ih)+'Z"/><path class="ln" d="'+d+'"/>';
+h+='<line class="ax" x1="0" x2="'+W+'" y1="'+(pt+ih)+'" y2="'+(pt+ih)+'"/>';
+for(var t=0;t<=D.d;t+=1800){var x=X(t/D.b);h+='<text x="'+Math.min(x,W-30)+'" y="'+(H-8)+'" text-anchor="'+(t===0?'start':'middle')+'">'+Math.floor(t/3600)+':'+('0'+Math.floor(t%3600/60)).slice(-2)+'</text>'}
+h+='<line class="cross" id="cx" y1="'+pt+'" y2="'+(pt+ih)+'"/><circle class="dot" id="cd" r="5"/>';
+svg.innerHTML=h;
+var cx=document.getElementById('cx'),cd=document.getElementById('cd'),rd=document.getElementById('fread'),base=rd.textContent;
+function fmt(s){return Math.floor(s/3600)+':'+('0'+Math.floor(s%3600/60)).slice(-2)+':'+('0'+Math.floor(s%60)).slice(-2)}
+function mv(e){var r=svg.getBoundingClientRect(),px=((e.clientX-r.left)/r.width)*W,i=Math.max(0,Math.min(n-1,Math.round(px/W*(n-1))));
+cx.style.display=cd.style.display='block';cx.setAttribute('x1',X(i));cx.setAttribute('x2',X(i));cd.setAttribute('cx',X(i));cd.setAttribute('cy',Y(D.f[i]));
+var lvl=D.f[i]>=mn+rg*.66?'high':D.f[i]<=mn+rg*.33?'low':'mid';rd.textContent=fmt(i*D.b)+' · relative attention '+lvl+' for this event'}
+svg.addEventListener('pointermove',mv);svg.addEventListener('pointerleave',function(){cx.style.display=cd.style.display='none';rd.textContent=base});
+var tk=document.getElementById('ticks'),s='';for(var j=0;j<201;j++)s+='<span class="'+(j%10<3||j%33===0?'':'')+'" style="transition-delay:'+(j*4)+'ms"></span>';tk.innerHTML=s;
+var on=Math.round(201*.303),kids=tk.children,idx=[];for(var q=0;q<201;q++)idx.push(q);
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+for(var a=200;a>0;a--){var b=Math.floor(rnd()*(a+1)),tmp=idx[a];idx[a]=idx[b];idx[b]=tmp}
+for(var k=0;k<on;k++)kids[idx[k]].classList.add('on');
+})();
+</script>
+<footer class="border-t border-ink/15 bg-surface">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 md:grid-cols-3 text-sm text-ink2">
     <div>
       <img class="logo-l h-8" src="assets/logo/wordmark-black.svg" alt="DJ Insight"><img class="logo-d h-8" src="assets/logo/wordmark-color-on-dark.svg" alt="DJ Insight">
@@ -157,5 +182,6 @@ details[open]>summary .plus{transform:rotate(45deg)}.plus{transition:transform .
   </div></div>
 </footer>
 <script>/* header shadow on scroll is not needed; theme toggle handled by assets/theme.js */</script>
+<script src="assets/editorial.js"></script>
 </body>
 </html>
