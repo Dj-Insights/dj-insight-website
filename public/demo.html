@@ -13,6 +13,7 @@
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/tailwind.css">
 <link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/editorial.css">
 <style>html{scroll-behavior:smooth}body{font-family:"Figtree","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased}.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 nav a:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid rgb(var(--c-brand));outline-offset:3px;border-radius:6px}
 details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
@@ -34,41 +35,39 @@ details[open]>summary .plus{transform:rotate(45deg)}.plus{transition:transform .
   </div>
   <nav aria-label="Primary (mobile)" class="lg:hidden border-t border-ink/10 overflow-x-auto"><div class="flex gap-2 px-4 py-2 w-max"><a href="demo.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs bg-ink text-white border-ink">Demo</a><a href="product.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Product</a><a href="use-cases.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Use Cases</a><a href="case-studies.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Case Studies</a><a href="partners.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Partners</a><a href="trust.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">Trust &amp; FAQ</a><a href="about.html" class="shrink-0 px-3 py-2 rounded-full border border-ink/15 text-xs">About</a></div></nav>
 </header>
-<main id="main">
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-6">
-  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Live product preview</p>
-  <h1 class="mt-3 text-4xl sm:text-6xl font-light leading-[1.05] max-w-4xl">See TsutaeAI in action.</h1>
-  <p class="mt-6 text-lg text-ink2 max-w-3xl leading-relaxed">Pick the demo that matches your question. Some use simulated sessions so you can explore safely, and others use real supplied event data. Each one is labelled.</p>
-</section><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10"><div class="grid gap-6 md:grid-cols-2"><article class="rounded-2xl border-2 border-ink bg-surface p-6 sm:p-8 flex flex-col"><div class="flex items-center justify-between"><span class="mono text-[11px] text-mute">01</span><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Simulation</span></div>
-<h2 class="mt-3 text-2xl font-semibold">Interactive room demo</h2><p class="mt-3 text-sm text-ink2 leading-relaxed">Explore a classroom session, then switch to retail, salon, sales-call and event views to see how a pilot applies in each setting. Scrub a 45-minute lecture, watch the audience view react, and open the sample insight report.</p>
-<dl class="mt-5 grid grid-cols-2 gap-4 text-sm"><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Needs</dt><dd class="mt-1 text-ink2">Just a browser</dd></div><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Time</dt><dd class="mt-1 text-ink2">2–3 min</dd></div></dl>
-<a href="legacy.html#demo" class="mt-6 self-start px-5 py-2.5 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Open the room demo ↗</a></article><article class="rounded-2xl border border-ink/15 bg-surface p-6 sm:p-8 flex flex-col"><div class="flex items-center justify-between"><span class="mono text-[11px] text-mute">02</span><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Live stream view</span></div>
-<h2 class="mt-3 text-2xl font-semibold">Live audience engagement</h2><p class="mt-3 text-sm text-ink2 leading-relaxed">The view an organizer or executive sees during a live session: room attention and engagement, event flags and a projector-ready presentation mode.</p>
-<dl class="mt-5 grid grid-cols-2 gap-4 text-sm"><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Needs</dt><dd class="mt-1 text-ink2">Browser; optional webcam</dd></div><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Time</dt><dd class="mt-1 text-ink2">2 min</dd></div></dl>
-<a href="live-crowd-demo.html" class="mt-6 self-start px-5 py-2.5 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Open the live view ↗</a></article><article class="rounded-2xl border border-ink/15 bg-surface p-6 sm:p-8 flex flex-col"><div class="flex items-center justify-between"><span class="mono text-[11px] text-mute">03</span><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Real event data</span></div>
-<h2 class="mt-3 text-2xl font-semibold">Full-event replay studio</h2><p class="mt-3 text-sm text-ink2 leading-relaxed">Scrub the whole Tokyo pitch event (2 h 46 min) and jump to the highest and lowest sustained attention moments. Group-level numbers only.</p>
-<dl class="mt-5 grid grid-cols-2 gap-4 text-sm"><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Needs</dt><dd class="mt-1 text-ink2">Just a browser</dd></div><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Time</dt><dd class="mt-1 text-ink2">2 min</dd></div></dl>
-<a href="replay-studio.html" class="mt-6 self-start px-5 py-2.5 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Open the replay studio ↗</a></article><article class="rounded-2xl border border-ink/15 bg-surface p-6 sm:p-8 flex flex-col"><div class="flex items-center justify-between"><span class="mono text-[11px] text-mute">04</span><span class="mono text-[11px] uppercase tracking-widest text-brandDeep">Field footage</span></div>
-<h2 class="mt-3 text-2xl font-semibold">Pitch and gaze samples</h2><p class="mt-3 text-sm text-ink2 leading-relaxed">Watch two supplied clips from the field with focus and synchrony curves next to them. The curves are illustrative previews until per-video analysis replaces them.</p>
-<dl class="mt-5 grid grid-cols-2 gap-4 text-sm"><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Needs</dt><dd class="mt-1 text-ink2">Just a browser</dd></div><div><dt class="mono text-[11px] uppercase tracking-widest text-mute">Time</dt><dd class="mt-1 text-ink2">1–2 min</dd></div></dl>
-<a href="legacy.html#pitch-samples" class="mt-6 self-start px-5 py-2.5 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Watch the samples ↗</a></article></div></section><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
-  <p class="mono text-xs uppercase tracking-widest text-brandDeep">Try it on your own camera</p>
-  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">The browser webcam preview.</h2>
-  <div class="mt-8"><div class="rounded-2xl border border-ink/15 bg-surface p-6 sm:p-8 grid gap-6 lg:grid-cols-2 items-center"><div class="text-sm text-ink2 leading-relaxed space-y-3"><p>The webcam preview runs <strong class="text-ink">on your device</strong> after you give consent. It draws anonymous markers over your own camera view so you can see how the product sees a room. It does not retain recordings or transcripts.</p><p>It is consent-gated: nothing starts until you allow the camera.</p></div><div class="lg:text-right"><a href="legacy.html#demo" class="inline-block px-5 py-2.5 rounded-full border border-ink text-xs uppercase tracking-wider hover:bg-ink hover:text-white transition-colors">Open the room demo ↗</a></div></div></div>
-</section>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20">
-  <p class="mono text-xs uppercase tracking-widest text-brandDeep">What you will see</p>
-  <h2 class="mt-2 text-2xl sm:text-4xl font-light max-w-3xl">How to read the demos.</h2>
-  <div class="mt-8"><div class="grid gap-5 sm:grid-cols-3"><article class="rounded-2xl border border-ink/15 bg-surface p-6"><h3 class="mt-2 text-lg font-semibold">Illustrative vs. verified</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Anything labelled "Illustrative" is simulated for explanation. "Verified" or "Supplied" means it comes from a real session or file.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><h3 class="mt-2 text-lg font-semibold">Group level</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">Every curve and number is a room or zone measure. No one is named, ranked or graded.</p></article><article class="rounded-2xl border border-ink/15 bg-surface p-6"><h3 class="mt-2 text-lg font-semibold">Moments, not scores</h3><p class="mt-2 text-sm text-ink2 leading-relaxed">The aim is to find the moments worth a second look, such as a dip, a shared peak or a long silence, and to suggest a response.</p></article></div></div>
-</section>
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24">
-  <div class="rounded-3xl border border-ink/15 bg-surface p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-    <div><h2 class="text-2xl sm:text-3xl font-light">Prefer a live walkthrough?</h2><p class="mt-2 text-ink2 max-w-2xl">Book a 20-minute demo and we will run it on your own scenario: a class, an event, a booth or a team.</p></div>
-    <div class="flex flex-wrap gap-3"><a href="legacy.html#pilot" class="px-6 py-3 rounded-full bg-ink text-white text-xs uppercase tracking-wider hover:bg-brand transition-colors">Discuss a Pilot ↗</a><a href="demo.html" class="px-6 py-3 rounded-full border border-ink text-xs uppercase tracking-wider hover:bg-ink hover:text-white transition-colors">See a demo</a></div>
-  </div>
-</section>
+<main id="main" class="ed">
+<section class="ed-hero"><div class="glow"></div><div class="wrap">
+  <p class="mono acc rv">Live product preview</p>
+  <h1 class="rv">See TsutaeAI <em class="acc">in action.</em></h1>
+  <p class="lead soft rv">Pick the demo that matches your question. Some use simulated sessions so you can explore safely, and others use real supplied event data. Each one is labelled.</p>
+</div></section>
+<div class="ticker" aria-hidden="true"><div class="track"><span><b>01</b> Interactive room demo</span><span><b>02</b> Live audience engagement</span><span><b>03</b> Full-event replay studio</span><span><b>04</b> Pitch and gaze samples</span><span><b>01</b> Interactive room demo</span><span><b>02</b> Live audience engagement</span><span><b>03</b> Full-event replay studio</span><span><b>04</b> Pitch and gaze samples</span></div></div>
+
+<section class="pad"><div class="wrap">
+  <p class="mono acc rv">Four ways in</p><h2 class="sec-title rv">Choose a demo.</h2>
+  <div class="rows rv"><a href="legacy.html#demo"><div class="nm"><span class="tg mono">01 · Simulation · 2–3 min</span>Interactive room demo</div><div class="ds">Explore a classroom session, then switch to retail, salon, sales-call and event views to see how a pilot applies in each setting. Scrub a 45-minute lecture, watch the audience view react, and open the sample insight report.<br><span class="mono mute" style="display:inline-block;margin-top:10px">Needs: Just a browser</span></div><div class="ar" aria-hidden="true">↗</div></a><a href="live-crowd-demo.html"><div class="nm"><span class="tg mono">02 · Live stream view · 2 min</span>Live audience engagement</div><div class="ds">The view an organizer or executive sees during a live session: room attention and engagement, event flags and a projector-ready presentation mode.<br><span class="mono mute" style="display:inline-block;margin-top:10px">Needs: Browser; optional webcam</span></div><div class="ar" aria-hidden="true">↗</div></a><a href="replay-studio.html"><div class="nm"><span class="tg mono">03 · Real event data · 2 min</span>Full-event replay studio</div><div class="ds">Scrub the whole Tokyo pitch event (2 h 46 min) and jump to the highest and lowest sustained attention moments. Group-level numbers only.<br><span class="mono mute" style="display:inline-block;margin-top:10px">Needs: Just a browser</span></div><div class="ar" aria-hidden="true">↗</div></a><a href="legacy.html#pitch-samples"><div class="nm"><span class="tg mono">04 · Field footage · 1–2 min</span>Pitch and gaze samples</div><div class="ds">Watch two supplied clips from the field with focus and synchrony curves next to them. The curves are illustrative previews until per-video analysis replaces them.<br><span class="mono mute" style="display:inline-block;margin-top:10px">Needs: Just a browser</span></div><div class="ar" aria-hidden="true">↗</div></a></div>
+</div></section>
+
+<section class="pad band"><div class="wrap split">
+  <div class="rv"><p class="mono" style="color:var(--acc)">Try it on your own camera</p><h2 class="sec-title">The browser webcam preview.</h2>
+    <p style="font-size:1.15rem;line-height:1.65;margin:0 0 18px">The webcam preview runs <b>on your device</b> after you give consent. It draws anonymous markers over your own camera view so you can see how the product sees a room. It does not retain recordings or transcripts.</p>
+    <p style="line-height:1.65;margin:0 0 26px;color:rgb(var(--c-canvas)/.74)">It is consent-gated: nothing starts until you allow the camera.</p>
+    <a class="pill line" style="border-color:rgb(var(--c-canvas)/.5);color:rgb(var(--c-canvas))" href="legacy.html#demo">Open the room demo ↗</a></div>
+  <div class="rv" style="color:rgb(var(--c-canvas))"><svg viewBox="0 0 520 340" role="img" aria-label="Illustration of anonymous markers over a camera view"><rect x="10" y="10" width="500" height="320" rx="22" fill="none" stroke="currentColor" opacity=".35" stroke-width="2"/><g fill="none" stroke="var(--acc)" stroke-width="2.2"><rect x="70" y="90" width="74" height="74" rx="10"/><rect x="200" y="70" width="70" height="70" rx="10"/><rect x="320" y="110" width="78" height="78" rx="10"/><rect x="150" y="200" width="66" height="66" rx="10"/><rect x="290" y="226" width="62" height="62" rx="10"/></g><g fill="var(--acc)"><circle cx="107" cy="127" r="4"/><circle cx="235" cy="105" r="4"/><circle cx="359" cy="149" r="4"/><circle cx="183" cy="233" r="4"/><circle cx="321" cy="257" r="4"/></g><g font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1" fill="currentColor" opacity=".7"><text x="30" y="40">YOUR CAMERA · LOCAL ONLY</text><text x="30" y="318">ANONYMOUS MARKERS · NOTHING IS UPLOADED</text></g></svg></div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <p class="mono acc rv">What you will see</p><h2 class="sec-title rv">How to read the demos.</h2>
+  <div class="cols3" style="margin-top:0"><div class="rv"><h3 class="mono">Illustrative vs. verified</h3><p class="soft">Anything labelled "Illustrative" is simulated for explanation. "Verified" or "Supplied" means it comes from a real session or file.</p></div><div class="rv"><h3 class="mono">Group level</h3><p class="soft">Every curve and number is a room or zone measure. No one is named, ranked or graded.</p></div><div class="rv"><h3 class="mono">Moments, not scores</h3><p class="soft">The aim is to find the moments worth a second look, such as a dip, a shared peak or a long silence, and to suggest a response.</p></div></div>
+</div></section>
+
+<section class="big-cta" style="border-top:1px solid var(--hair)"><div class="wrap">
+  <h2 class="rv">Prefer a live <em class="acc">walkthrough?</em></h2>
+  <p class="soft rv" style="margin-top:24px;max-width:52ch;font-size:1.2rem;line-height:1.55">Book a 20-minute demo and we will run it on your own scenario: a class, an event, a booth or a team.</p>
+  <div class="acts rv"><a class="pill solid" href="legacy.html#pilot">Discuss a pilot ↗</a><a class="pill line" href="use-cases.html">Browse use cases</a></div>
+</div></section>
 </main>
-<footer class="border-t border-ink/15 bg-surface mt-20">
+<footer class="border-t border-ink/15 bg-surface">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid gap-10 md:grid-cols-3 text-sm text-ink2">
     <div>
       <img class="logo-l h-8" src="assets/logo/wordmark-black.svg" alt="DJ Insight"><img class="logo-d h-8" src="assets/logo/wordmark-color-on-dark.svg" alt="DJ Insight">
@@ -95,5 +94,6 @@ details[open]>summary .plus{transform:rotate(45deg)}.plus{transition:transform .
   </div></div>
 </footer>
 <script>/* header shadow on scroll is not needed; theme toggle handled by assets/theme.js */</script>
+<script src="assets/editorial.js"></script>
 </body>
 </html>
