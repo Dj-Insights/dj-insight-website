@@ -19,6 +19,8 @@ window.INK=function(){return d()?'236,238,242':'30,30,30'};window.BRAND=function
 window.INKHEX=function(){return d()?'#ECEEF2':'#1E1E1E'};window.BRANDHEX=function(){return d()?'#6F95F0':'#4974DD'};window.DEEPHEX=function(){return d()?'#8FAEF5':'#1A49BD'};})();
 </script>
 <link rel="stylesheet" href="assets/tailwind.css">
+<link rel="stylesheet" href="assets/scenarios.css">
+<script src="assets/scenarios.js" defer></script>
 <link rel="stylesheet" href="assets/theme.css">
 <style>
   :root {
@@ -2746,17 +2748,16 @@ window.INKHEX=function(){return d()?'#ECEEF2':'#1E1E1E'};window.BRANDHEX=functio
     sales: 'Sales call: a pilot reviews the pacing, pauses and interaction flow of recorded conversations, so teams can share what worked. <a class="underline text-brandDeep" href="use-cases.html">See use cases</a>'
   };
   function selectScenario(key) {
+    const ON = ['bg-ink','text-white','border-ink'], OFF = ['bg-white','text-ink2','border-ink/20'];
     scenarioBtns.forEach(btn => {
       const isTarget = btn.dataset.scenario === key;
-      if (key === 'classroom') {
-        btn.classList.toggle('bg-ink', isTarget);
-        btn.classList.toggle('text-white', isTarget);
-        btn.classList.toggle('border-ink', isTarget);
-        btn.classList.toggle('bg-white', !isTarget);
-        btn.classList.toggle('text-ink2', !isTarget);
-        btn.classList.toggle('border-ink/20', !isTarget);
-      }
+      ON.forEach(c => btn.classList.toggle(c, isTarget));
+      OFF.forEach(c => btn.classList.toggle(c, !isTarget));
+      const chip = btn.querySelector('span.font-mono');
+      if (chip && btn.dataset.scenario === 'classroom') chip.classList.toggle('hidden', !isTarget);
     });
+    const hasPanel = window.DJScenarios && window.DJScenarios.has(key);
+    if (hasPanel) window.DJScenarios.show(key); else if (window.DJScenarios) window.DJScenarios.hide();
 
     if (key === 'classroom') {
       scenarioNotice.classList.add('hidden');
@@ -2768,9 +2769,7 @@ window.INKHEX=function(){return d()?'#ECEEF2':'#1E1E1E'};window.BRANDHEX=functio
       $('#scenario-status-pill').innerHTML = '<span>ACTIVE SCENARIO: LIVE EVENT &amp; SEMINAR</span>';
       document.querySelector('#pitch-sample-video')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     } else {
-      scenarioNoticeText.innerHTML = scenarioCopy[key];
-      scenarioBadge.textContent = 'Classroom demo shown';
-      scenarioNotice.classList.remove('hidden');
+      scenarioNotice.classList.add('hidden');
       $('#scenario-status-pill').innerHTML = `<span>ACTIVE SCENARIO: ${scenarioNames[key].toUpperCase()}</span>`;
     }
   }
